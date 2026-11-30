@@ -190,7 +190,8 @@ export async function cambiarEstado(pid, estado) {
 
 // Resumen para el panel: cuántos mails salieron y cuántos faltan
 export async function resumenPedidos() {
-  const desde = Number(await redis("GET", "resenas:desde")) || null;
-  const anteriores = desde ? (await comprasParaPedir({ anteriores: true, limite: 5000 })).length : null;
-  return { dias: DIAS(), desde: desde ? new Date(desde).toISOString() : null, anteriores_sin_pedir: anteriores };
+  await redis("SET", "resenas:desde", Date.now(), "NX"); // la primera vez que se abre el panel o corre el envío diario
+  const desde = Number(await redis("GET", "resenas:desde"));
+  const anteriores = (await comprasParaPedir({ anteriores: true, limite: 5000 })).length;
+  return { dias: DIAS(), desde: new Date(desde).toISOString(), anteriores_sin_pedir: anteriores };
 }
