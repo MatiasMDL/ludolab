@@ -38,6 +38,9 @@ fbq('track', 'PageView');
   --line:#E2DDD5;
   --cta:#DA3229;       /* rojo de los puntos del dado */
   --cta-hover:#B8261E;
+  --buy:#15803D;       /* verde: SOLO botones de compra */
+  --buy-hover:#0F6630;
+  --hl:#FFD23F;        /* amarillo: descuento y reloj */
   --blue:#2350C2;      /* azul del otro dado: detalles */
   --green:#1C8A5E;
   --f-display:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
@@ -47,10 +50,10 @@ fbq('track', 'PageView');
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141416;--panel:#1D1D21;--card:#232328;--ink:#F3F1EC;--ink-soft:#B3B1AB;--line:#34343A;
-  --cta:#EE463C;--cta-hover:#FF5F55;--blue:#7C9DF2;--green:#4CC08E;--shadow:0 18px 40px -22px rgba(0,0,0,.8);color-scheme:dark}}
+  --cta:#EE463C;--cta-hover:#FF5F55;--buy:#22A04F;--buy-hover:#17803C;--blue:#7C9DF2;--green:#4CC08E;--shadow:0 18px 40px -22px rgba(0,0,0,.8);color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141416;--panel:#1D1D21;--card:#232328;--ink:#F3F1EC;--ink-soft:#B3B1AB;--line:#34343A;
-  --cta:#EE463C;--cta-hover:#FF5F55;--blue:#7C9DF2;--green:#4CC08E;--shadow:0 18px 40px -22px rgba(0,0,0,.8);color-scheme:dark}
+  --cta:#EE463C;--cta-hover:#FF5F55;--buy:#22A04F;--buy-hover:#17803C;--blue:#7C9DF2;--green:#4CC08E;--shadow:0 18px 40px -22px rgba(0,0,0,.8);color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -73,7 +76,7 @@ section{padding-block:72px}
 .pill{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;
   font:600 .78rem/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .pill.solid{background:var(--ink);color:var(--bg)}
-.pill.new{background:var(--cta);border-color:var(--cta);color:#fff}
+.pill.new{background:#FFF3C4;border-color:#E9B200;color:#18181B}
 .label{font:600 .8rem/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 
 /* números de paso como el "1 Tirá el dado" del libro */
@@ -81,10 +84,10 @@ section{padding-block:72px}
   font:700 .95rem/1 var(--f-display);flex:none}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;border:0;cursor:pointer;text-decoration:none;
-  font:800 1.1rem/1 var(--f-body);padding:1.05em 1.7em;border-radius:14px;background:var(--cta);color:#fff;
-  box-shadow:0 4px 0 var(--cta-hover);transition:transform .12s,box-shadow .12s,background .12s}
-.btn:hover{background:var(--cta-hover)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--cta-hover)}
+  font:800 1.1rem/1 var(--f-body);padding:1.05em 1.7em;border-radius:14px;background:var(--buy);color:#fff;
+  box-shadow:0 4px 0 var(--buy-hover);transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{background:var(--buy-hover)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--buy-hover)}
 .btn[disabled]{opacity:.7;cursor:progress}
 
 /* header */
@@ -93,7 +96,7 @@ header.top{padding-block:16px;border-bottom:1.5px solid var(--line)}
 .logo{font:700 1.4rem/1 var(--f-display);text-decoration:none;display:flex;align-items:center;gap:8px}
 .logo .dot{width:22px;height:22px;border-radius:6px;background:var(--cta);display:grid;place-items:center}
 .logo .dot::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
-.top a.small{font-weight:800;font-size:.9rem;text-decoration:none;background:var(--cta);color:#fff;border-radius:10px;padding:9px 14px}
+.top a.small{font-weight:800;font-size:.9rem;text-decoration:none;background:var(--buy);color:#fff;border-radius:10px;padding:9px 14px}
 
 /* hero */
 .hero{padding-block:40px 64px}
@@ -212,23 +215,24 @@ legend{font-weight:800;margin-bottom:10px;padding:0}
 .pains li::before{content:"✕";position:absolute;left:16px;top:13px;color:var(--cta);font-weight:800}
 .pains-fix{max-width:720px;margin:22px auto 0;font-size:1.05rem}
 .gift-box{max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;
-  border:2px dashed var(--cta);border-radius:20px;padding:28px 22px}
+  border:2px dashed var(--ink-soft);border-radius:20px;padding:28px 22px}
 .gift-box h2{margin:0}
 .gift-box p{margin:0}
 .proof{display:flex;align-items:center;gap:8px;font-weight:700;margin:0;font-size:.95rem}
-.proof-ic{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1f9d55;color:#fff;font-size:.8rem}
+.proof-ic{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.8rem}
 .hero-photo video{width:100%;border-radius:18px;box-shadow:var(--shadow);display:block;aspect-ratio:4/5;object-fit:cover;background:#000}
 
 /* conversión */
-.urgency{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--cta);color:#fff;display:flex;flex-wrap:wrap;
+.urgency{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#18181B;color:#fff;display:flex;flex-wrap:wrap;
   justify-content:center;align-items:center;gap:6px 16px;padding:9px 16px;font-size:.92rem;text-align:center}
 .u-txt b{text-transform:uppercase;letter-spacing:.06em}
 .u-timer{display:inline-flex;gap:6px;font-variant-numeric:tabular-nums}
 .u-timer > span{background:rgba(0,0,0,.22);border-radius:6px;padding:2px 7px;font-size:.85rem}
-.u-timer b{font:700 1.05rem/1 var(--f-display)}
+.u-timer b{font:700 1.05rem/1 var(--f-display);color:var(--hl)}
+.u-timer > span{background:rgba(255,255,255,.12)!important}
 .was{font-size:.95rem;color:var(--ink-soft);font-weight:600}
 .was s,.anchor{color:var(--ink-soft)}
-.off{display:inline-block;background:var(--cta);color:#fff;font:700 .95rem/1 var(--f-display);border-radius:8px;padding:6px 9px;transform:rotate(-3deg)}
+.off{display:inline-block;background:var(--hl);color:#18181B;font:700 .95rem/1 var(--f-display);border-radius:8px;padding:6px 9px;transform:rotate(-3deg)}
 .big-offer{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .offer-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .offer-row > b{font:700 clamp(2.4rem,5vw,3rem)/1 var(--f-display);font-variant-numeric:tabular-nums}
@@ -642,7 +646,7 @@ footer a{color:inherit}
       </div>
       <p class="err" id="err" hidden></p>
 
-      <button class="btn big" type="submit" id="pay-btn"><span class="js-pay-label">Pagar y descargar</span> · <span class="js-total">$16.990</span></button>
+      <button class="btn big" type="submit" id="pay-btn"><span class="js-pay-label">Pagar con Mercado Pago</span> · <span class="js-total">$16.990</span></button>
 
       <div class="secure">
         <span class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago 100% seguro con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></span>
@@ -699,7 +703,7 @@ const CONFIG = {
   heroVideo: "",                // ej "/video/dados.mp4": video corto sin sonido que reemplaza la foto de arriba
   familyPhoto: "",              // ej "/img/familia.jpg": foto de la familia detrás de LudoLab (reemplaza la del juego 19)
   // Textos de botón que se prueban (A/B). A cada visitante le toca uno y se mide en el píxel y en Mercado Pago.
-  ctaVariants: {a: "Quiero el ebook ahora", b: "¡Lo quiero ya!", c: "Descargar ahora"},
+  ctaVariants: {a: "Quiero el ebook ahora"},   // un solo texto en todos los botones (antes se probaban 3)
   supportWhatsApp: "",          // ej "5491123456789" para el link de ayuda (vacío = solo texto)
   // Order bump (complemento opcional en el formulario). slug y precio tienen que coincidir con productos.json
   complemento: {slug: "cartas", price: 7999},
