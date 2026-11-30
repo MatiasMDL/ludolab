@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sin Coartada · Caso 1: Muerte en la Bodega Los Aromos · LudoLab</title>
+<script src="/assets/ev.js" defer></script>
+<meta name="description" content="Libro de misterio y acertijos para adultos, para imprimir: un crimen en una bodega de Mendoza, 24 sospechosos con foto y declaración, 96 hilos de letras. Encontrá la mentira. PDF A4, te llega al instante.">
+<link rel="canonical" href="https://ludolab.app/sin-coartada">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://ludolab.app/sin-coartada">
+<meta property="og:title" content="Sin Coartada · Caso 1: ¿Quién mató a Don Aurelio Funes?">
+<meta property="og:description" content="Una tormenta, una bodega aislada y 24 sospechosos. Resolvé los acertijos, cruzá las declaraciones y encontrá al culpable.">
+<meta property="og:image" content="https://ludolab.app/img/sin-coartada/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#F4F1EA">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4240054562902602');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4240054562902602&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+<!--HEAD-END-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap">
+<style>
+/* Layout: la página imita el expediente del libro. Papel, negro de impresión, tipografía de máquina
+   para las etiquetas y un solo rojo para comprar. */
+:root{
+  --bg:#F4F1EA;--panel:#E9E4D9;--card:#FFFFFF;--ink:#141416;--ink-soft:#55555C;--line:#DCD6CA;
+  --cta:#C8261D;--cta-hover:#A11D16;--buy:#15803D;--buy-hover:#0F6630;--hl:#FFD23F;--blue:#2350C2;--green:#1C8A5E;
+  --f-display:"Archivo","Arial Black",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Courier New",monospace;
+  --r:12px;--shadow:0 18px 40px -22px rgba(20,20,22,.5);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121214;--panel:#1B1B1E;--card:#222226;--ink:#F1EEE7;--ink-soft:#B1AEA7;--line:#33333A;
+  --cta:#E0382E;--cta-hover:#F25248;--buy:#22A04F;--buy-hover:#17803C;--blue:#7C9DF2;--green:#4CC08E;--shadow:0 18px 40px -22px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121214;--panel:#1B1B1E;--card:#222226;--ink:#F1EEE7;--ink-soft:#B1AEA7;--line:#33333A;
+  --cta:#E0382E;--cta-hover:#F25248;--buy:#22A04F;--buy-hover:#17803C;--blue:#7C9DF2;--green:#4CC08E;--shadow:0 18px 40px -22px rgba(0,0,0,.8);color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.4vw,3.7rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);text-transform:uppercase;letter-spacing:.01em}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+section{padding-block:72px}
+.panel{background:var(--panel)}
+
+/* pastillas como las del libro */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;
+  font:600 .78rem/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.pill.solid{background:var(--ink);color:var(--bg)}
+.pill.new{background:#FFF3C4;border-color:#E9B200;color:#18181B}
+.label{font:600 .8rem/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* números de paso como el "1 Tirá el dado" del libro */
+.n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;
+  font:700 .95rem/1 var(--f-display);flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;border:0;cursor:pointer;text-decoration:none;
+  font:800 1.1rem/1 var(--f-body);padding:1.05em 1.7em;border-radius:14px;background:var(--buy);color:#fff;
+  box-shadow:0 4px 0 var(--buy-hover);transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{background:var(--buy-hover)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--buy-hover)}
+.btn[disabled]{opacity:.7;cursor:progress}
+
+/* header */
+header.top{padding-block:16px;border-bottom:1.5px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:700 1.4rem/1 var(--f-display);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo .dot{width:22px;height:22px;border-radius:6px;background:var(--cta);display:grid;place-items:center}
+.logo .dot::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.top a.small{font-weight:800;font-size:.9rem;text-decoration:none;background:var(--buy);color:#fff;border-radius:10px;padding:9px 14px}
+
+/* hero */
+.hero{padding-block:40px 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"copy photo" "cta photo";column-gap:56px;row-gap:26px;align-items:start}
+.hero-copy{grid-area:copy;display:flex;flex-direction:column;gap:18px;min-width:0;align-self:end}
+.hero-photo{grid-area:photo;min-width:0;position:relative}
+.hero-photo img{max-height:620px;border-radius:22px;box-shadow:var(--shadow);aspect-ratio:3/4;object-fit:cover;width:100%}
+.hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font-size:.82rem;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.hero-cta{grid-area:cta;display:flex;flex-direction:column;gap:18px;min-width:0}
+.lead{font-size:1.18rem;color:var(--ink-soft);max-width:36ch}
+.lead b{color:var(--ink)}
+.buyrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.price{display:flex;flex-direction:column;line-height:1.1}
+.price b{font:700 1.9rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.price span{font-size:.85rem;color:var(--ink-soft);font-weight:600}
+.anchor{font-size:.95rem;color:var(--ink-soft);font-weight:600}
+.ticks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:.97rem}
+.ticks li{display:flex;align-items:center;gap:10px}
+.ticks li::before{content:"";width:20px;height:20px;border-radius:50%;flex:none;
+  background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* cómo es un juego */
+.head{display:flex;flex-direction:column;gap:12px;max-width:660px;margin-bottom:36px}
+.head p{color:var(--ink-soft);font-size:1.08rem}
+.showcase{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.shot{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.shot img{border-radius:18px;box-shadow:var(--shadow);width:100%;aspect-ratio:3/4;object-fit:cover}
+.shot figcaption{display:flex;flex-direction:column;gap:8px}
+.shot figcaption strong{font:700 1.15rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.rules{background:var(--card);border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;align-self:center;min-width:0}
+.rules .top-r{padding:20px 22px 6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rules .tit{font:700 1.5rem/1 var(--f-display);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 16px;text-transform:uppercase}
+.rules ol{list-style:none;margin:0;padding:14px 22px 18px;display:flex;flex-direction:column;gap:12px}
+.rules li{display:flex;gap:12px;align-items:center;font:600 1.08rem/1.25 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.rules .win{background:var(--ink);color:var(--bg);padding:14px 22px;font:700 1.05rem/1.25 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.rules .cap{padding:14px 22px 18px;font-size:.95rem;color:var(--ink-soft)}
+.side{display:flex;flex-direction:column;gap:22px;min-width:0}
+
+/* contenido */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cat{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cat h3{text-transform:uppercase;letter-spacing:.02em}
+.cat p{color:var(--ink-soft);font-size:.97rem}
+
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px}
+.why div{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:14px;border-top:2.5px solid var(--ink)}
+.why p{color:var(--ink-soft);font-size:.98rem}
+
+/* historia */
+.story .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.story img{border-radius:18px;box-shadow:var(--shadow);width:100%;aspect-ratio:4/5;object-fit:cover}
+.story-copy{display:flex;flex-direction:column;gap:16px;min-width:0}
+.story blockquote{margin:0;font:500 clamp(1.25rem,2.4vw,1.55rem)/1.4 var(--f-display);color:var(--ink)}
+.story cite{font-style:normal;font-weight:700;color:var(--ink-soft)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step{display:flex;gap:14px;align-items:flex-start;min-width:0}
+.step div{display:flex;flex-direction:column;gap:4px}
+.step p{color:var(--ink-soft)}
+
+/* testimonios (se muestran solo si hay reales en CONFIG) */
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.quotes figure{margin:0;background:var(--card);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0;border:1.5px solid var(--line);position:relative}
+.quotes blockquote{margin:0;font-size:1rem;line-height:1.5}
+.quotes figcaption{display:flex;flex-direction:column;font-size:.9rem;margin-top:auto}
+.quotes figcaption span{color:var(--ink-soft)}
+.stars{color:#F2A900;letter-spacing:2px;font-size:1.05rem}
+.rating{font-weight:600}
+.sample-note{font-size:.9rem;border:2px dashed var(--blue);border-radius:10px;padding:8px 12px;color:var(--ink)}
+.sample-tag{position:absolute;top:12px;right:12px;font:700 .7rem/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--blue);border:1.5px solid var(--blue);border-radius:6px;padding:3px 6px}
+
+/* checkout */
+.buy .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.buy-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.buy-copy img{width:140px;border-radius:12px;box-shadow:var(--shadow);transform:rotate(-4deg)}
+.included{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-weight:600}
+.included li{display:flex;gap:10px;align-items:baseline}
+.included li::before{content:"✓";color:var(--green);font-weight:900}
+.included li.bonus::before{content:"★";color:var(--cta)}
+.included li.no{color:var(--ink-soft);font-weight:500}
+.included li.no::before{content:"✕";color:var(--ink-soft)}
+.box{background:var(--card);border:2.5px solid var(--ink);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:18px;min-width:0;box-shadow:var(--shadow)}
+.box-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.box-top .price b{font-size:2.4rem}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column}
+legend{font-weight:800;margin-bottom:10px;padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:5px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border-radius:10px;font-weight:700;cursor:pointer;color:var(--ink-soft)}
+.seg input:checked + label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible + label{outline:3px solid var(--blue);outline-offset:2px}
+.seg svg{width:18px;height:18px;flex:none}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:700;font-size:.95rem}
+.inp{display:flex;align-items:center;border:2px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;transition:border-color .15s}
+.inp:focus-within{border-color:var(--ink)}
+.inp.bad{border-color:var(--cta)}
+.inp .pre{padding:0 0 0 14px;font-weight:700;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.inp input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:600 1.1rem var(--f-body);padding:15px 14px;outline:none}
+.hint{font-size:.85rem;color:var(--ink-soft)}
+.err .sug{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.err{font-size:.9rem;color:var(--cta);font-weight:700}
+.box .btn{width:100%;font-size:1.2rem}
+.secure{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.85rem;color:var(--ink-soft);text-align:center}
+.mp{font-weight:800;color:#009EE3}
+.pays{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.pays span{font-size:.75rem;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--ink-soft)}
+.guarantee{font-size:.92rem;text-align:center;background:var(--panel);border-radius:12px;padding:10px 14px}
+.demo{border:2px dashed var(--blue);border-radius:14px;padding:14px 16px;font-size:.92rem;display:flex;flex-direction:column;gap:6px}
+.demo code{font-size:.85rem;word-break:break-all}
+
+/* problema, regalo, prueba social */
+#pasa .head{margin-bottom:20px}
+.pains{list-style:none;margin:0 auto;padding:0;display:grid;gap:12px;max-width:720px}
+.pains li{background:var(--panel);border-radius:14px;padding:14px 18px 14px 46px;position:relative;font-weight:600}
+.pains li::before{content:"✕";position:absolute;left:16px;top:13px;color:var(--cta);font-weight:800}
+.pains-fix{max-width:720px;margin:22px auto 0;font-size:1.05rem}
+.gift-box{max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;
+  border:2px dashed var(--ink-soft);border-radius:20px;padding:28px 22px}
+.gift-box h2{margin:0}
+.gift-box p{margin:0}
+.proof{display:flex;align-items:center;gap:8px;font-weight:700;margin:0;font-size:.95rem}
+.proof-ic{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.8rem}
+
+/* conversión */
+.urgency{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#18181B;color:#fff;display:flex;flex-wrap:wrap;
+  justify-content:center;align-items:center;gap:6px 16px;padding:9px 16px;font-size:.92rem;text-align:center}
+.u-txt b{text-transform:uppercase;letter-spacing:.06em}
+.u-timer{display:inline-flex;gap:6px;font-variant-numeric:tabular-nums}
+.u-timer > span{background:rgba(0,0,0,.22);border-radius:6px;padding:2px 7px;font-size:.85rem}
+.u-timer b{font:700 1.05rem/1 var(--f-display);color:var(--hl)}
+.u-timer > span{background:rgba(255,255,255,.12)!important}
+.was{font-size:.95rem;color:var(--ink-soft);font-weight:600}
+.was s,.anchor{color:var(--ink-soft)}
+.off{display:inline-block;background:var(--hl);color:#18181B;font:700 .95rem/1 var(--f-display);border-radius:8px;padding:6px 9px;transform:rotate(-3deg)}
+.big-offer{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.offer-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.offer-row > b{font:700 clamp(2.4rem,5vw,3rem)/1 var(--f-display);font-variant-numeric:tabular-nums}
+.offer-note{font-size:.9rem;color:var(--ink-soft);font-weight:600}
+.btn.big{font-size:1.2rem;padding:1.1em 1.8em;text-transform:uppercase;letter-spacing:.02em;width:100%;max-width:440px}
+@media (prefers-reduced-motion:no-preference){.btn.big{animation:nudge 2.8s ease-in-out 1.5s infinite}
+  @keyframes nudge{0%,88%,100%{transform:none}92%{transform:scale(1.035)}96%{transform:scale(.99)}}}
+.secure-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.88rem;font-weight:600;color:var(--ink-soft)}
+.secure-line > svg{width:16px;height:16px;color:var(--green)}
+.mp-badge{display:inline-flex;align-items:center;gap:5px;background:#009EE3;color:#fff;border-radius:999px;padding:3px 10px 3px 4px;
+  font:800 .8rem/1 var(--f-body);letter-spacing:-.01em;white-space:nowrap}
+.mp-badge svg{width:24px;height:16px}
+.trust{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trust li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.trust svg{width:22px;height:22px;flex:none;color:var(--ink)}
+.trust span{display:flex;flex-direction:column;font-size:.8rem;color:var(--ink-soft);line-height:1.3}
+.trust b{font-size:.9rem;color:var(--ink)}
+.cta-sec{padding-block:0 64px}
+.panel + .cta-sec,.cta-sec.on-panel{background:var(--panel)}
+.cta-block{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;border-top:2.5px solid var(--ink);padding-top:40px}
+.cta-title{font:700 clamp(1.3rem,3vw,1.7rem)/1.15 var(--f-display);text-wrap:balance}
+.cta-block .offer-row{justify-content:center}
+.cta-block .secure-line{justify-content:center}
+.stack{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.stack-copy{display:flex;flex-direction:column;gap:14px;min-width:0}
+.incl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.incl li{display:flex;gap:12px;align-items:flex-start}
+.incl svg{width:24px;height:24px;flex:none;color:#fff;background:var(--green);border-radius:50%;padding:4px}
+.incl span{display:flex;flex-direction:column;color:var(--ink-soft);font-size:.95rem}
+.incl b{color:var(--ink);font-size:1.05rem}
+.stack-price{background:var(--card);border:2.5px solid var(--ink);border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;box-shadow:var(--shadow);min-width:0}
+.sp-was{color:var(--ink-soft);font-weight:600}
+.sp-now{font:600 1.1rem/1.1 var(--f-display);text-transform:uppercase}
+.sp-now b{display:block;font-size:3.2rem;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums}
+.sp-save{font-size:.9rem;color:var(--ink-soft)}
+.sp-save b{color:var(--cta);font-variant-numeric:tabular-nums}
+.box-urg{background:var(--panel);border-radius:10px;padding:8px 12px;text-align:center;font-size:.92rem;font-weight:600}
+.box-urg b{color:var(--cta);font-variant-numeric:tabular-nums}
+.box .btn.big{max-width:none}
+.sticky .anchor{font-size:.8rem}
+.sticky .price span{color:var(--cta);font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  .stack{grid-template-columns:1fr;gap:28px}
+  .trust{grid-template-columns:1fr 1fr}
+  .btn.big{max-width:none}
+}
+@media (max-width:380px){.trust{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:760px;display:flex;flex-direction:column}
+.faq details{border-bottom:1.5px solid var(--line);padding-block:18px}
+.faq summary{cursor:pointer;font:700 1.1rem/1.3 var(--f-body);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 1.5rem/1 var(--f-display);color:var(--cta);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:10px;color:var(--ink-soft)}
+
+footer{padding-block:40px 120px;border-top:1.5px solid var(--line);font-size:.9rem;color:var(--ink-soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:inherit}
+.foot-links{flex-basis:100%}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1.5px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:0 -8px 24px -12px rgba(0,0,0,.3);transition:transform .25s}
+.sticky.hide{transform:translateY(110%)}
+.sticky .price b{font-size:1.4rem}
+.sticky .btn{padding:.85em 1.3em;font-size:1rem}
+
+@media (max-width:860px){
+  .why{grid-template-columns:repeat(2,1fr)}
+  .showcase{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  section{padding-block:52px}
+  .hero{padding-block:24px 48px}
+  .hero .wrap{grid-template-columns:1fr;grid-template-areas:"copy" "photo" "cta";row-gap:22px}
+  .hero-photo img{aspect-ratio:16/11;object-position:50% 40%}
+  .buy .wrap,.story .wrap{grid-template-columns:1fr;gap:28px}
+  .story img{aspect-ratio:4/3}
+  .steps{grid-template-columns:1fr;gap:20px}
+  .sticky{display:flex}
+  .top a.small{display:none}
+}
+@media (max-width:480px){
+  .why{grid-template-columns:1fr}
+  .box{padding:22px 18px}
+  .buyrow .btn{flex:1}
+}
+
+/* Hojas del PDF: son renders digitales (no fotos), se muestran como hojas de papel sobre la mesa */
+.sheet{display:block;background:#fff;border-radius:3px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(24,24,27,.07),0 18px 32px -18px rgba(24,24,27,.55)}
+.sheet img,.shot .sheet img,.story .sheet img{width:100%;height:auto;aspect-ratio:827/1170;object-fit:cover;border-radius:0;box-shadow:none;max-height:none}
+.hero-book{position:relative;margin:0;background:var(--panel);border-radius:22px;aspect-ratio:5/6;overflow:hidden;min-width:0;grid-area:photo}
+.hero-book .sheet{position:absolute}
+.hero-book .s1{width:46%;left:3%;top:21%;transform:rotate(-7deg)}
+.hero-book .s2{width:46%;right:3%;top:21%;transform:rotate(6deg)}
+.hero-book .s0{width:62%;left:19%;top:8%;z-index:2;box-shadow:0 0 0 1px rgba(24,24,27,.08),0 26px 44px -18px rgba(24,24,27,.6)}
+.hero-book figcaption{position:absolute;left:14px;bottom:14px;z-index:3;background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font-size:.82rem;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.shot .sheet{transform:rotate(-1deg)}
+.side .shot .sheet{transform:rotate(1.4deg)}
+.pages{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 24px;margin-top:44px}
+.pages figure{margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pages figure:nth-child(odd) .sheet{transform:rotate(-1.6deg)}
+.pages figure:nth-child(even) .sheet{transform:rotate(1.3deg)}
+.pages figcaption{display:flex;flex-direction:column;gap:8px}
+.pages figcaption strong{font:700 1rem/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.pages .pill{font-size:.7rem;padding:4px 9px}
+.story .sheet{transform:rotate(-2deg);max-width:440px;width:100%;justify-self:center}
+.buy-copy img{border-radius:4px}
+@media (max-width:860px){.pages{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  .hero-book{aspect-ratio:1/.82}
+  .hero-book .s0{width:46%;left:27%;top:5%}
+  .hero-book .s1{width:37%;left:5%;top:15%}
+  .hero-book .s2{width:37%;right:5%;top:15%}
+  .story .sheet{max-width:300px}
+}
+@media (max-width:480px){.pages{gap:24px 16px}.pages figcaption strong{font-size:.9rem}}
+/* order bump: complemento opcional dentro del formulario */
+.bump{border:2px dashed var(--ink);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--soft,var(--panel));transition:border-color .15s}
+.bump.on{border-style:solid;border-color:var(--green)}
+.bump-head{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:start}
+.bump-head img{width:88px;height:auto}
+.bump-title{font:700 1.08rem/1.2 var(--f-display);margin:0 0 4px}
+.bump-desc{margin:0;font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.bump-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:.84rem;font-weight:700}
+.bump-list li{display:flex;gap:6px;align-items:baseline}
+.bump-list li::before{content:"✓";color:var(--green);font-weight:900}
+.bump-pick{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px;border-radius:12px;background:var(--card);border:2px solid var(--line);cursor:pointer;font-weight:800;font-size:.98rem;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.bump.on .bump-pick{border-color:var(--green)}
+.bump-pick input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.bump-check{flex:none;width:26px;height:26px;border-radius:7px;border:2.5px solid var(--ink);display:grid;place-items:center;background:var(--card)}
+.bump-check svg{width:16px;height:16px;opacity:0}
+.bump-pick input:checked + .bump-check{background:var(--green);border-color:var(--green)}
+.bump-pick input:checked + .bump-check svg{opacity:1}
+.bump-pick input:focus-visible + .bump-check{outline:3px solid var(--blue);outline-offset:2px}
+.bump-pick b{white-space:nowrap}
+.bump-note{margin:0;font-size:.8rem;color:var(--ink-soft)}
+.bump-more{align-self:flex-start;background:none;border:0;padding:2px 0;font:600 .86rem/1.3 var(--f-body);color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bump-more::after{content:" ▾"}
+.bump-more[aria-expanded="true"]::after{content:" ▴"}
+.bump-info{font-size:.88rem;line-height:1.5;color:var(--ink);display:flex;flex-direction:column;gap:8px;border-top:1.5px solid var(--line);padding-top:10px}
+.bump-info p{margin:0}
+.bump-pages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bump-pages img{width:100%;height:auto;border:1.5px solid var(--line);border-radius:4px;background:#fff}
+.summary{display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.summary div{display:flex;justify-content:space-between;gap:12px}
+.summary span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.summary .sum-total{border-top:1.5px solid var(--line);padding-top:6px;margin-top:2px;font-weight:800;font-size:1.02rem}
+
+/* Sin Coartada: estética de expediente policial. Negro, papel y un solo rojo. */
+.top .logo .dot{background:var(--ink)}
+.case-tag{font:600 .78rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:7px 10px;border-radius:4px;align-self:flex-start}
+h1{font-family:var(--f-display);text-transform:none}
+.label{font-family:var(--f-mono);letter-spacing:.14em}
+.pill{font-family:var(--f-mono);border-radius:4px;letter-spacing:.08em}
+.tape{background:repeating-linear-gradient(-45deg,#F2C300 0 22px,#18181B 22px 44px);height:10px}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:2.5px solid var(--ink);border-radius:var(--r);background:var(--card);overflow:hidden}
+.timeline li{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px 16px;border-top:1.5px solid var(--line);align-items:baseline}
+.timeline li:first-child{border-top:0}
+.timeline b{font:700 1rem/1 var(--f-mono);background:var(--ink);color:var(--bg);padding:5px 7px;border-radius:4px;text-align:center}
+.timeline li:last-child b{background:var(--cta)}
+.case-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
+.case-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.case-copy .q{font:700 clamp(1.3rem,2.6vw,1.6rem)/1.2 var(--f-display)}
+.case-grid .sheet{transform:rotate(-1.5deg);max-width:420px;width:100%;justify-self:center}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:44px}
+.howto > div{display:flex;gap:14px;align-items:flex-start;min-width:0}
+.howto > div > div{display:flex;flex-direction:column}
+.rules li{text-transform:none;letter-spacing:0;font:600 1rem/1.35 var(--f-body)}
+.rules .win{text-transform:none;letter-spacing:0;font:700 1rem/1.35 var(--f-body)}
+.howto h3{margin-bottom:4px}
+.howto p{color:var(--ink-soft);font-size:.97rem}
+.other{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;border:2.5px solid var(--ink);border-radius:22px;padding:24px;background:var(--card);box-shadow:var(--shadow)}
+.other img{width:170px;transform:rotate(-3deg);box-shadow:0 14px 28px -14px rgba(0,0,0,.6)}
+.other div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.other .btn{align-self:flex-start;background:var(--ink);box-shadow:0 4px 0 #000}
+.other .btn:hover{background:#000}
+@media (max-width:760px){
+  .case-grid{grid-template-columns:1fr;gap:28px}
+  .howto{grid-template-columns:1fr}
+  .other{grid-template-columns:1fr;text-align:left}
+  .other img{width:130px}
+}
+
+</style>
+<!-- SEO:INICIO -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Product","@id":"https://ludolab.app/sin-coartada#producto","name":"Sin Coartada · Caso 1: Muerte en la Bodega Los Aromos","description":"Libro de misterio y acertijos para adultos, para imprimir: un crimen en una bodega de Mendoza, 24 sospechosos con foto y declaración, 96 hilos de letras. Encontrá la mentira. PDF A4, te llega al instante.","image":"https://ludolab.app/img/sin-coartada/tapa.jpg","url":"https://ludolab.app/sin-coartada","brand":{"@type":"Brand","name":"LudoLab"},"category":"Ebook imprimible (PDF)","audience":{"@type":"PeopleAudience","audienceType":"Para adultos · solo o de a dos"},"offers":{"@type":"Offer","url":"https://ludolab.app/sin-coartada","price":"12999","priceCurrency":"ARS","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@id":"https://ludolab.app/#org"},"areaServed":"AR"}},{"@type":"FAQPage","@id":"https://ludolab.app/sin-coartada#preguntas","mainEntity":[{"@type":"Question","name":"¿Qué recibo y cuándo?","acceptedAnswer":{"@type":"Answer","text":"Un PDF tamaño A4 de 64 páginas con el caso completo, listo para imprimir. Apenas se aprueba el pago se abre tu ebook, y además te llega a tu mail un link que es tuyo para siempre."}},{"@type":"Question","name":"¿Es un libro físico?","acceptedAnswer":{"@type":"Answer","text":"No. Es un PDF para imprimir en casa o en una fotocopiadora. No enviamos nada por correo."}},{"@type":"Question","name":"¿Cómo se juega?","acceptedAnswer":{"@type":"Answer","text":"Cada uno de los 24 sospechosos tiene un expediente con foto y declaración. A cada declaración le faltan cuatro palabras, escondidas en cuatro hilos de letras: las encontrás uniendo letras vecinas, como una víbora. Con las declaraciones completas, cruzás los testimonios en la libreta del detective hasta que una coartada no cierra."}},{"@type":"Question","name":"¿Qué necesito?","acceptedAnswer":{"@type":"Answer","text":"Las hojas impresas, un lápiz y algunos resaltadores de colores para marcar las palabras en los hilos de letras."}},{"@type":"Question","name":"¿Para quién es?","acceptedAnswer":{"@type":"Answer","text":"Para adultos y adolescentes grandes a los que les gustan los misterios, las sopas de letras y los acertijos de lógica. No hace falta experiencia: el libro explica cómo se juega con un ejemplo resuelto."}},{"@type":"Question","name":"¿Se puede jugar en grupo?","acceptedAnswer":{"@type":"Answer","text":"Está pensado para resolverlo solo o de a dos, a tu ritmo. Si se juntan más, pueden repartirse los expedientes. Si buscás un caso con reglas para jugar en grupo, el Caso 2 (Muerte en el Teatro Variedades) trae un modo juntada para 2 a 6 personas, con puntaje."}},{"@type":"Question","name":"¿Tiene la solución?","acceptedAnswer":{"@type":"Answer","text":"Sí. Al final están las soluciones de los 96 hilos de letras y la resolución completa del caso, explicada paso a paso, con los expedientes que prueban cada punto."}},{"@type":"Question","name":"¿Tengo que jugar los casos en orden?","acceptedAnswer":{"@type":"Answer","text":"No. Cada caso es una historia completa e independiente, con sus propios sospechosos. Podés empezar por el que más te guste."}},{"@type":"Question","name":"¿Cómo puedo pagar?","acceptedAnswer":{"@type":"Answer","text":"Con todo lo que acepta Mercado Pago: tarjeta de crédito, débito, dinero en cuenta o efectivo en Pago Fácil y Rapipago. Si pagás en efectivo, te llega cuando se acredita el pago."}},{"@type":"Question","name":"¿Puedo imprimirlo varias veces?","acceptedAnswer":{"@type":"Answer","text":"Sí, todas las veces que quieras para vos y tu grupo. Lo que no se permite es revenderlo ni compartir el archivo."}},{"@type":"Question","name":"¿Lo puedo regalar?","acceptedAnswer":{"@type":"Answer","text":"Sí. Poné el mail de quien lo va a recibir y le llega directo con su link. Si preferís, compralo con tu mail, imprimilo y regalalo anillado."}},{"@type":"Question","name":"¿Y si no me convence?","acceptedAnswer":{"@type":"Answer","text":"Tenés 7 días de garantía: nos escribís y te devolvemos el dinero, sin vueltas."}},{"@type":"Question","name":"¿Y si no me llega?","acceptedAnswer":{"@type":"Answer","text":"Revisá Spam o Promociones. Si igual no aparece, pedilo de nuevo en ludolab.app/recuperar y te llega al instante."}},{"@type":"Question","name":"¿Tengo otra duda, a quién le escribo?","acceptedAnswer":{"@type":"Answer","text":"Escribinos a @ludolab.ar en Instagram o desde ludolab.app/contacto. Si es por una compra, contanos tu número de pago (está en el mail de Mercado Pago)."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LudoLab Ebooks","item":"https://ludolab.app/"},{"@type":"ListItem","position":2,"name":"Sin Coartada · Caso 1: Muerte en la Bodega Los Aromos","item":"https://ludolab.app/sin-coartada"}]},{"@type":"Organization","@id":"https://ludolab.app/#org","name":"LudoLab","alternateName":["LudoLab Ebooks","Ludo Lab"],"url":"https://ludolab.app/","description":"Emprendimiento familiar argentino que hace ebooks de juegos para imprimir y jugar en familia, sin pantallas: juegos con dados, con cartas españolas, escape room de cumpleaños, juegos para las vacaciones y para adultos mayores.","areaServed":{"@type":"Country","name":"Argentina"},"sameAs":["https://www.instagram.com/ludolab.ar/"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://ludolab.app/contacto","availableLanguage":"es"}}]}
+</script>
+<!-- SEO:FIN -->
+</head>
+<body>
+
+<div class="urgency" role="status">
+  <span class="u-txt"><b class="js-promo-name">Precio especial de Navidad</b> · termina en</span>
+  <span class="u-timer" aria-label="Tiempo restante de la promoción"><span id="cd-dw"><b id="cd-d">00</b>d</span><span><b id="cd-h">05</b>h</span><span><b id="cd-m">12</b>m</span><span><b id="cd-s">33</b>s</span></span>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="dot"></span>LudoLab</a>
+    <a class="small js-cta" href="#comprar" data-cta="header">Quiero el ebook ahora</a>
+  </div>
+</header>
+<div class="tape" aria-hidden="true"></div>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="case-tag">Sin Coartada · Caso 1 · Muerte en la Bodega Los Aromos</span>
+      <div class="pills"><span class="pill new">Nuevo</span><span class="pill">Misterio para imprimir</span><span class="pill">Para adultos</span></div>
+      <h1>¿Quién mató a Don Aurelio Funes?</h1>
+      <p class="lead"><b>Una noche de tormenta, 24 personas encerradas en una bodega de Mendoza y un muerto en la cava.</b> Cada sospechoso tiene su expediente con foto y declaración, pero a las declaraciones les faltan palabras. Resolvé los acertijos de letras, completalas y encontrá quién miente.</p>
+      <p class="proof js-proof" hidden><span class="proof-ic" aria-hidden="true">✓</span><span class="js-proof-txt"></span></p>
+      <div class="pills"><span class="pill">24 sospechosos</span><span class="pill">96 acertijos</span><span class="pill">Solo o de a dos</span><span class="pill">64 páginas A4</span></div>
+    </div>
+    <figure class="hero-book">
+      <span class="sheet s1"><img src="/img/sin-coartada/pag-4.jpg" alt="Página de muestra: el plano de la finca" width="827" height="1170"></span>
+      <span class="sheet s2"><img src="/img/sin-coartada/pag-5.jpg" alt="Página de muestra: expediente 01, Rosario Gil, la enóloga" width="827" height="1170"></span>
+      <span class="sheet s0"><img src="/img/sin-coartada/tapa.jpg" alt="Tapa del libro Sin Coartada, Caso 1: Muerte en la Bodega Los Aromos. ¿Quién mató a Don Aurelio Funes?" width="900" height="1273"></span>
+      <figcaption>Así se ve el PDF: tapa y páginas de adentro</figcaption>
+    </figure>
+    <div class="hero-cta">
+      <div class="big-offer">
+        <span class="pill new js-promo-pill">Precio de Navidad</span>
+        <div class="offer-row"><span class="was">Antes <s class="js-anchor">$16.999</s></span><b class="js-price">$12.999</b><span class="off js-off">-24%</span></div>
+        <span class="offer-note">Pago único · Libro imprimible · Lo abrís al instante y te llega a tu mail</span>
+      </div>
+      <a class="btn big js-cta" href="#comprar" data-cta="hero">Quiero el ebook ahora</a>
+      <p class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></p>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b>Entrega al instante</b>Apenas se aprueba el pago</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><span><b>A tu mail</b>Con un link que es tuyo para siempre</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span><b>PDF imprimible A4</b>Imprimís cuando quieras</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Pago 100% seguro</b>Con Mercado Pago</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pasa">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">¿Te pasa?</span>
+      <h2>Ya sabés quién es el asesino antes de la página 50</h2>
+    </div>
+    <ul class="pains">
+      <li>Las novelas policiales se volvieron previsibles: adivinás el final enseguida.</li>
+      <li>Las sopas de letras y los crucigramas ya no te desafían.</li>
+      <li>A la noche querés algo para hacer que no sea mirar el celular.</li>
+      <li>Los juegos de misterio en caja están carísimos y se juegan una sola vez.</li>
+    </ul>
+    <p class="pains-fix"><b>En Sin Coartada el detective sos vos.</b> Leés las declaraciones, resolvés los acertijos que esconden lo que dijo cada sospechoso y cruzás los testimonios hasta encontrar la mentira. Nadie te cuenta el final: lo descubrís.</p>
+  </div>
+</section>
+
+<section class="panel" id="caso">
+  <div class="wrap">
+    <div class="case-grid">
+      <span class="sheet"><img src="/img/sin-coartada/pag-3.jpg" alt="Página del libro: El caso, con la historia, la línea de tiempo y la lista de los 24 expedientes" width="827" height="1170" loading="lazy"></span>
+      <div class="case-copy">
+        <span class="label">El caso</span>
+        <h2>Alguien miente. Tu trabajo es descubrir quién.</h2>
+        <p>Bodega Los Aromos, Luján de Cuyo, Mendoza. Sábado de cierre de vendimia. Don Aurelio Funes, 71 años, dueño de la bodega, reunió a su familia, al personal y a algunos invitados para una cena de cata en la casona de la finca. A las 23:00 una tormenta de granizo cortó el único camino: nadie entró ni salió hasta el amanecer.</p>
+        <ol class="timeline" aria-label="Línea de tiempo de la noche del crimen"><li><b>21:00</b><span>Empieza la cena de cata en el salón.</span></li><li><b>22:30</b><span>Brindis. Don Aurelio anuncia que “esta noche se ordenan las cuentas de la casa”.</span></li><li><b>23:00</b><span>Empieza el granizo. Se corta el camino.</span></li><li><b>23:10</b><span>Don Aurelio baja a la cava. Es la última vez que lo ven con vida.</span></li><li><b>23:30</b><span>La enóloga lo encuentra muerto.</span></li></ol>
+        <p class="q">24 personas estaban en la finca. Una sola no tiene coartada que cierre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como-se-juega">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Cómo se juega</span>
+      <h2>Cada declaración esconde un acertijo</h2>
+      <p>No alcanza con leer: a cada declaración le faltan cuatro palabras, y para saber qué dijo cada sospechoso tenés que encontrarlas en los hilos de letras.</p>
+    </div>
+    <div class="howto">
+      <div><span class="n">1</span><div><h3>Abrís el expediente</h3><p>Foto, ficha, dónde estaba y su declaración, con cuatro huecos numerados.</p></div></div>
+      <div><span class="n">2</span><div><h3>Resolvés los hilos</h3><p>Uní letras vecinas como una víbora. La palabra que sobra, la intrusa o las letras sueltas completan cada hueco.</p></div></div>
+      <div><span class="n">3</span><div><h3>Encontrás la mentira</h3><p>Anotás en la libreta quién estaba dónde. Los testimonios se cruzan hasta que una coartada no cierra.</p></div></div>
+    </div>
+    <div class="showcase">
+      <figure class="shot">
+        <span class="sheet"><img src="/img/sin-coartada/pag-5.jpg" alt="Página del libro: expediente 01, Rosario Gil, enóloga de la bodega, con foto, ficha y declaración con cuatro huecos para completar" width="827" height="1170" loading="lazy"></span>
+        <figcaption><strong>Expediente 01 · Rosario Gil</strong><div class="pills"><span class="pill">Enóloga</span><span class="pill">Encontró el cuerpo</span></div></figcaption>
+      </figure>
+      <div class="side">
+        <div class="rules" aria-label="Los tres tipos de hilos de letras">
+          <div class="top-r"><span class="tit">Hilos de letras</span><span class="label">3 tipos</span></div>
+          <ol>
+            <li><span class="n">1</span>Palabra que falta: las letras que sobran forman la palabra.</li>
+            <li><span class="n">2</span>La que no encaja: todas son del tema, menos una.</li>
+            <li><span class="n">3</span>Letras sueltas: leelas en orden y aparece la palabra.</li>
+          </ol>
+          <div class="win">Cada palabra completa un hueco de la declaración.</div>
+        </div>
+        <figure class="shot">
+          <span class="sheet"><img src="/img/sin-coartada/pag-6.jpg" alt="Página del libro: los cuatro hilos de letras del expediente 01, cada uno esconde la palabra que falta en la declaración" width="827" height="1170" loading="lazy"></span>
+          <figcaption><strong>Los 4 hilos de cada expediente</strong><div class="pills"><span class="pill">96 en total</span></div></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="pages">
+      <figure>
+        <span class="sheet"><img src="/img/sin-coartada/pag-4.jpg" alt="Página del libro: plano ilustrado de la finca con la casona, la cava subterránea, el parral y el patio" width="827" height="1170" loading="lazy"></span>
+        <figcaption><strong>El plano de la finca</strong><div class="pills"><span class="pill">Casona, cava y parral</span></div></figcaption>
+      </figure>
+      <figure>
+        <span class="sheet"><img src="/img/sin-coartada/pag-19.jpg" alt="Página del libro: expediente 08, Ramón Ledesma, capataz de la finca" width="827" height="1170" loading="lazy"></span>
+        <figcaption><strong>Expediente 08 · Ramón Ledesma</strong><div class="pills"><span class="pill">Capataz de la finca</span></div></figcaption>
+      </figure>
+      <figure>
+        <span class="sheet"><img src="/img/sin-coartada/pag-53.jpg" alt="Página del libro: libreta del detective, una tabla para anotar dónde estaba cada sospechoso y qué vio" width="827" height="1170" loading="lazy"></span>
+        <figcaption><strong>Libreta del detective</strong><div class="pills"><span class="pill">Para anotar</span></div></figcaption>
+      </figure>
+      <figure>
+        <span class="sheet"><img src="/img/sin-coartada/pag-55.jpg" alt="Página del libro: la acusación, con preguntas para escribir quién fue, cómo y por qué" width="827" height="1170" loading="lazy"></span>
+        <figcaption><strong>La acusación</strong><div class="pills"><span class="pill">Tu veredicto</span></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="cta-block">
+      <p class="cta-title">¿Te animás a resolverlo?</p>
+      <div class="offer-row"><span class="was">Antes <s class="js-anchor">$16.999</s></span><b class="js-price">$12.999</b><span class="off js-off">-24%</span></div>
+      <a class="btn big js-cta" href="#comprar" data-cta="juego">Quiero el ebook ahora</a>
+      <p class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra segura con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios" hidden>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Reseñas</span>
+      <h2>Lo que dicen quienes ya lo resolvieron</h2>
+      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b class="js-avg">5,0</b> · <span class="js-count">10</span> reseñas</p>
+      <p class="sample-note" id="sample-note" hidden>Reseñas de ejemplo para probar el diseño. Solo se ven en la vista previa.</p>
+    </div>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<section class="panel" id="incluye">
+  <div class="wrap">
+    <div class="stack">
+      <div class="stack-copy">
+        <span class="label">¿Qué incluye?</span>
+        <h2>Todo lo que te llevás hoy</h2>
+        <ul class="incl">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>El caso completo: Muerte en la Bodega Los Aromos</b>PDF A4 de 64 páginas, en blanco y negro</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>24 expedientes con foto, ficha y declaración</b>Familia, personal e invitados de la finca</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>96 hilos de letras</b>Cuatro acertijos por sospechoso, de tres tipos distintos</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Plano de la finca, libreta del detective y acusación</b>Todo lo que necesitás para investigar</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Soluciones y resolución del caso</b>Al final del libro, para comprobar si acertaste</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Entrega al instante</b>Se abre apenas pagás y te llega a tu mail</span></li>
+        </ul>
+      </div>
+      <div class="stack-price">
+        <span class="pill new js-promo-pill">Precio de Navidad</span>
+        <p class="sp-was">Precio normal: <s class="js-anchor">$16.999</s></p>
+        <p class="sp-now">Hoy solo <b class="js-price">$12.999</b></p>
+        <p class="sp-save">Ahorrás <b class="js-save">$4.000</b> · La promo termina en <b class="js-cd-inline">00:00:00</b></p>
+        <a class="btn big js-cta" href="#comprar" data-cta="incluye">Quiero el ebook ahora</a>
+        <p class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago seguro con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></p>
+        <div class="pays"><span>Crédito</span><span>Débito</span><span>Dinero en cuenta</span><span>Efectivo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="por-que">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Por qué engancha</span>
+      <h2>Una novela policial que resolvés vos</h2>
+    </div>
+    <div class="why"><div><h3>Un acertijo en cada declaración</h3><p>Las palabras que faltan están escondidas en hilos de letras. Sin resolverlos, no sabés qué dijo cada uno.</p></div><div><h3>24 sospechosos con foto</h3><p>Familia, personal e invitados. Cada uno con ficha, foto y su versión de la noche.</p></div><div><h3>Los testimonios se cruzan</h3><p>Lo que uno dice confirma o contradice lo que dijo otro. Una sola coartada no cierra.</p></div><div><h3>A tu ritmo</h3><p>Un expediente por día es un buen ritmo. Ideal para la mesa de luz o un domingo de lluvia.</p></div><div><h3>Con plano y libreta</h3><p>El plano de la finca y una libreta del detective para anotar quién estaba dónde.</p></div><div><h3>La solución al final</h3><p>Las respuestas de los 96 hilos y la resolución completa del caso, explicada paso a paso.</p></div></div>
+  </div>
+</section>
+
+<section class="gift">
+  <div class="wrap">
+    <div class="gift-box">
+      <span class="label">Para regalar</span>
+      <h2>Un regalo para quien no larga los policiales</h2>
+      <p>¿Lo querés regalar? En el formulario poné el mail de quien lo va a recibir y le llega directo, con su link para siempre. También podés comprarlo con tu mail, imprimirlo, anillarlo y regalarlo con un par de resaltadores.</p>
+      <a class="btn js-cta" href="#comprar" data-cta="regalo">Quiero el ebook ahora</a>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="otro-caso">
+  <div class="wrap">
+    <div class="other">
+      <img src="/img/sin-coartada-2/tapa.jpg" alt="Tapa de Sin Coartada, Caso 2: Muerte en el Teatro Variedades" width="900" height="1273" loading="lazy">
+      <div>
+        <span class="label">También en la serie</span>
+        <h2>Sin Coartada · Caso 2: Muerte en el Teatro Variedades</h2>
+        <p>Estreno a sala llena en San Telmo. La gran dama del teatro argentino no entra a escena en el segundo acto: está muerta en su camarín, y el asesino sigue adentro del teatro. Otros 24 sospechosos, 96 acertijos nuevos y modo juntada para resolverlo en grupo.</p>
+        <p><b>Si comprás este caso, te lo llevás por $7.999 en vez de $12.999.</b> Marcá la casilla al pagar.</p>
+        <a class="btn" href="/sin-coartada-2">Ver el Caso 2</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Cómo es la compra</span>
+      <h2>En dos minutos lo tenés en tus manos</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><h3>Dejás tu mail</h3><p>Es el único dato que te pedimos.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h3>Pagás con Mercado Pago</h3><p>Tarjeta, débito, dinero en cuenta o efectivo.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h3>Descargás e imprimís</h3><p>Apenas se aprueba el pago aparece el botón de descarga y te llega el link a tu mail.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="buy panel" id="comprar">
+  <div class="wrap">
+    <div class="buy-copy">
+      <img src="/img/sin-coartada/tapa.jpg" alt="" width="900" height="1273" loading="lazy">
+      <span class="label">Último paso</span>
+      <h2>Dejá tu mail y abrí el caso</h2>
+      <ul class="included">
+        <li>1 PDF tamaño A4 de 64 páginas</li>
+        <li>24 expedientes y 96 hilos de letras</li>
+        <li>Plano, libreta del detective, acusación y soluciones</li>
+        <li>Para imprimir todas las veces que quieras</li>
+        <li>Entrega inmediata en tu mail</li>
+        <li>Pagás con Mercado Pago: tarjeta, débito o efectivo</li>
+        <li class="no">Es digital: no incluye libro impreso</li>
+      </ul>
+    </div>
+
+    <form class="box" id="buy-form" novalidate>
+      <div class="box-top">
+        <div class="price"><span class="was">Antes <s class="js-anchor">$16.999</s></span><b class="js-price">$12.999</b><span>pago único · ARS</span></div>
+        <span class="off js-off">-24%</span>
+      </div>
+
+      <p class="box-urg">La promo termina en <b class="js-cd-inline">00:00:00</b></p>
+
+      <div class="field" id="f-email">
+        <label for="email">Tu mail <span style="font-weight:500">(ahí te mandamos el libro)</span></label>
+        <div class="inp"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nombre@gmail.com"></div>
+      </div>
+      <div class="bump" id="bump">
+        <div class="bump-head">
+          <img src="/img/sin-coartada-2/miniatura.webp" alt="Tapa de Sin Coartada, Caso 2" width="300" height="424" loading="lazy">
+          <div>
+            <p class="bump-title">¡Sumá el Caso 2: Muerte en el Teatro Variedades!</p>
+            <p class="bump-desc">Otro crimen completo: noche de estreno en San Telmo y la gran dama del teatro muerta en su camarín. Trae modo juntada para resolverlo en grupo.</p>
+          </div>
+        </div>
+        <ul class="bump-list">
+        <li>24 sospechosos nuevos.</li>
+        <li>96 hilos de letras.</li>
+        <li>Modo juntada de 2 a 6.</li>
+        <li>PDF A4 de 65 páginas.</li>
+        </ul>
+        <label class="bump-pick" for="bump-cb">
+          <input type="checkbox" id="bump-cb" name="complemento">
+          <span class="bump-check" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>Sí, quiero agregar el Caso 2 por <b class="js-bump-price">$7.999</b> <s>$12.999</s>.</span>
+        </label>
+        <p class="bump-note">Producto digital para descargar e imprimir. No incluye un libro físico.</p>
+        <button class="bump-more" type="button" aria-expanded="false" aria-controls="bump-info">Ver qué incluye</button>
+        <div class="bump-info" id="bump-info" hidden>
+          <p>Un caso nuevo y completo: Leonor Bazán, 64 años, festejaba cuarenta años de carrera con el estreno de “La última función”. A las 22:18 no entró a escena. La portera jura que nadie salió por la puerta de artistas.</p>
+          <p>Se juega igual que este libro: 24 expedientes con foto y declaración, cuatro hilos de letras por sospechoso, plano del teatro, libreta del detective, acusación y resolución.</p>
+          <p>Además trae un modo juntada para resolverlo en grupo de 2 a 6 personas, con reparto de expedientes, ronda de declaraciones, acusación en secreto y puntaje.</p>
+          <p>Archivo PDF en tamaño A4, listo para imprimir. Te llega en el mismo link que este libro.</p>
+          <div class="bump-pages">
+            <img src="/img/sin-coartada-2/pag-5.jpg" alt="Caso 2: El plano del teatro" width="827" height="1170" loading="lazy">
+            <img src="/img/sin-coartada-2/pag-6.jpg" alt="Caso 2: Expediente 01" width="827" height="1170" loading="lazy">
+            <img src="/img/sin-coartada-2/pag-3.jpg" alt="Caso 2: Modo juntada" width="827" height="1170" loading="lazy">
+            <img src="/img/sin-coartada-2/pag-7.jpg" alt="Caso 2: Hilos de letras" width="827" height="1170" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="summary" id="summary" aria-live="polite">
+        <div><span>Sin Coartada · Caso 1</span><span class="js-price">$12.999</span></div>
+        <div id="sum-bump" hidden><span>Sin Coartada · Caso 2</span><span class="js-bump-price">$7.999</span></div>
+        <div class="sum-total"><span>Total</span><span class="js-total">$12.999</span></div>
+      </div>
+      <p class="err" id="err" hidden></p>
+
+      <button class="btn big" type="submit" id="pay-btn"><span class="js-pay-label">Pagar con Mercado Pago</span> · <span class="js-total">$12.999</span></button>
+
+      <div class="secure">
+        <span class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago 100% seguro con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></span>
+        <div class="pays"><span>Crédito</span><span>Débito</span><span>Dinero en cuenta</span><span>Efectivo</span></div>
+      </div>
+      <p class="guarantee" id="guarantee" hidden><strong>Garantía de 7 días.</strong> Si no te convence, te devolvemos el dinero. Solo tenés que escribirnos.</p>
+      <div class="demo" id="demo" hidden></div>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head"><span class="label">Preguntas frecuentes</span><h2>Lo que más nos preguntan</h2></div>
+    <div class="faq">
+      <details open><summary>¿Qué recibo y cuándo?</summary><p>Un PDF tamaño A4 de 64 páginas con el caso completo, listo para imprimir. Apenas se aprueba el pago se abre tu ebook, y además te llega a tu mail un link que es tuyo para siempre.</p></details>
+      <details><summary>¿Es un libro físico?</summary><p>No. Es un PDF para imprimir en casa o en una fotocopiadora. No enviamos nada por correo.</p></details>
+      <details><summary>¿Cómo se juega?</summary><p>Cada uno de los 24 sospechosos tiene un expediente con foto y declaración. A cada declaración le faltan cuatro palabras, escondidas en cuatro hilos de letras: las encontrás uniendo letras vecinas, como una víbora. Con las declaraciones completas, cruzás los testimonios en la libreta del detective hasta que una coartada no cierra.</p></details>
+      <details><summary>¿Qué necesito?</summary><p>Las hojas impresas, un lápiz y algunos resaltadores de colores para marcar las palabras en los hilos de letras.</p></details>
+      <details><summary>¿Para quién es?</summary><p>Para adultos y adolescentes grandes a los que les gustan los misterios, las sopas de letras y los acertijos de lógica. No hace falta experiencia: el libro explica cómo se juega con un ejemplo resuelto.</p></details>
+      <details><summary>¿Se puede jugar en grupo?</summary><p>Está pensado para resolverlo solo o de a dos, a tu ritmo. Si se juntan más, pueden repartirse los expedientes. Si buscás un caso con reglas para jugar en grupo, el Caso 2 (Muerte en el Teatro Variedades) trae un modo juntada para 2 a 6 personas, con puntaje.</p></details>
+      <details><summary>¿Tiene la solución?</summary><p>Sí. Al final están las soluciones de los 96 hilos de letras y la resolución completa del caso, explicada paso a paso, con los expedientes que prueban cada punto.</p></details>
+      <details><summary>¿Tengo que jugar los casos en orden?</summary><p>No. Cada caso es una historia completa e independiente, con sus propios sospechosos. Podés empezar por el que más te guste.</p></details>
+      <details><summary>¿Cómo puedo pagar?</summary><p>Con todo lo que acepta Mercado Pago: tarjeta de crédito, débito, dinero en cuenta o efectivo en Pago Fácil y Rapipago. Si pagás en efectivo, te llega cuando se acredita el pago.</p></details>
+      <details><summary>¿Puedo imprimirlo varias veces?</summary><p>Sí, todas las veces que quieras para vos y tu grupo. Lo que no se permite es revenderlo ni compartir el archivo.</p></details>
+      <details><summary>¿Lo puedo regalar?</summary><p>Sí. Poné el mail de quien lo va a recibir y le llega directo con su link. Si preferís, compralo con tu mail, imprimilo y regalalo anillado.</p></details>
+      <details id="faq-guarantee" hidden><summary>¿Y si no me convence?</summary><p>Tenés 7 días de garantía: nos escribís y te devolvemos el dinero, sin vueltas.</p></details>
+      <details><summary>¿Y si no me llega?</summary><p>Revisá Spam o Promociones. Si igual no aparece, pedilo de nuevo en <a href="/recuperar">ludolab.app/recuperar</a> y te llega al instante.</p></details>
+      <details><summary>¿Tengo otra duda, a quién le escribo?</summary><p>Escribinos a <a href="https://www.instagram.com/ludolab.ar/" target="_blank" rel="noopener">@ludolab.ar en Instagram</a> o desde <a href="/contacto">ludolab.app/contacto</a>. Si es por una compra, contanos tu número de pago (está en el mail de Mercado Pago).</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© LudoLab Ebooks · Juegos y misterios para imprimir</span>
+    <span>Producto digital · Pagos procesados por Mercado Pago</span>
+    <nav class="foot-links"><a href="/">Más ebooks</a> · <a href="/terminos">Términos</a> · <a href="/privacidad">Privacidad</a> · <a href="/contacto">Contacto</a> · <a href="/contacto#arrepentimiento">Botón de arrepentimiento</a></nav>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="price"><s class="js-anchor anchor">$16.999</s><b class="js-price">$12.999</b><span class="js-cd-inline">00:00:00</span></div>
+  <a class="btn js-cta" href="#comprar" data-cta="sticky">Quiero el ebook ahora</a>
+</div>
+
+<script>
+/* ===== Configuración: lo único que hay que tocar ===== */
+const CONFIG = {
+  price: 12999,                 // precio en ARS; tiene que coincidir con productos.json
+  anchorPrice: 16999,          // precio anterior (tachado)
+  // Promo con fecha REAL. Cuando termina, el reloj y los carteles de promo desaparecen solos.
+  promoName: "Precio especial de Navidad",
+  promoEndsAt: "2026-12-24T23:59:00-03:00",
+  // Prueba social verdadera. Actualizá el número cuando crezca (lo ves en /admin).
+  proofText: "Más de 70 familias ya juegan con LudoLab",
+  ctaVariants: {a: "Quiero el ebook ahora"},
+  supportWhatsApp: "",
+  // Order bump: el otro caso de la serie. slug y precio tienen que coincidir con productos.json
+  complemento: {slug: "sin-coartada-2", price: 7999},
+  apiBase: "",
+  landing: "a",
+  guarantee7days: true,         // true = muestra la garantía de 7 días (comprometete solo si la vas a cumplir)
+  testimonials: []              // reseñas REALES, ej [{text: "No pude parar", name: "Caro", place: "Rosario", stars: 5}]
+};
+const PRODUCTO = "sin-coartada";                 // slug del ebook en productos.json
+const NOMBRE = "Sin Coartada · Caso 1";
+/* ===================================================== */
+
+const fmt = n => "$" + n.toLocaleString("es-AR", {maximumFractionDigits: 0});
+document.querySelectorAll(".js-price").forEach(el => el.textContent = fmt(CONFIG.price));
+const hasAnchor = CONFIG.anchorPrice > CONFIG.price;
+document.querySelectorAll(".js-anchor").forEach(el => { el.textContent = fmt(CONFIG.anchorPrice); });
+document.querySelectorAll(".was, .sp-was, .js-off, .sticky .anchor").forEach(el => { el.hidden = !hasAnchor; });
+if (hasAnchor) {
+  const pct = Math.round((1 - CONFIG.price / CONFIG.anchorPrice) * 100);
+  document.querySelectorAll(".js-off").forEach(el => el.textContent = "-" + pct + "%");
+  document.querySelectorAll(".js-save").forEach(el => el.textContent = fmt(CONFIG.anchorPrice - CONFIG.price));
+} else document.querySelectorAll(".sp-save").forEach(el => el.hidden = true);
+
+// Contador: hasta promoEndsAt (fecha real). Sin fecha no hay reloj.
+const END = CONFIG.promoEndsAt ? new Date(CONFIG.promoEndsAt).getTime() : 0, pad = n => String(n).padStart(2, "0");
+document.querySelectorAll(".js-promo-name").forEach(el => el.textContent = CONFIG.promoName);
+function promoOver() {
+  // Terminó la promo: sin reloj ni carteles de "termina en"
+  document.querySelectorAll(".urgency, .box-urg, .js-cd-inline, .js-promo-pill").forEach(el => el.hidden = true);
+  document.querySelectorAll(".sp-save").forEach(el => { el.innerHTML = el.innerHTML.replace(/ · La promo termina en.*$/, ""); });
+}
+function tick() {
+  let t = Math.floor((END - Date.now()) / 1000);
+  if (!END || t <= 0) { promoOver(); return false; }
+  const d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+  document.getElementById("cd-dw").hidden = d === 0;
+  document.getElementById("cd-d").textContent = d;
+  document.getElementById("cd-h").textContent = pad(h);
+  document.getElementById("cd-m").textContent = pad(m);
+  document.getElementById("cd-s").textContent = pad(sec);
+  const txt = d > 0 ? d + (d === 1 ? " día " : " días ") + pad(h) + "h" : pad(h) + ":" + pad(m) + ":" + pad(sec);
+  document.querySelectorAll(".js-cd-inline").forEach(el => el.textContent = txt);
+  return true;
+}
+if (tick()) { const iv = setInterval(() => { if (!tick()) clearInterval(iv); }, 1000); }
+if (CONFIG.proofText) { document.querySelector(".js-proof-txt").textContent = CONFIG.proofText; document.querySelector(".js-proof").hidden = false; }
+
+const ctaVariant = "a";
+document.querySelectorAll(".js-cta").forEach(el => el.textContent = CONFIG.ctaVariants[ctaVariant]);
+if (CONFIG.guarantee7days) { document.getElementById("guarantee").hidden = false; document.getElementById("faq-guarantee").hidden = false; }
+const PREVIEW = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+
+// Reseñas reales: las aprobadas en /admin (o las de CONFIG.testimonials)
+function renderReviews(list) {
+  list = list && list.length ? list : CONFIG.testimonials;
+  if (!list.length) return;
+  const box = document.getElementById("quotes");
+  box.innerHTML = "";
+  list.forEach(t => {
+    const f = document.createElement("figure"), st = document.createElement("span"), q = document.createElement("blockquote"), c = document.createElement("figcaption");
+    const n = Math.max(1, Math.min(5, t.stars || 5));
+    st.className = "stars"; st.textContent = "★".repeat(n) + "☆".repeat(5 - n); st.setAttribute("aria-label", n + " de 5 estrellas");
+    q.textContent = "“" + t.text + "”";
+    c.innerHTML = "<b></b><span></span>"; c.firstChild.textContent = t.name; c.lastChild.textContent = t.place || "";
+    f.append(st, q, c); box.appendChild(f);
+  });
+  const avg = list.reduce((a, t) => a + (t.stars || 5), 0) / list.length;
+  document.querySelector(".js-avg").textContent = avg.toFixed(1).replace(".", ",");
+  document.querySelector(".js-count").textContent = list.length;
+  document.getElementById("testimonios").hidden = false;
+}
+renderReviews();
+fetch("/api/resenas?slug=" + PRODUCTO).then(r => r.ok ? r.json() : null).then(d => { if (d && d.resenas && d.resenas.length) renderReviews(d.resenas); }).catch(() => {});
+
+// Píxel de Meta
+const PIXEL_ID = "4240054562902602";
+const VARIANTE = "A";
+function track(ev, data) { try { window.fbq && window.fbq("track", ev, Object.assign({content_ids: [PRODUCTO], content_type: "product", content_name: NOMBRE}, data, {variante: VARIANTE})); } catch (e) {} }
+track("ViewContent", {value: CONFIG.price, currency: "ARS"});
+
+const form = document.getElementById("buy-form");
+const email = document.getElementById("email");
+const payLabel = document.getElementById("pay-btn").innerHTML;
+const err = document.getElementById("err"), btn = document.getElementById("pay-btn"), demo = document.getElementById("demo");
+
+// Order bump: el otro caso. Desmarcado por defecto; si se marca, va como segundo ítem del mismo pago de Mercado Pago.
+const bumpCb = document.getElementById("bump-cb"), bumpBox = document.getElementById("bump");
+const total = () => CONFIG.price + (bumpCb.checked ? CONFIG.complemento.price : 0);
+function pintarTotal() {
+  bumpBox.classList.toggle("on", bumpCb.checked);
+  document.getElementById("sum-bump").hidden = !bumpCb.checked;
+  document.querySelectorAll(".js-total").forEach(el => el.textContent = fmt(total()));
+}
+document.querySelectorAll(".js-bump-price").forEach(el => el.textContent = fmt(CONFIG.complemento.price));
+bumpCb.checked = false;
+bumpCb.addEventListener("change", () => { pintarTotal(); err.hidden = true; });
+pintarTotal();
+const bumpMore = bumpBox.querySelector(".bump-more"), bumpInfo = document.getElementById("bump-info"), bumpList = bumpBox.querySelector(".bump-list");
+bumpMore.addEventListener("click", () => {
+  const open = bumpInfo.hidden;
+  bumpInfo.hidden = !open; bumpMore.setAttribute("aria-expanded", String(open));
+  bumpMore.textContent = open ? "Ocultar detalle" : "Ver qué incluye";
+});
+bumpCb.addEventListener("change", () => {
+  if (bumpCb.checked) { bumpInfo.hidden = true; bumpMore.setAttribute("aria-expanded", "false"); bumpMore.textContent = "Ver qué incluye"; }
+  bumpMore.hidden = bumpList.hidden = bumpCb.checked;
+});
+
+function showErr(msg, input) {
+  err.textContent = msg; err.hidden = false;
+  input.closest(".inp").classList.add("bad"); input.focus();
+}
+email.addEventListener("input", () => { email.closest(".inp").classList.remove("bad"); err.hidden = true; });
+
+// Detecta errores de tipeo en el dominio del mail (gmial.com, hotmial.com, gmail.con...)
+const MAIL_DOMAINS = ["gmail.com", "hotmail.com", "hotmail.com.ar", "outlook.com", "outlook.com.ar", "yahoo.com", "yahoo.com.ar", "live.com", "live.com.ar", "icloud.com", "fibertel.com.ar", "speedy.com.ar", "arnet.com.ar"];
+function editDistance(a, b) {
+  const d = Array.from({length: a.length + 1}, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1),
+      i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1] ? d[i-2][j-2] + 1 : 99);
+  return d[a.length][b.length];
+}
+function suggestEmail(v) {
+  const [user, domain] = v.split("@");
+  if (!domain || MAIL_DOMAINS.includes(domain)) return null;
+  let best = null, dist = 3;
+  for (const m of MAIL_DOMAINS) { const k = editDistance(domain, m); if (k < dist) { dist = k; best = m; } }
+  return best ? user + "@" + best : null;
+}
+function readContact() {
+  const v = email.value.trim().toLowerCase();
+  if (!/^[^\s@|]+@[^\s@|]+\.[a-z]{2,}$/i.test(v)) { showErr("Revisá el email: parece que le falta algo (ej: nombre@gmail.com).", email); return null; }
+  const fix = suggestEmail(v);
+  if (fix && email.dataset.confirmed !== v) {
+    email.dataset.confirmed = v;
+    showErr("", email);
+    err.append("¿Es correcto tu mail? Ahí te mandamos el libro. ¿Quisiste decir ");
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "sug"; b.textContent = fix;
+    b.addEventListener("click", () => { email.value = fix; err.hidden = true; email.closest(".inp").classList.remove("bad"); email.focus(); });
+    err.append(b, "? Tocalo para corregirlo, o tocá Pagar de nuevo si está bien.");
+    return null;
+  }
+  return {channel: "email", value: v};
+}
+function fbCookies() {
+  const get = (n) => (document.cookie.match("(?:^|; )" + n + "=([^;]*)") || [])[1];
+  let fbc = get("_fbc");
+  const fbclid = new URLSearchParams(location.search).get("fbclid");
+  if (!fbc && fbclid) fbc = "fb.1." + Date.now() + "." + fbclid;
+  return {fbp: get("_fbp"), fbc: fbc};
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  err.hidden = true; demo.hidden = true;
+  const contact = readContact();
+  if (!contact) return;
+  const lead = {em: contact.value};
+  try { window.fbq && fbq("init", PIXEL_ID, lead); } catch (e) {}
+  try { localStorage.setItem("ll_lead", JSON.stringify(lead)); } catch (e) {}
+  track("Lead", {});
+  btn.disabled = true; btn.textContent = "Abriendo Mercado Pago…";
+  if (PREVIEW) {
+    setTimeout(() => {
+      btn.disabled = false; btn.innerHTML = payLabel;
+      demo.innerHTML = "<strong>Vista previa:</strong> en el sitio publicado, acá se abre el checkout de Mercado Pago.";
+      demo.hidden = false;
+    }, 600);
+    return;
+  }
+  try {
+    const r = await fetch(CONFIG.apiBase + "/api/checkout", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email: contact.value, producto: PRODUCTO, cta: ctaVariant, landing: CONFIG.landing, complemento: bumpCb.checked ? CONFIG.complemento.slug : undefined, ...fbCookies()})
+    });
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 409 && bumpCb.checked && data.error) { btn.disabled = false; btn.innerHTML = payLabel; err.textContent = data.error; err.hidden = false; return; }
+    if (!r.ok || !data.url) throw new Error((data.detail || data.error || ("HTTP " + r.status)));
+    track("InitiateCheckout", Object.assign({value: total(), currency: "ARS", num_items: bumpCb.checked ? 2 : 1, cta_variant: ctaVariant},
+      bumpCb.checked ? {content_ids: [PRODUCTO, CONFIG.complemento.slug]} : {}));
+    setTimeout(() => { window.location.href = data.url; }, 300);
+  } catch (e2) {
+    btn.disabled = false; btn.innerHTML = payLabel;
+    console.error("checkout", e2);
+    err.dataset.detail = String(e2.message || e2);
+    err.textContent = "No pudimos abrir Mercado Pago. Probá de nuevo en un momento.";
+    if (new URLSearchParams(location.search).has("debug") || /HTTP|Mercado Pago|Falta/.test(err.dataset.detail)) err.textContent += " [" + err.dataset.detail + "]";
+    err.hidden = false;
+  }
+});
+
+// Barra fija: se esconde cuando el formulario está a la vista
+const sticky = document.getElementById("sticky");
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([en]) => sticky.classList.toggle("hide", en.isIntersecting), {threshold: .15})
+    .observe(document.getElementById("comprar"));
+}
+document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener("click", () => { try { window.fbq && fbq("trackCustom", "CTAClick", {cta_variant: ctaVariant, cta_place: a.dataset.cta, variante: VARIANTE}); } catch (e) {} }));
+document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener("click", () => setTimeout(() => email.focus({preventScroll: true}), 450)));
+</script>
+</body>
+</html>

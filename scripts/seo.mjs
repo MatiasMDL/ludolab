@@ -22,7 +22,7 @@ const escribir = (f, s) => { writeFileSync(join(ROOT, f), s); console.log("ok", 
 const { productos } = JSON.parse(leer("productos.json"));
 const ebooks = productos.filter((p) => p.activo !== false && p.tipo !== "complemento" && existsSync(join(ROOT, p.slug, "a.html")));
 
-const CAT = { chicos: "Para chicos", grandes: "Para grandes", adultos: "Para grandes" };
+const CAT = { chicos: "Para chicos", grandes: "Para grandes", adultos: "Para grandes", misterio: "Misterio para adultos" };
 const ars = (n) => "$" + Number(n).toLocaleString("es-AR");
 const sinTags = (s) => s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -223,7 +223,7 @@ ${faqs.map((f) => `- **${f.q}** ${f.a}`).join("\n")}`;
 
 > LudoLab es un emprendimiento familiar argentino que hace ebooks de juegos para imprimir y jugar en familia, sin pantallas. Cada ebook es un PDF tamaño A4: se paga con Mercado Pago, se abre al instante y llega al mail un link personal para siempre. Los juegos se juegan con cosas que hay en cualquier casa: un dado, un mazo de cartas españolas, una birome.
 
-Ideal para quien busca: juegos sin pantallas para chicos, juegos con dados para imprimir, juegos con cartas españolas para chicos, actividades para las vacaciones de verano, un escape room para un cumpleaños infantil, juegos de estimulación cognitiva para adultos mayores o juegos para una juntada con amigos. Todo en español rioplatense, pensado para familias de Argentina.
+Ideal para quien busca: juegos sin pantallas para chicos, juegos con dados para imprimir, juegos con cartas españolas para chicos, actividades para las vacaciones de verano, un escape room para un cumpleaños infantil, juegos de estimulación cognitiva para adultos mayores, juegos para una juntada con amigos o un libro de misterio y acertijos para adultos. Todo en español rioplatense, pensado para familias de Argentina.
 
 - Sitio: ${SITE}/
 - Instagram: ${IG} (@ludolab.ar)
