@@ -133,6 +133,56 @@
       }
     },
     {
+      "slug": "sin-coartada",
+      "titulo": "Sin Coartada · Caso 1: Muerte en la Bodega Los Aromos",
+      "subtitulo": "Un crimen, 24 sospechosos y 96 acertijos de letras. Leé las declaraciones, resolvé los hilos y encontrá la mentira.",
+      "categoria": "misterio",
+      "para_quien": "Para adultos · solo o de a dos",
+      "precio": 12999,
+      "precio_tachado": 16999,
+      "tapa": "/img/sin-coartada/tapa.jpg",
+      "pdf": "ebooks/sin-coartada-caso-1.pdf",
+      "variantes": [
+        "a"
+      ],
+      "variante_default": "a",
+      "activo": true,
+      "mail": {
+        "asunto": "Tu ebook Sin Coartada · Caso 1 – acá está tu link",
+        "intro": "Acá tenés tu ebook Sin Coartada: Muerte en la Bodega Los Aromos. Imprimilo, agarrá un lápiz y unos resaltadores, y a investigar.",
+        "intro_complemento": "Y también el Caso 2, Muerte en el Teatro Variedades, en el mismo link."
+      },
+      "complemento": {
+        "slug": "sin-coartada-2",
+        "precio": 7999
+      }
+    },
+    {
+      "slug": "sin-coartada-2",
+      "titulo": "Sin Coartada · Caso 2: Muerte en el Teatro Variedades",
+      "subtitulo": "Noche de estreno, 24 sospechosos y 96 acertijos de letras. Con modo juntada para resolverlo en grupo.",
+      "categoria": "misterio",
+      "para_quien": "Para adultos · solo o de 2 a 6",
+      "precio": 12999,
+      "precio_tachado": 16999,
+      "tapa": "/img/sin-coartada-2/tapa.jpg",
+      "pdf": "ebooks/sin-coartada-caso-2.pdf",
+      "variantes": [
+        "a"
+      ],
+      "variante_default": "a",
+      "activo": true,
+      "mail": {
+        "asunto": "Tu ebook Sin Coartada · Caso 2 – acá está tu link",
+        "intro": "Acá tenés tu ebook Sin Coartada: Muerte en el Teatro Variedades. Imprimilo, agarrá un lápiz y unos resaltadores, y a investigar.",
+        "intro_complemento": "Y también el Caso 1, Muerte en la Bodega Los Aromos, en el mismo link."
+      },
+      "complemento": {
+        "slug": "sin-coartada",
+        "precio": 7999
+      }
+    },
+    {
       "slug": "7-diferencias",
       "titulo": "Encuentra las 7 diferencias",
       "subtitulo": "50 actividades para imprimir y colorear.",
