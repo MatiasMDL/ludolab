@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LudoLab Ebooks · Juegos y actividades para imprimir</title>
-<meta name="description" content="Ebooks imprimibles de LudoLab para chicos y grandes. Los pagás con Mercado Pago y los abrís al instante.">
+<meta name="description" content="LudoLab: ebooks de juegos para imprimir y jugar en familia, sin pantallas. Juegos con dados, con cartas españolas, escape room de cumpleaños, vacaciones sin pantallas y juegos para abuelos. PDF al instante, pagás con Mercado Pago.">
+<link rel="canonical" href="https://ludolab.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LudoLab Ebooks · Juegos y actividades para imprimir">
 <meta property="og:description" content="Ebooks para imprimir y jugar en familia. Los abrís al instante.">
@@ -95,6 +96,14 @@ fbq('track', 'PageView');
 .lost{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--sky);border-radius:var(--r);padding:18px 18px;border:2px solid var(--ink)}
 .lost p{font-weight:700}
 
+.faq{max-width:760px;display:flex;flex-direction:column;margin-top:8px}
+.faq details{border-bottom:1.5px solid var(--line);padding-block:16px}
+.faq summary{cursor:pointer;font:700 1.05rem/1.35 var(--f-body);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 1.4rem/1 var(--f-display);color:var(--cta);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:10px 0 0;color:var(--ink-soft)}
+
 @media (min-width:820px){
   .hero .wrap{grid-template-columns:1.1fr .9fr}
   .collage{height:420px}
@@ -102,6 +111,11 @@ fbq('track', 'PageView');
   .steps{grid-template-columns:repeat(3,1fr)}
 }
 </style>
+<!-- SEO:INICIO -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ludolab.app/#org","name":"LudoLab","alternateName":["LudoLab Ebooks","Ludo Lab"],"url":"https://ludolab.app/","description":"Emprendimiento familiar argentino que hace ebooks de juegos para imprimir y jugar en familia, sin pantallas: juegos con dados, con cartas españolas, escape room de cumpleaños, juegos para las vacaciones y para adultos mayores.","areaServed":{"@type":"Country","name":"Argentina"},"sameAs":["https://www.instagram.com/ludolab.ar/"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://ludolab.app/contacto","availableLanguage":"es"}},{"@type":"WebSite","@id":"https://ludolab.app/#web","url":"https://ludolab.app/","name":"LudoLab Ebooks","inLanguage":"es-AR","publisher":{"@id":"https://ludolab.app/#org"}},{"@type":"ItemList","name":"Ebooks de LudoLab","itemListElement":[{"@type":"ListItem","position":1,"url":"https://ludolab.app/dados","name":"100 juegos con dados"},{"@type":"ListItem","position":2,"url":"https://ludolab.app/cartas","name":"100 juegos con cartas españolas"},{"@type":"ListItem","position":3,"url":"https://ludolab.app/escape-room","name":"Escape room de cumpleaños"},{"@type":"ListItem","position":4,"url":"https://ludolab.app/vacaciones","name":"Vacaciones sin pantallas"},{"@type":"ListItem","position":5,"url":"https://ludolab.app/abuelos","name":"50 juegos con dados para abuelos"},{"@type":"ListItem","position":6,"url":"https://ludolab.app/noche-de-juegos","name":"Noche de juegos"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es LudoLab?","acceptedAnswer":{"@type":"Answer","text":"LudoLab es un emprendimiento familiar argentino que hace ebooks de juegos para imprimir y jugar en familia, sin pantallas. Empezó con 100 juegos con dados, que probamos en casa juego por juego, y hoy tiene ebooks para chicos y para grandes."}},{"@type":"Question","name":"¿Qué juegos sin pantallas tienen para chicos?","acceptedAnswer":{"@type":"Answer","text":"100 juegos con dados (desde 4 años), 100 juegos con cartas españolas (desde 4 años), Vacaciones sin pantallas (60 juegos, uno por día, de 4 a 10 años) y Escape room de cumpleaños (de 4 a 12 años). Se juegan con una hoja impresa, un dado o un mazo y una birome."}},{"@type":"Question","name":"¿Y para grandes?","acceptedAnswer":{"@type":"Answer","text":"50 juegos con dados para abuelos, con letra grande, para ejercitar memoria y cálculo, y Noche de juegos, con 40 juegos para una juntada de adolescentes o adultos."}},{"@type":"Question","name":"¿Qué recibo cuando compro?","acceptedAnswer":{"@type":"Answer","text":"Un PDF tamaño A4 listo para imprimir. Se abre apenas se aprueba el pago y además te llega a tu mail un link que es tuyo para siempre. No es un libro físico y no enviamos materiales."}},{"@type":"Question","name":"¿Cómo pago?","acceptedAnswer":{"@type":"Answer","text":"Con Mercado Pago: tarjeta de crédito, débito, dinero en cuenta o efectivo en Pago Fácil y Rapipago."}},{"@type":"Question","name":"¿Puedo imprimirlo varias veces?","acceptedAnswer":{"@type":"Answer","text":"Sí, para tu familia o tu aula las veces que quieras. Lo que no se permite es revenderlo ni compartir el archivo."}},{"@type":"Question","name":"¿Cómo los contacto?","acceptedAnswer":{"@type":"Answer","text":"Por Instagram en @ludolab.ar o desde ludolab.app/contacto."}}]}]}
+</script>
+<!-- SEO:FIN -->
 </head>
 <body>
 <div class="strip">🎲 <b>Ebooks imprimibles</b> · Pagás con Mercado Pago y lo abrís al instante</div>
@@ -149,7 +163,14 @@ fbq('track', 'PageView');
         <button type="button" data-f="adultos" aria-pressed="false">Para grandes</button>
       </div>
     </div>
-    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="grid" id="grid" aria-live="polite"><!-- SEO:GRILLA (generada por scripts/seo.mjs) -->
+<a class="ebook card" href="/dados"><div class="cover"><img alt="Tapa de 100 juegos con dados" loading="lazy" width="600" height="450" src="/img/tapa.jpg"><span class="off">-23%</span><span class="cat">Para chicos</span></div><div class="body"><h3>100 juegos con dados</h3><p class="sub">Una hoja, un dado, un marcador ¡y listo! Juegos para imprimir y jugar en familia, sin pantallas.</p><p class="who">De 4 a 99 años · de 1 a 6 jugadores</p><div class="price"><b>$16.990</b><s>$21.990</s></div><span class="btn block">Ver más</span><span class="mini">Pago seguro con Mercado Pago</span></div></a>
+<a class="ebook card" href="/cartas"><div class="cover"><img alt="Tapa de 100 juegos con cartas españolas" loading="lazy" width="600" height="450" src="/img/cartas/tapa.jpg"><span class="off">-24%</span><span class="cat">Para chicos</span></div><div class="body"><h3>100 juegos con cartas españolas</h3><p class="sub">Un mazo, una hoja, un marcador ¡y listo! Juegos para imprimir y jugar en familia con el mazo de toda la vida.</p><p class="who">De 4 a 99 años · de 1 a 6 jugadores</p><div class="price"><b>$18.990</b><s>$24.990</s></div><span class="btn block">Ver más</span><span class="mini">Pago seguro con Mercado Pago</span></div></a>
+<a class="ebook card" href="/escape-room"><div class="cover"><img alt="Tapa de Escape room de cumpleaños" loading="lazy" width="600" height="450" src="/img/escape-room/tapa.jpg"><span class="off">-25%</span><span class="cat">Para chicos</span></div><div class="body"><h3>Escape room de cumpleaños</h3><p class="sub">Dos aventuras completas con pistas, candado y tesoro. Imprimí, escondé las pistas ¡y que empiece la fiesta!</p><p class="who">De 4 a 12 años · de 4 a 12 jugadores</p><div class="price"><b>$14.990</b><s>$19.990</s></div><span class="btn block">Ver más</span><span class="mini">Pago seguro con Mercado Pago</span></div></a>
+<a class="ebook card" href="/vacaciones"><div class="cover"><img alt="Tapa de Vacaciones sin pantallas" loading="lazy" width="600" height="450" src="/img/vacaciones/tapa.jpg"><span class="off">-24%</span><span class="cat">Para chicos</span></div><div class="body"><h3>Vacaciones sin pantallas</h3><p class="sub">60 días, 60 juegos: un juego distinto para cada día del verano, con calendario para la heladera y diploma.</p><p class="who">De 4 a 10 años</p><div class="price"><b>$18.990</b><s>$24.990</s></div><span class="btn block">Ver más</span><span class="mini">Pago seguro con Mercado Pago</span></div></a>
+<a class="ebook card" href="/abuelos"><div class="cover"><img alt="Tapa de 50 juegos con dados para abuelos" loading="lazy" width="600" height="450" src="/img/abuelos/tapa.jpg"><span class="off">-24%</span><span class="cat">Para grandes</span></div><div class="body"><h3>50 juegos con dados para abuelos</h3><p class="sub">Memoria y agilidad mental en letra grande. Para jugar a solas, con los nietos o con quien acompañe.</p><p class="who">Adultos mayores · de 1 a 4 jugadores</p><div class="price"><b>$18.990</b><s>$24.990</s></div><span class="btn block">Ver más</span><span class="mini">Pago seguro con Mercado Pago</span></div></a>
+<a class="ebook card" href="/noche-de-juegos"><div class="cover"><img alt="Tapa de Noche de juegos" loading="lazy" width="600" height="450" src="/img/noche-de-juegos/tapa.jpg"><span class="off">-25%</span><span class="cat">Para grandes</span></div><div class="body"><h3>Noche de juegos</h3><p class="sub">40 juegos para la juntada: Generala, Tutti frutti, juegos de lápiz y dado y duelos de a dos.</p><p class="who">Desde 14 años · de 2 a 12 jugadores</p><div class="price"><b>$14.990</b><s>$19.990</s></div><span class="btn block">Ver más</span><span class="mini">Pago seguro con Mercado Pago</span></div></a>
+</div>
     <p class="empty" id="empty" hidden>Muy pronto vas a encontrar ebooks en esta categoría.</p>
   </section>
 
@@ -161,6 +182,18 @@ fbq('track', 'PageView');
       <div class="step"><span class="n">3</span><div><h3>Lo abrís al instante</h3><p>Te llega a tu mail un link que es tuyo para siempre.</p></div></div>
     </div>
     <div class="lost"><p>¿Ya compraste y no encontrás tu ebook?</p><a class="btn ghost" href="/recuperar">Recuperarlo</a></div>
+  </section>
+  <section class="sec wrap" id="preguntas">
+    <h2 style="margin-bottom:8px">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details open><summary>¿Qué es LudoLab?</summary><p>LudoLab es un emprendimiento familiar argentino que hace ebooks de juegos para imprimir y jugar en familia, sin pantallas. Empezó con 100 juegos con dados, que probamos en casa juego por juego, y hoy tiene ebooks para chicos y para grandes.</p></details>
+      <details><summary>¿Qué juegos sin pantallas tienen para chicos?</summary><p><a href="/dados">100 juegos con dados</a> (desde 4 años), <a href="/cartas">100 juegos con cartas españolas</a> (desde 4 años), <a href="/vacaciones">Vacaciones sin pantallas</a> (60 juegos, uno por día, de 4 a 10 años) y <a href="/escape-room">Escape room de cumpleaños</a> (de 4 a 12 años). Se juegan con una hoja impresa, un dado o un mazo y una birome.</p></details>
+      <details><summary>¿Y para grandes?</summary><p><a href="/abuelos">50 juegos con dados para abuelos</a>, con letra grande, para ejercitar memoria y cálculo, y <a href="/noche-de-juegos">Noche de juegos</a>, con 40 juegos para una juntada de adolescentes o adultos.</p></details>
+      <details><summary>¿Qué recibo cuando compro?</summary><p>Un PDF tamaño A4 listo para imprimir. Se abre apenas se aprueba el pago y además te llega a tu mail un link que es tuyo para siempre. No es un libro físico y no enviamos materiales.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Con Mercado Pago: tarjeta de crédito, débito, dinero en cuenta o efectivo en Pago Fácil y Rapipago.</p></details>
+      <details><summary>¿Puedo imprimirlo varias veces?</summary><p>Sí, para tu familia o tu aula las veces que quieras. Lo que no se permite es revenderlo ni compartir el archivo.</p></details>
+      <details><summary>¿Cómo los contacto?</summary><p>Por Instagram en <a href="https://www.instagram.com/ludolab.ar/" target="_blank" rel="noopener">@ludolab.ar</a> o desde <a href="/contacto">ludolab.app/contacto</a>.</p></details>
+    </div>
   </section>
 </main>
 

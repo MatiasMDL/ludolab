@@ -1,0 +1,36 @@
+# LudoLab: bienvenidos todos los buscadores y asistentes de IA.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /mi-ebook/
+Disallow: /resena/
+Disallow: /gracias
+Disallow: /recuperar
+
+# Asistentes de IA (los nombramos para que quede claro que pueden leer el sitio)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: meta-externalagent
+User-agent: CCBot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /mi-ebook/
+Disallow: /resena/
+Disallow: /gracias
+Disallow: /recuperar
+
+Sitemap: https://ludolab.app/sitemap.xml
