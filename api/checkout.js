@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   if (b.complemento) {
     extra = complementoDe(prod);
     if (!extra || String(b.complemento) !== extra.slug) return res.status(400).json({ error: "Ese complemento no está disponible" });
-    if (!(await privatePdfExists(extra.pdf)))
+    if (!(extra.slug === "dados" && process.env.PDF_URL) && !(await privatePdfExists(extra.pdf)))
       return res.status(409).json({ error: "El complemento todavía no está disponible. Destildá la casilla para seguir con tu compra." });
   }
 
@@ -39,7 +39,7 @@ export default async function handler(req, res) {
   const cta = String(b.cta || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 20) || "na";
   const cookie = (v) => (/^fb\.\d\.\d+\.[\w.-]{1,250}$/.test(String(v || "")) ? String(v) : undefined);
   const order = {
-    slug: prod.slug, complemento: extra?.slug, email, whatsapp: whatsapp || undefined, variante, cta,
+    slug: prod.slug, complemento: extra?.slug, complemento_precio: extra ? extra.precio : undefined, email, whatsapp: whatsapp || undefined, variante, cta,
     fbp: cookie(b.fbp), fbc: cookie(b.fbc), ip: clientIp(req) || undefined,
     ua: String(req.headers["user-agent"] || "").slice(0, 400) || undefined, creado: new Date().toISOString(),
   };
@@ -58,12 +58,12 @@ export default async function handler(req, res) {
           id: prod.slug, title: `${prod.titulo} · Ebook imprimible`, description: "Ebook imprimible PDF",
           quantity: 1, unit_price: Number(prod.precio), currency_id: "ARS",
         }, ...(extra ? [{
-          id: extra.slug, title: `${extra.titulo} · Complemento imprimible`, description: "PDF imprimible",
+          id: extra.slug, title: `${extra.titulo} · ${esComplemento(extra) ? "Complemento imprimible" : "Ebook imprimible"}`, description: "PDF imprimible",
           quantity: 1, unit_price: Number(extra.precio), currency_id: "ARS",
         }] : [])],
         external_reference: encodeRef(prod.slug, orderId),
         // Copia de respaldo del pedido dentro del pago
-        metadata: { producto: prod.slug, complemento: extra?.slug, email, landing, cta_variant: cta, fbp: order.fbp, fbc: order.fbc, client_ip: order.ip, client_ua: order.ua },
+        metadata: { producto: prod.slug, complemento: extra?.slug, complemento_precio: extra?.precio, email, landing, cta_variant: cta, fbp: order.fbp, fbc: order.fbc, client_ip: order.ip, client_ua: order.ua },
         back_urls: { success: back, pending: back, failure: back },
         auto_return: "approved",
         notification_url: `${site}/api/webhook`,

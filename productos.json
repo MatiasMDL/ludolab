@@ -19,9 +19,38 @@
       "activo": true,
       "mail": {
         "asunto": "Tu ebook 100 juegos con dados – acá está tu link",
-        "intro": "Acá tenés tu ebook 100 juegos con dados. Abrilo, imprimí el juego que quieran y a jugar."
+        "intro": "Acá tenés tu ebook 100 juegos con dados. Abrilo, imprimí el juego que quieran y a jugar.",
+        "intro_complemento": "Y también tu ebook 100 juegos con dados, en el mismo link."
       },
-      "complemento": "7-diferencias"
+      "complemento": {
+        "slug": "cartas",
+        "precio": 7999
+      }
+    },
+    {
+      "slug": "cartas",
+      "titulo": "100 juegos con cartas españolas",
+      "subtitulo": "Un mazo, una hoja, un marcador ¡y listo! Juegos para imprimir y jugar en familia con el mazo de toda la vida.",
+      "categoria": "chicos",
+      "para_quien": "De 4 a 99 años · de 1 a 6 jugadores",
+      "precio": 18990,
+      "precio_tachado": 24990,
+      "tapa": "/img/cartas/tapa.jpg",
+      "pdf": "ebooks/100-juegos-con-cartas-espanolas.pdf",
+      "variantes": [
+        "a"
+      ],
+      "variante_default": "a",
+      "activo": true,
+      "mail": {
+        "asunto": "Tu ebook 100 juegos con cartas españolas – acá está tu link",
+        "intro": "Acá tenés tu ebook 100 juegos con cartas españolas. Abrilo, imprimí el juego que quieran y a jugar.",
+        "intro_complemento": "Y también tu ebook 100 juegos con cartas españolas, en el mismo link."
+      },
+      "complemento": {
+        "slug": "dados",
+        "precio": 7990
+      }
     },
     {
       "slug": "escape-room",
