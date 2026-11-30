@@ -848,7 +848,7 @@ function renderReviews(real) {
 }
 renderReviews();
 // Reseñas reales de compradores: llegan por el mail de reseña y se publican al aprobarlas en /admin
-if (!PREVIEW) fetch("/api/resenas?slug=dados").then(r => r.ok ? r.json() : null).then(d => { if (d && d.resenas && d.resenas.length) renderReviews(d.resenas); }).catch(() => {});
+fetch("/api/resenas?slug=dados").then(r => r.ok ? r.json() : null).then(d => { if (d && d.resenas && d.resenas.length) renderReviews(d.resenas); }).catch(() => {});
 
 // Píxel de Meta (solo en el sitio real)
 const PIXEL_ID = "4240054562902602";   // el código base del píxel está en el <head>
