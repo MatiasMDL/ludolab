@@ -1,6 +1,6 @@
 import { env, SITE, sha, clean, esc, horaAR, randomToken, normEmail, validEmail, clientIp } from "./util.js";
 import { redis, pipeline, hgetall, hset, once } from "./db.js";
-import { producto, esComplemento } from "./catalogo.js";
+import { producto, esComplemento, precioComplemento } from "./catalogo.js";
 import { sendEmail, entregaMail } from "./mail.js";
 
 export const PIXEL_ID = "4240054562902602";
@@ -28,10 +28,14 @@ export function isPaid(payment, info) {
 }
 
 // Complemento (order bump) pagado: lo pidió en la landing y el pago cubre los dos precios.
+// El precio del complemento es el que se cobró al armar el pedido (puede ser un precio especial de agregado).
 export function complementoPagado(payment, info, order) {
   const prod = info && producto(info.slug), extra = producto(order?.complemento);
-  if (!prod || !esComplemento(extra) || !isPaid(payment, info)) return null;
-  return Number(payment.transaction_amount) >= Number(prod.precio) + Number(extra.precio) ? extra : null;
+  if (!prod || !extra || extra.slug === prod.slug || !isPaid(payment, info)) return null;
+  let precio = Number(order?.complemento_precio);
+  if (!(precio > 0)) precio = precioComplemento(prod, extra.slug) ?? (esComplemento(extra) ? Number(extra.precio) : NaN);
+  if (!(precio > 0)) return null;
+  return Number(payment.transaction_amount) >= Number(prod.precio) + precio ? extra : null;
 }
 
 // Datos que guardamos ANTES de ir a pagar (mail, variante, cookies del píxel...)
@@ -46,7 +50,7 @@ export async function loadOrder(info, payment) {
     email: lg.channel === "email" ? lg.value : m.email,
     whatsapp: lg.channel === "whatsapp" ? lg.value : undefined,
     variante: lg.variante || (String(m.landing || "").toLowerCase() === "b" ? "B" : "A"),
-    complemento: m.complemento, cta: m.cta_variant, fbp: m.fbp, fbc: m.fbc, ip: m.client_ip, ua: m.client_ua,
+    complemento: m.complemento, complemento_precio: m.complemento_precio, cta: m.cta_variant, fbp: m.fbp, fbc: m.fbc, ip: m.client_ip, ua: m.client_ua,
   });
 }
 
