@@ -475,7 +475,7 @@ footer a{color:inherit}
       <span class="label">Reseñas</span>
       <h2>Lo que dicen quienes ya lo jugaron</h2>
       <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b class="js-avg">5,0</b> · <span class="js-count">10</span> reseñas</p>
-      <p class="sample-note" id="sample-note" hidden>Reseñas de ejemplo para probar el diseño. Solo se ven en la vista previa; en el sitio publicado aparecen únicamente las reseñas reales que cargues en la configuración.</p>
+      <p class="sample-note" id="sample-note" hidden>Reseñas de ejemplo para probar el diseño. Solo se ven en la vista previa; en el sitio publicado aparecen únicamente las reseñas reales que dejan los compradores y aprobás en el panel.</p>
     </div>
     <div class="quotes" id="quotes"></div>
   </div>
@@ -708,11 +708,12 @@ CONFIG.bonuses.forEach(b => { const li = document.createElement("li"); li.classN
 // La vista previa corre dentro de un marco: ahí no hay backend, se muestra el flujo en modo demo.
 const PREVIEW = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 
-// Reseñas: en el sitio real solo se muestran las de CONFIG.testimonials. En la vista previa, si no hay, se ven 10 tarjetas de ejemplo marcadas.
-(function renderReviews() {
-  let list = CONFIG.testimonials, sample = false;
+// Reseñas: en el sitio real se muestran las aprobadas en /admin (o las de CONFIG.testimonials). En la vista previa, si no hay, se ven 10 tarjetas de ejemplo marcadas.
+function renderReviews(real) {
+  let list = real && real.length ? real : CONFIG.testimonials, sample = false;
   if (!list.length) return;
   const box = document.getElementById("quotes");
+  box.innerHTML = "";
   list.forEach(t => {
     const f = document.createElement("figure"), st = document.createElement("span"), q = document.createElement("blockquote"), c = document.createElement("figcaption");
     const n = Math.max(1, Math.min(5, t.stars || 5));
@@ -727,7 +728,10 @@ const PREVIEW = (() => { try { return window.self !== window.top; } catch (e) { 
   document.querySelector(".js-count").textContent = list.length;
   document.getElementById("sample-note").hidden = !sample;
   document.getElementById("testimonios").hidden = false;
-})();
+}
+renderReviews();
+// Reseñas reales de compradores: llegan por el mail de reseña y se publican al aprobarlas en /admin
+if (!PREVIEW) fetch("/api/resenas?slug=escape-room").then(r => r.ok ? r.json() : null).then(d => { if (d && d.resenas && d.resenas.length) renderReviews(d.resenas); }).catch(() => {});
 
 // Píxel de Meta (solo en el sitio real)
 const PIXEL_ID = "4240054562902602";   // el código base del píxel está en el <head>

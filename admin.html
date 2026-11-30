@@ -29,6 +29,9 @@ td.wrap-ok{white-space:normal;max-width:260px}
 .mini{font:700 .8rem/1 var(--f-body);padding:.55em .9em;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
 .checks{display:grid;gap:6px;font-size:.92rem}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
+.rv-st{font-weight:800}.rv-st.aprobada{color:var(--green)}.rv-st.pendiente{color:#B87900}.rv-st.oculta{color:var(--ink-soft)}
+.rv-stars{color:#F2A900;letter-spacing:1px}
+td.rv-txt{white-space:pre-line;min-width:240px;max-width:420px}
 select,input.search{font:600 .92rem var(--f-body);padding:.55em .8em;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink)}
 </style>
 </head>
@@ -65,10 +68,27 @@ document.getElementById("login").addEventListener("submit", async (e) => {
   catch (err) { const l = document.getElementById("lerr"); l.textContent = err.message; l.hidden = false; }
 });
 
-let ventas = [], estado = {};
+let ventas = [], estado = {}, resenas = [], pedidos = {};
 async function load() {
-  [estado, {ventas}] = await Promise.all([api("estado"), api("ventas")]);
+  [estado, {ventas}, {resenas, pedidos}] = await Promise.all([api("estado"), api("ventas"), api("resenas").catch(() => ({resenas: [], pedidos: {}}))]);
   draw();
+}
+
+function resenasHtml() {
+  const pend = resenas.filter(r => r.estado === "pendiente").length;
+  const pedidosOk = ventas.filter(v => /^\d{4}-/.test(v.resena_pedida)).length;
+  const btn = (r, est, txt) => r.estado === est ? "" : '<button class="mini" data-rv="' + esc(r.pid) + '" data-est="' + est + '">' + txt + '</button> ';
+  return '<div class="panel card" id="resenas"><h2>Reseñas' + (pend ? ' · <span style="color:#B87900">' + pend + ' para revisar</span>' : '') + '</h2>'
+    + '<p class="muted" style="margin-bottom:10px">Cada comprador recibe un mail ' + (pedidos.dias || 5) + ' días después de su compra pidiéndole una reseña (ya salieron ' + pedidosOk + '). '
+    + 'Las reseñas nuevas quedan <b>para revisar</b>: solo las que aprobás aparecen en la página de ese ebook.</p>'
+    + (pedidos.anteriores_sin_pedir ? '<p style="margin-bottom:12px"><button class="mini" id="pedir-ant">Pedir reseña a ' + pedidos.anteriores_sin_pedir + ' compradores anteriores</button> <span class="muted" id="pedir-res"></span></p>' : '')
+    + (resenas.length ? '<table><tr><th>Fecha</th><th>Ebook</th><th>Estrellas</th><th>Reseña</th><th>Nombre</th><th>Estado</th><th></th></tr>'
+      + resenas.map(r => '<tr><td>' + hora(r.fecha) + '</td><td>' + esc(r.titulo) + '</td><td class="rv-stars">' + "★".repeat(r.estrellas) + "☆".repeat(5 - r.estrellas) + '</td>'
+        + '<td class="rv-txt">' + esc(r.texto) + '</td><td class="wrap-ok">' + esc(r.nombre) + (r.ciudad ? '<br><span class="muted">' + esc(r.ciudad) + '</span>' : '') + '<br><span class="muted">' + esc(r.email) + '</span></td>'
+        + '<td><span class="rv-st ' + esc(r.estado) + '">' + ({pendiente: "Para revisar", aprobada: "Publicada", oculta: "Oculta"}[r.estado] || esc(r.estado)) + '</span></td>'
+        + '<td>' + btn(r, "aprobada", "Publicar") + btn(r, "oculta", "Ocultar") + '<button class="mini" data-rv="' + esc(r.pid) + '" data-est="borrar">Borrar</button></td></tr>').join("") + '</table>'
+      : '<p class="muted">Todavía no llegó ninguna reseña.</p>')
+    + '</div>';
 }
 
 function draw() {
@@ -89,6 +109,7 @@ function draw() {
     + '<div class="kpi card"><b>' + ventas.length + '</b><span>Ventas totales · ' + fmt(ventas.reduce((a, v) => a + v.monto, 0)) + '</span></div>'
     + '<div class="kpi card"><b>' + fallidas + '</b><span>Mails sin entregar</span></div>'
     + '<div class="kpi card"><b>' + ventas.filter(v => v.aperturas > 0).length + '</b><span>Abrieron su ebook</span></div></div>'
+    + resenasHtml()
     + '<div class="panel card"><h2>Configuración</h2><div class="checks">'
     + ok(estado.base, "Base de datos (Upstash Redis)") + ok(estado.resend, "Mails con Resend" + (estado.remitente ? " · desde " + esc(estado.remitente) : ""))
     + ok(estado.pdfPrivado, "PDFs en Blob privado") + ok(estado.metaCapi, "API de conversiones de Meta") + ok(estado.copiaA, "Copia oculta y aviso de ventas")
@@ -137,6 +158,26 @@ function draw() {
       out.textContent = "Listo (" + Math.round(r.bytes / 1024) + " KB)"; setTimeout(() => load(), 1200);
     } catch (e) { out.textContent = e.message; inp.disabled = false; }
   });
+  document.querySelectorAll("[data-rv]").forEach(b => b.onclick = async () => {
+    if (b.dataset.est === "borrar" && !confirm("¿Borrar esta reseña para siempre?")) return;
+    b.disabled = true;
+    try { await api("resena-estado", {pid: b.dataset.rv, estado: b.dataset.est}); await load(); }
+    catch (e) { b.disabled = false; alert(e.message); }
+  });
+  const pa = document.getElementById("pedir-ant");
+  if (pa) pa.onclick = async () => {
+    if (!confirm("Se va a mandar el mail pidiendo reseña a " + pedidos.anteriores_sin_pedir + " personas que compraron antes. ¿Seguimos?")) return;
+    pa.disabled = true; const out = document.getElementById("pedir-res"); let total = 0;
+    try {
+      for (let i = 0; i < 100; i++) {
+        const r = await api("pedir-resenas-anteriores");
+        total += r.enviados; out.textContent = "Enviados " + total + "… (faltan " + r.quedan + ")";
+        if (r.errores.length) { out.textContent += " · Error: " + r.errores[0]; break; }
+        if (!r.quedan || (!r.enviados && !r.salteados)) break;
+      }
+      out.textContent = "Listo: se enviaron " + total + " mails."; setTimeout(() => load(), 1500);
+    } catch (e) { out.textContent = e.message; pa.disabled = false; }
+  };
   const mg = document.getElementById("migrar");
   if (mg) mg.onclick = async () => { mg.disabled = true; const out = document.getElementById("mres"); out.textContent = "Copiando…";
     try { const r = await api("migrar-pdf", {slug: "dados"}); out.textContent = "Listo: " + r.guardado + " (" + Math.round(r.bytes / 1024) + " KB)"; }

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Dejá tu reseña · LudoLab Ebooks</title>
+<meta name="theme-color" content="#FAF8F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.box{max-width:540px;margin:32px auto 0;padding:26px 22px;display:flex;flex-direction:column;gap:14px}
+.box h1{font-size:clamp(1.7rem,6.5vw,2.2rem)}
+.ebook{display:flex;gap:14px;align-items:center}
+.ebook img{width:76px;border-radius:8px;border:1.5px solid var(--line);transform:rotate(-3deg)}
+form{display:flex;flex-direction:column;gap:10px}
+.stars{display:flex;gap:4px;justify-content:center;margin:4px 0 2px}
+.stars button{font-size:2.9rem;line-height:1;background:none;border:0;padding:2px 3px;cursor:pointer;color:var(--line);transition:transform .1s,color .1s}
+.stars button.on{color:#F2A900}
+.stars button:hover{transform:scale(1.12)}
+.stars button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.stars-txt{text-align:center;font-weight:700;min-height:1.6em;color:var(--ink-soft)}
+textarea{width:100%;min-height:130px;font:500 1.02rem/1.45 var(--f-body);padding:.9em 1em;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--blue);outline-offset:2px}
+.opt{font-weight:500;color:var(--ink-soft)}
+.hint{font-size:.88rem;color:var(--ink-soft)}
+.done{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.done .big{font-size:3.2rem;line-height:1}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><span class="dot"></span>LudoLab <small>Ebooks</small></a></div></header>
+<main class="wrap">
+  <section class="box card" id="box">
+    <p class="muted" id="loading">Cargando…</p>
+    <div id="main" hidden>
+      <div class="ebook"><img id="tapa" alt="" hidden><div><span class="muted" style="font-size:.9rem">Tu reseña de</span><h1 id="titulo"></h1></div></div>
+      <form id="f" novalidate style="margin-top:14px">
+        <label>¿Cuántas estrellas le das?</label>
+        <div class="stars" id="stars" role="radiogroup" aria-label="Estrellas"></div>
+        <p class="stars-txt" id="stars-txt"></p>
+        <label for="texto">Contanos cómo les fue</label>
+        <textarea id="texto" maxlength="800" placeholder="Por ejemplo: qué juego les gustó más, quiénes jugaron, cuántos años tienen los chicos…" required></textarea>
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" type="text" maxlength="40" autocomplete="given-name" placeholder="Ej: Carolina" required>
+        <label for="ciudad">Tu ciudad <span class="opt">(opcional)</span></label>
+        <input id="ciudad" type="text" maxlength="60" autocomplete="address-level2" placeholder="Ej: Rosario, Santa Fe">
+        <p class="hint">Tu reseña puede aparecer en nuestra página con tu nombre y la inicial del apellido. Nunca mostramos tu mail.</p>
+        <p class="err" id="err" hidden></p>
+        <button class="btn block" id="go" type="submit">Enviar mi reseña</button>
+      </form>
+    </div>
+    <div class="done" id="done" hidden>
+      <span class="big">🎲</span>
+      <h1>¡Gracias!</h1>
+      <p id="done-txt">Recibimos tu reseña. Nos ayuda muchísimo y a otras familias también.</p>
+      <a class="btn ghost" href="/">Ver más juegos</a>
+    </div>
+    <p class="err" id="bad" hidden></p>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>© LudoLab Ebooks</span>
+    <nav><a href="/recuperar">¿No te llegó?</a><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="/contacto">Contacto</a></nav>
+  </div>
+</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const tok = location.pathname.split("/").filter(Boolean)[1] || new URLSearchParams(location.search).get("t") || "";
+const LABELS = ["", "No me gustó", "Regular", "Está bien", "Muy bueno", "¡Excelente!"];
+let estrellas = 0;
+
+const starsBox = $("stars");
+for (let n = 1; n <= 5; n++) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = "★"; b.setAttribute("role", "radio"); b.setAttribute("aria-label", n + " de 5 estrellas");
+  b.onclick = () => setStars(n);
+  starsBox.appendChild(b);
+}
+function setStars(n) {
+  estrellas = n;
+  [...starsBox.children].forEach((b, i) => { b.classList.toggle("on", i < n); b.setAttribute("aria-checked", String(i + 1 === n)); });
+  $("stars-txt").textContent = LABELS[n] || "";
+}
+
+function bad(msg) { $("loading").hidden = true; $("main").hidden = true; $("bad").textContent = msg; $("bad").hidden = false; }
+
+(async () => {
+  try {
+    const r = await fetch("/api/resenas?t=" + encodeURIComponent(tok));
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) return bad(d.error || "Este link no es válido.");
+    $("titulo").textContent = d.ebook.titulo;
+    if (d.ebook.tapa) { $("tapa").src = d.ebook.tapa; $("tapa").hidden = false; }
+    if (d.previa) {
+      $("nombre").value = d.previa.nombre; $("ciudad").value = d.previa.ciudad; $("texto").value = d.previa.texto; setStars(d.previa.estrellas);
+      $("go").textContent = "Actualizar mi reseña";
+    }
+    const e = Number(new URLSearchParams(location.search).get("e"));
+    if (e >= 1 && e <= 5) setStars(e);
+    $("loading").hidden = true; $("main").hidden = false;
+    if (estrellas) $("texto").focus({preventScroll: true});
+  } catch (e) { bad("No pudimos cargar la página. Revisá tu conexión y probá de nuevo."); }
+})();
+
+$("f").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); $("err").hidden = true;
+  const datos = {t: tok, estrellas, nombre: $("nombre").value.trim(), ciudad: $("ciudad").value.trim(), texto: $("texto").value.trim()};
+  const fail = (m) => { $("err").textContent = m; $("err").hidden = false; };
+  if (!estrellas) return fail("Tocá las estrellas para elegir de 1 a 5.");
+  if (datos.texto.length < 5) return fail("Contanos un poquito más en el comentario.");
+  if (datos.nombre.length < 2) return fail("Escribí tu nombre.");
+  $("go").disabled = true; $("go").textContent = "Enviando…";
+  try {
+    const r = await fetch("/api/resenas", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(datos)});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "Probá de nuevo en un momento.");
+    $("main").hidden = true; $("done").hidden = false;
+    if (estrellas <= 3) $("done-txt").textContent = "Recibimos tu reseña. Si algo no funcionó como esperabas, escribinos por Instagram a @ludolab.ar y lo resolvemos.";
+    window.scrollTo({top: 0});
+  } catch (e) { fail(e.message); $("go").disabled = false; $("go").textContent = "Enviar mi reseña"; }
+});
+</script>
+</body>
+</html>

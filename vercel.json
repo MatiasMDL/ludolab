@@ -3,6 +3,9 @@
   "functions": {
     "api/**/*.js": { "includeFiles": "productos.json" }
   },
+  "crons": [
+    { "path": "/api/resenas?cron=1", "schedule": "0 13 * * *" }
+  ],
   "redirects": [
     { "source": "/", "has": [{ "type": "host", "value": "ludolab-cyan.vercel.app" }], "destination": "https://ludolab.app/dados/a", "statusCode": 301 },
     { "source": "/b", "has": [{ "type": "host", "value": "ludolab-cyan.vercel.app" }], "destination": "https://ludolab.app/dados/b", "statusCode": 301 },
@@ -11,11 +14,13 @@
   ],
   "rewrites": [
     { "source": "/mi-ebook/:token", "destination": "/mi-ebook" },
+    { "source": "/resena/:token", "destination": "/resena" },
     { "source": "/:slug([a-z0-9-]+)", "destination": "/:slug/a" }
   ],
   "headers": [
     { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] },
     { "source": "/mi-ebook/(.*)", "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }, { "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/(admin|recuperar|gracias)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    { "source": "/resena/(.*)", "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }, { "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/(admin|recuperar|gracias|resena)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }
