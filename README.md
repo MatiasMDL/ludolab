@@ -12,7 +12,8 @@ Sitio de venta de ebooks imprimibles. Páginas estáticas + funciones de Vercel.
 | `/gracias` | `gracias.html` | Vuelta de Mercado Pago: si está aprobado abre `/mi-ebook/<token>`, si está pendiente espera y redirige sola |
 | `/mi-ebook/<token>` | `mi-ebook.html` | Los ebooks del comprador: visor, Imprimir y Guardar |
 | `/recuperar` | `recuperar.html` | Reenvía el link al mail (máx. 3 por hora) |
-| `/admin` | `admin.html` | Panel con contraseña: ventas, aperturas, reenviar |
+| `/resena/<token>` | `resena.html` | Página donde el comprador deja su reseña (link único por compra) |
+| `/admin` | `admin.html` | Panel con contraseña: ventas, aperturas, reenviar, aprobar reseñas |
 | `/terminos`, `/privacidad`, `/contacto` | | Legales y botón de arrepentimiento |
 
 `ludolab-cyan.vercel.app` redirige con 301 a `ludolab.app` (conservando `fbclid` y `utm_*`), menos `/api/*`, para que los pagos y avisos viejos sigan funcionando.
@@ -32,6 +33,14 @@ Sitio de venta de ebooks imprimibles. Páginas estáticas + funciones de Vercel.
 3. `/gracias` consulta el pago, dispara el Purchase del navegador con el mismo `event_id` (una sola vez) y abre `/mi-ebook/<token>`.
 4. El PDF vive en un Blob **privado**: `/api/pdf` verifica el token y da un link firmado que vence a los 10 minutos.
 
+## Reseñas
+
+1. Todos los días a las 10 (hora argentina) Vercel Cron llama a `/api/resenas?cron=1`, que manda el mail "¿Qué tal les fue con …?" a cada compra que cumplió `RESENAS_DIAS` días (5 por defecto). Una sola vez por compra y como máximo uno cada 30 días por comprador.
+2. El mail lleva un link único `/resena/<token>` (y 5 estrellas que abren la página con esa nota elegida). El ebook sale de la compra.
+3. La reseña queda **para revisar**; a la dueña le llega un aviso. En `/admin` → Reseñas la publica, oculta o borra.
+4. Las landings piden `/api/resenas?slug=<slug>` y muestran solo las publicadas (nombre + inicial del apellido, nunca el mail).
+5. Las compras anteriores a que existiera el envío automático no reciben nada solas: en `/admin` hay un botón para pedirles reseña.
+
 ## Variables de entorno (Vercel → Settings → Environment Variables)
 
 | Variable | Para qué |
@@ -44,5 +53,7 @@ Sitio de venta de ebooks imprimibles. Páginas estáticas + funciones de Vercel.
 | `OWNER_EMAIL` | Copia oculta y aviso de cada venta |
 | `REPLY_TO` | Opcional: a dónde van las respuestas de los compradores |
 | `META_CAPI_TOKEN`, `META_TEST_EVENT_CODE` | API de conversiones de Meta (el segundo, solo para probar) |
+| `RESENAS_DIAS` | Opcional: días después de la compra para pedir la reseña (5 por defecto) |
+| `CRON_SECRET` | Opcional: si existe, Vercel lo manda al envío diario de reseñas y nadie más lo puede disparar |
 | `ADMIN_PASSWORD` | Contraseña de `/admin` (mínimo 10 caracteres) |
 | `DOWNLOAD_SECRET`, `PDF_URL` | Solo para los links de descarga viejos y para copiar el PDF al Blob privado |

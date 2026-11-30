@@ -4,6 +4,7 @@ import { redis, pipeline, toObj, hasDb, rateLimit } from "./_lib/db.js";
 import { productos, producto } from "./_lib/catalogo.js";
 import { privateToken, privatePdfExists } from "./_lib/pdf.js";
 import { sendDelivery } from "./_lib/ventas.js";
+import { todasLasResenas, cambiarEstado, enviarPendientes, resumenPedidos } from "./_lib/resenas.js";
 
 // POST /api/admin  {accion, ...}  con el header x-admin-password = ADMIN_PASSWORD
 export default async function handler(req, res) {
@@ -39,7 +40,7 @@ export default async function handler(req, res) {
           titulo: (producto(r.slug)?.titulo || r.slug) + (r.complemento ? " + " + (producto(r.complemento)?.titulo || r.complemento) : ""),
           email: r.email, payer_email: r.payer_email, monto: Number(r.monto), variante: r.variante,
           mail_estado: r.mail_estado, mail_error: r.mail_error, mail_envios: Number(r.mail_envios || 0),
-          aperturas: Number(opens[i] || 0),
+          aperturas: Number(opens[i] || 0), resena_pedida: r.resena_pedida || "",
         })),
       });
     }
@@ -50,6 +51,20 @@ export default async function handler(req, res) {
       if (!purchase) return res.status(404).json({ error: "No encontramos esa venta" });
       const r = await sendDelivery(purchase);
       return res.json({ ok: r.mail_estado === "ENVIADO", ...r });
+    }
+
+    if (b.accion === "resenas") {
+      return res.json({ resenas: await todasLasResenas(), pedidos: await resumenPedidos() });
+    }
+
+    if (b.accion === "resena-estado") {
+      if (!["aprobada", "oculta", "pendiente", "borrar"].includes(b.estado)) return res.status(400).json({ error: "Estado inválido" });
+      return res.json(await cambiarEstado(b.pid, b.estado));
+    }
+
+    // Pide reseña a los que compraron antes de que existiera el mail automático (de a 10 por vez)
+    if (b.accion === "pedir-resenas-anteriores") {
+      return res.json(await enviarPendientes({ anteriores: true, limite: 10 }));
     }
 
     // Una sola vez: copia el PDF del Blob público (PDF_URL) al Blob privado
