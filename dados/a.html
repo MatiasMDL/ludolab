@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>100 juegos con dados · LudoLab</title>
-<meta name="description" content="Ebook imprimible con 100 juegos con dados para jugar en familia, de 3 a 99 años. PDF A4, lo abrís al instante y te llega a tu mail. Pagás con Mercado Pago.">
+<meta name="description" content="Ebook imprimible con 100 juegos con dados para jugar en familia, desde los 4 años. PDF A4, lo abrís al instante y te llega a tu mail. Pagás con Mercado Pago.">
 <meta property="og:type" content="product">
 <meta property="og:title" content="100 juegos con dados para jugar en familia, sin pantallas">
 <meta property="og:description" content="Una hoja, un dado, un marcador ¡y listo! PDF imprimible, lo recibís al instante.">
@@ -205,6 +205,20 @@ legend{font-weight:800;margin-bottom:10px;padding:0}
 .demo{border:2px dashed var(--blue);border-radius:14px;padding:14px 16px;font-size:.92rem;display:flex;flex-direction:column;gap:6px}
 .demo code{font-size:.85rem;word-break:break-all}
 
+/* problema, regalo, prueba social */
+#pasa .head{margin-bottom:20px}
+.pains{list-style:none;margin:0 auto;padding:0;display:grid;gap:12px;max-width:720px}
+.pains li{background:var(--panel);border-radius:14px;padding:14px 18px 14px 46px;position:relative;font-weight:600}
+.pains li::before{content:"✕";position:absolute;left:16px;top:13px;color:var(--cta);font-weight:800}
+.pains-fix{max-width:720px;margin:22px auto 0;font-size:1.05rem}
+.gift-box{max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;
+  border:2px dashed var(--cta);border-radius:20px;padding:28px 22px}
+.gift-box h2{margin:0}
+.gift-box p{margin:0}
+.proof{display:flex;align-items:center;gap:8px;font-weight:700;margin:0;font-size:.95rem}
+.proof-ic{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1f9d55;color:#fff;font-size:.8rem}
+.hero-photo video{width:100%;border-radius:18px;box-shadow:var(--shadow);display:block;aspect-ratio:4/5;object-fit:cover;background:#000}
+
 /* conversión */
 .urgency{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--cta);color:#fff;display:flex;flex-wrap:wrap;
   justify-content:center;align-items:center;gap:6px 16px;padding:9px 16px;font-size:.92rem;text-align:center}
@@ -341,8 +355,8 @@ footer a{color:inherit}
 <body>
 
 <div class="urgency" role="status">
-  <span class="u-txt"><b>Oferta limitada</b> · Últimas horas de promoción</span>
-  <span class="u-timer" aria-label="Tiempo restante de la promoción"><span><b id="cd-h">05</b>h</span><span><b id="cd-m">12</b>m</span><span><b id="cd-s">33</b>s</span></span>
+  <span class="u-txt"><b class="js-promo-name">Precio especial de Navidad</b> · termina en</span>
+  <span class="u-timer" aria-label="Tiempo restante de la promoción"><span id="cd-dw"><b id="cd-d">00</b>d</span><span><b id="cd-h">05</b>h</span><span><b id="cd-m">12</b>m</span><span><b id="cd-s">33</b>s</span></span>
 </div>
 
 <header class="top">
@@ -356,18 +370,20 @@ footer a{color:inherit}
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <div class="pills"><span class="pill new">Ya salió</span><span class="pill">Ebook imprimible</span><span class="pill">Llega al instante</span></div>
+      <div class="pills"><span class="pill new">Ideal para regalar</span><span class="pill">Ebook imprimible</span><span class="pill">Llega al instante</span></div>
       <h1>100 juegos con dados para jugar en familia, sin pantallas</h1>
       <p class="lead"><b>Una hoja, un dado, un marcador ¡y listo!</b> Imprimís el juego que quieran y en un minuto están jugando. Cambiá el celu por un dado.</p>
-      <div class="pills"><span class="pill">De 3 a 99 años</span><span class="pill">De 1 a 6 jugadores</span><span class="pill">Formato A4</span></div>
+      <p class="proof js-proof" hidden><span class="proof-ic" aria-hidden="true">✓</span><span class="js-proof-txt"></span></p>
+      <div class="pills"><span class="pill">Desde 4 años</span><span class="pill">De 1 a 6 jugadores</span><span class="pill">Formato A4</span></div>
     </div>
     <figure class="hero-photo" style="margin:0">
-      <img src="/img/tapa.jpg" alt="Tapa del libro 100 juegos con dados impreso y anillado sobre una mesa de madera" width="900" height="1200">
-      <figcaption>Así queda impreso y anillado en casa</figcaption>
+      <img src="/img/tapa.jpg" alt="Tapa del libro 100 juegos con dados impreso y anillado sobre una mesa de madera" width="900" height="1200" class="js-hero-img">
+      <video class="js-hero-video" muted loop playsinline autoplay preload="metadata" poster="/img/tapa.jpg" hidden></video>
+      <figcaption class="js-hero-cap">Así queda impreso y anillado en casa</figcaption>
     </figure>
     <div class="hero-cta">
       <div class="big-offer">
-        <span class="pill new">Oferta limitada</span>
+        <span class="pill new js-promo-pill">Precio de Navidad</span>
         <div class="offer-row"><span class="was">Antes <s class="js-anchor">$21.990</s></span><b class="js-price">$16.990</b><span class="off js-off">-23%</span></div>
         <span class="offer-note">Pago único · Ebook imprimible · Lo abrís al instante y te llega a tu mail</span>
       </div>
@@ -380,6 +396,22 @@ footer a{color:inherit}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Pago 100% seguro</b>Con Mercado Pago</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section id="pasa">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">¿En tu casa también pasa?</span>
+      <h2>Le sacás la tablet y empieza el berrinche</h2>
+    </div>
+    <ul class="pains">
+      <li>Le decís “basta de celular” y llora, grita o dice que se aburre.</li>
+      <li>Están todos en la misma casa, pero cada uno mirando su pantalla.</li>
+      <li>Llega la noche y te das cuenta de que hoy casi no jugaron juntos.</li>
+      <li>Querés proponer algo distinto, pero no tenés tiempo de inventar juegos.</li>
+    </ul>
+    <p class="pains-fix"><b>No es tu culpa.</b> Las pantallas están hechas para que cueste soltarlas, y prohibir solo deja un hueco. Lo que funciona es ofrecer algo más divertido: un juego en la mesa, con vos del otro lado. Para eso hicimos este libro, con juegos que se explican en 10 segundos.</p>
   </div>
 </section>
 
@@ -468,14 +500,14 @@ footer a{color:inherit}
         <ul class="incl">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>El ebook completo: 100 juegos con dados</b>PDF A4 listo para imprimir, con reglas en cada hoja</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>5 tipos de juego</b>Caminos y laberintos, pintar y completar, bingos, sumas y multiplicaciones, y 3 en 1</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Edad, jugadores y materiales en cada juego</b>De 3 a 99 años, de 1 a 6 jugadores</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Edad, jugadores y materiales en cada juego</b>Desde 4 años, de 1 a 6 jugadores</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Impresiones ilimitadas</b>Reimprimí los favoritos todas las veces que quieran</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Entrega al instante</b>Se abre apenas pagás y te llega a tu mail</span></li>
         </ul>
         <ul class="incl js-bonus-list" hidden></ul>
       </div>
       <div class="stack-price">
-        <span class="pill new">Oferta limitada</span>
+        <span class="pill new js-promo-pill">Precio de Navidad</span>
         <p class="sp-was">Precio normal: <s class="js-anchor">$21.990</s></p>
         <p class="sp-now">Hoy solo <b class="js-price">$16.990</b></p>
         <p class="sp-save">Ahorrás <b class="js-save">$5.000</b> · La promo termina en <b class="js-cd-inline">05:12:33</b></p>
@@ -489,7 +521,7 @@ footer a{color:inherit}
 
 <section class="story">
   <div class="wrap">
-    <img src="/img/juego-19-b.jpg" alt="Página del juego 19 impresa en el libro anillado" width="787" height="1400" loading="lazy">
+    <img src="/img/juego-19-b.jpg" alt="Página del juego 19 impresa en el libro anillado" width="787" height="1400" loading="lazy" class="js-family-img">
     <div class="story-copy">
       <span class="label">Probado en casa, juego por juego</span>
       <blockquote>“Estos juegos los creamos y los probamos en casa con nuestra hija. Si a ella le gustaban, entraban al libro.”</blockquote>
@@ -515,13 +547,13 @@ footer a{color:inherit}
   </div>
 </section>
 
-<section class="cta-sec">
+<section class="gift">
   <div class="wrap">
-    <div class="cta-block">
-      <p class="cta-title">Cambiá el celu por un dado, desde hoy</p>
-      <div class="offer-row"><span class="was">Antes <s class="js-anchor">$21.990</s></span><b class="js-price">$16.990</b><span class="off js-off">-23%</span></div>
-      <a class="btn big js-cta" href="#comprar" data-cta="porque">Quiero el ebook ahora</a>
-      <p class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra segura con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></p>
+    <div class="gift-box">
+      <span class="label">Para Navidad y Reyes</span>
+      <h2>Un regalo que no es una pantalla</h2>
+      <p>¿Lo querés regalar? En el formulario poné el mail de la persona que lo va a recibir y le llega directo a ella, con su link para siempre. También podés comprarlo con tu mail e imprimirlo, anillarlo y envolverlo como un libro.</p>
+      <a class="btn js-cta" href="#comprar" data-cta="regalo">Quiero el ebook ahora</a>
     </div>
   </div>
 </section>
@@ -630,7 +662,8 @@ footer a{color:inherit}
       <details><summary>¿Es un libro físico?</summary><p>No. Es un PDF para imprimir. El libro de las fotos lo imprimimos y anillamos en casa: vos podés hacer lo mismo o imprimir solo las hojas que vayan a usar. No enviamos dados ni materiales.</p></details>
       <details><summary>¿Cómo y cuándo lo recibo?</summary><p>Apenas Mercado Pago aprueba el pago se abre tu ebook en la pantalla, listo para ver, imprimir o guardar. Además te llega a tu mail un link que funciona para siempre.</p></details>
       <details><summary>¿Qué necesito para jugar?</summary><p>Una hoja, un dado y un marcador. Algunos juegos usan fichas o más de un dado, y cada hoja lo indica arriba.</p></details>
-      <details><summary>¿Para qué edades es?</summary><p>De 3 a 99 años. Cada juego indica desde qué edad se puede jugar y su nivel, así elegís el indicado para cada uno.</p></details>
+      <details><summary>¿Para qué edades es?</summary><p>Desde los 4 años, cuando ya saben contar los puntos del dado, hasta los abuelos. Cada juego indica desde qué edad se puede jugar y su nivel, así elegís el indicado para cada uno.</p></details>
+      <details><summary>¿Lo puedo regalar?</summary><p>Sí. Poné el mail de quien lo va a recibir y le llega directo con su link. Si preferís, compralo con tu mail, imprimilo y regalalo anillado.</p></details>
       <details><summary>¿Cómo puedo pagar?</summary><p>Con todo lo que acepta Mercado Pago: tarjeta de crédito, débito, dinero en cuenta o efectivo en Pago Fácil y Rapipago. Si pagás en efectivo, te llega cuando se acredita el pago.</p></details>
       <details><summary>¿Puedo imprimirlo varias veces?</summary><p>Sí, para uso en tu familia o tu aula las veces que quieras. Lo que no se permite es revenderlo ni compartir el archivo.</p></details>
       <details id="faq-guarantee" hidden><summary>¿Y si no le gusta a mi familia?</summary><p>Tenés 7 días de garantía: nos escribís y te devolvemos el dinero, sin vueltas.</p></details>
@@ -658,7 +691,13 @@ footer a{color:inherit}
 const CONFIG = {
   price: 16990,                 // precio en ARS; tiene que coincidir con PRICE_ARS del backend
   anchorPrice: 21990,           // precio anterior (tachado)
-  promoEndsAt: "",              // fin real de la promo, ej "2026-10-12T23:59:00-03:00". Vacío = termina hoy a las 23:59 (hora Argentina)
+  // Promo con fecha REAL. Cuando termina, el reloj y los carteles de promo desaparecen solos.
+  promoName: "Precio especial de Navidad",
+  promoEndsAt: "2026-12-24T23:59:00-03:00",
+  // Prueba social verdadera. Actualizá el número cuando crezca (lo ves en /admin).
+  proofText: "Más de 70 familias ya juegan con LudoLab",
+  heroVideo: "",                // ej "/video/dados.mp4": video corto sin sonido que reemplaza la foto de arriba
+  familyPhoto: "",              // ej "/img/familia.jpg": foto de la familia detrás de LudoLab (reemplaza la del juego 19)
   // Textos de botón que se prueban (A/B). A cada visitante le toca uno y se mide en el píxel y en Mercado Pago.
   ctaVariants: {a: "Quiero el ebook ahora", b: "¡Lo quiero ya!", c: "Descargar ahora"},
   supportWhatsApp: "",          // ej "5491123456789" para el link de ayuda (vacío = solo texto)
@@ -668,7 +707,7 @@ const CONFIG = {
   landing: "a",                 // nombre de esta versión de la landing (se guarda en cada pago)
 
   // Bloques que se muestran solo si los completás (todo vacío = no aparecen):
-  guarantee7days: false,        // true = muestra la garantía de 7 días (comprometete solo si la vas a cumplir)
+  guarantee7days: true,         // true = muestra la garantía de 7 días (comprometete solo si la vas a cumplir)
   bonuses: [],                  // ej ["Tablero de puntajes imprimible", "Dado de papel para armar"]
   testimonials: []              // reseñas REALES, ej [{text: "Lo usamos todas las tardes", name: "Caro", place: "Rosario, Santa Fe", stars: 5}]
 };
@@ -694,19 +733,37 @@ if (hasAnchor) {
 // Contador: hasta promoEndsAt o, si está vacío, hasta las 23:59:59 de hoy en Argentina (UTC-3)
 function promoEnd() {
   if (CONFIG.promoEndsAt) return new Date(CONFIG.promoEndsAt).getTime();
-  const now = Date.now(), art = new Date(now - 3 * 3600e3);
-  return Date.UTC(art.getUTCFullYear(), art.getUTCMonth(), art.getUTCDate() + 1) + 3 * 3600e3;
+  return 0; // sin fecha real no hay reloj
 }
 const END = promoEnd(), pad = n => String(n).padStart(2, "0");
+document.querySelectorAll(".js-promo-name").forEach(el => el.textContent = CONFIG.promoName);
+function promoOver() {
+  // Terminó la promo: sin reloj ni carteles de "termina en"
+  document.querySelectorAll(".urgency, .box-urg, .js-cd-inline, .js-promo-pill").forEach(el => el.hidden = true);
+  document.querySelectorAll(".sp-save").forEach(el => { el.innerHTML = el.innerHTML.replace(/ · La promo termina en.*$/, ""); });
+}
 function tick() {
-  let t = Math.max(0, Math.floor((END - Date.now()) / 1000));
-  const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+  let t = Math.floor((END - Date.now()) / 1000);
+  if (!END || t <= 0) { promoOver(); return false; }
+  const d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+  document.getElementById("cd-dw").hidden = d === 0;
+  document.getElementById("cd-d").textContent = d;
   document.getElementById("cd-h").textContent = pad(h);
   document.getElementById("cd-m").textContent = pad(m);
   document.getElementById("cd-s").textContent = pad(sec);
-  document.querySelectorAll(".js-cd-inline").forEach(el => el.textContent = pad(h) + ":" + pad(m) + ":" + pad(sec));
+  const txt = d > 0 ? d + (d === 1 ? " día " : " días ") + pad(h) + "h" : pad(h) + ":" + pad(m) + ":" + pad(sec);
+  document.querySelectorAll(".js-cd-inline").forEach(el => el.textContent = txt);
+  return true;
 }
-tick(); setInterval(tick, 1000);
+if (tick()) { const iv = setInterval(() => { if (!tick()) clearInterval(iv); }, 1000); }
+if (CONFIG.proofText) { document.querySelector(".js-proof-txt").textContent = CONFIG.proofText; document.querySelector(".js-proof").hidden = false; }
+if (CONFIG.heroVideo) {
+  const v = document.querySelector(".js-hero-video");
+  v.src = CONFIG.heroVideo; v.hidden = false;
+  document.querySelector(".js-hero-img").hidden = true;
+  document.querySelector(".js-hero-cap").textContent = "Así se juega: una hoja, un dado y un marcador";
+}
+if (CONFIG.familyPhoto) { const fi = document.querySelector(".js-family-img"); fi.src = CONFIG.familyPhoto; fi.alt = "La familia detrás de LudoLab jugando con el libro"; }
 
 // A/B de textos de botón: ?cta=b fuerza una variante; si no, se sortea una vez por visitante
 const CTA_KEYS = Object.keys(CONFIG.ctaVariants);
