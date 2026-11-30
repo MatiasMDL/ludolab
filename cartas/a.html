@@ -789,6 +789,12 @@ bumpMore.addEventListener("click", () => {
   bumpInfo.hidden = !open; bumpMore.setAttribute("aria-expanded", String(open));
   bumpMore.textContent = open ? "Ocultar detalle" : "Ver qué incluye";
 });
+// Al marcar la casilla el recuadro se achica: se cierra el detalle y se ocultan la lista y el botón
+const bumpList = bumpBox.querySelector(".bump-list");
+bumpCb.addEventListener("change", () => {
+  if (bumpCb.checked) { bumpInfo.hidden = true; bumpMore.setAttribute("aria-expanded", "false"); bumpMore.textContent = "Ver qué incluye"; }
+  bumpMore.hidden = bumpList.hidden = bumpCb.checked;
+});
 
 
 function showErr(msg, input) {
