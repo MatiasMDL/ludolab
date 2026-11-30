@@ -3,6 +3,7 @@ import { mp } from "./_lib/mp.js";
 import { hset, redis } from "./_lib/db.js";
 import { productoActivo, complementoDe, esComplemento } from "./_lib/catalogo.js";
 import { encodeRef } from "./_lib/ventas.js";
+import { contar } from "./_lib/stats.js";
 import { privatePdfExists } from "./_lib/pdf.js";
 
 // POST /api/checkout  {producto, email, cta, landing, fbp, fbc, complemento}
@@ -49,6 +50,7 @@ export default async function handler(req, res) {
   try {
     await hset(`order:${orderId}`, order);
     await redis("EXPIRE", `order:${orderId}`, 60 * 60 * 24 * 120);
+    await contar({ [`checkout:${prod.slug}`]: 1, [`agregado:${prod.slug}`]: extra ? 1 : 0 }).catch((e) => console.error("contar:", e.message));
 
     const back = `${site}/gracias?p=${prod.slug}&v=${landing}`;
     const pref = await mp("/checkout/preferences", {

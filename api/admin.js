@@ -4,6 +4,7 @@ import { redis, pipeline, toObj, hasDb, rateLimit } from "./_lib/db.js";
 import { productos, producto } from "./_lib/catalogo.js";
 import { privateToken, privatePdfExists } from "./_lib/pdf.js";
 import { sendDelivery } from "./_lib/ventas.js";
+import { embudo } from "./_lib/stats.js";
 import { todasLasResenas, cambiarEstado, enviarPendientes, resumenPedidos } from "./_lib/resenas.js";
 
 // POST /api/admin  {accion, ...}  con el header x-admin-password = ADMIN_PASSWORD
@@ -25,7 +26,7 @@ export default async function handler(req, res) {
         pdfPrivado: Boolean(privateToken()), metaCapi: Boolean(process.env.META_CAPI_TOKEN),
         copiaA: process.env.OWNER_EMAIL ? "configurado" : "", sitio: process.env.SITE_URL || "",
         productos: await Promise.all(productos().map(async (p) => ({
-          slug: p.slug, titulo: p.titulo + (p.tipo === "complemento" ? " (complemento)" : ""), precio: p.precio, activo: p.activo !== false, ruta: p.pdf, pdf: await privatePdfExists(p.pdf),
+          slug: p.slug, titulo: p.titulo + (p.tipo === "complemento" ? " (complemento)" : ""), nombre: p.titulo, tipo: p.tipo || "ebook", precio: p.precio, activo: p.activo !== false, ruta: p.pdf, pdf: await privatePdfExists(p.pdf),
         }))),
       });
     }
@@ -43,6 +44,10 @@ export default async function handler(req, res) {
           aperturas: Number(opens[i] || 0), resena_pedida: r.resena_pedida || "",
         })),
       });
+    }
+
+    if (b.accion === "embudo") {
+      return res.json(await embudo(Math.min(400, Math.max(7, Number(b.dias) || 120))));
     }
 
     if (b.accion === "reenviar") {

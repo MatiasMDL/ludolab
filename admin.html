@@ -13,17 +13,31 @@
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .wrap{max-width:1200px}
+main#app{width:100%;min-width:0}
+.panel,.kpis,.destacado{max-width:100%;min-width:0}
 .login{max-width:420px;margin:40px auto;padding:26px 22px;display:flex;flex-direction:column;gap:12px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:22px 10px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font:700 .98rem/1 var(--f-body);padding:.85em 1.1em;border:0;background:none;color:var(--ink-soft);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--cta)}
+.tab .bdg{display:inline-block;min-width:1.5em;padding:.2em .45em;margin-left:.35em;border-radius:999px;background:var(--cta);color:#fff;font-size:.75rem;text-align:center}
+.periodo{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.periodo button{font:700 .85rem/1 var(--f-body);padding:.6em 1em;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.periodo button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
 .kpi{padding:14px 16px}
 .kpi b{display:block;font:700 1.7rem/1.1 var(--f-display)}
 .kpi span{font-size:.85rem;color:var(--ink-soft)}
+.kpi .var{font-weight:800;font-size:.82rem}.var.up{color:var(--green)}.var.down{color:var(--cta)}
 .panel{padding:16px;margin-bottom:18px;overflow-x:auto}
 .panel h2{font-size:1.2rem;margin-bottom:10px}
+.panel .sub{font-size:.88rem;color:var(--ink-soft);margin:-4px 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 18px}
 table{border-collapse:collapse;width:100%;font-size:.88rem}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
 th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft)}
+td.num,th.num{text-align:right}
 td.wrap-ok{white-space:normal;max-width:260px}
 .st{font-weight:800}.st.ENVIADO{color:var(--green)}.st.FALLÓ{color:var(--cta)}
 .mini{font:700 .8rem/1 var(--f-body);padding:.55em .9em;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
@@ -33,13 +47,35 @@ td.wrap-ok{white-space:normal;max-width:260px}
 .rv-stars{color:#F2A900;letter-spacing:1px}
 td.rv-txt{white-space:pre-line;min-width:240px;max-width:420px}
 select,input.search{font:600 .92rem var(--f-body);padding:.55em .8em;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink)}
+.cols{display:flex;align-items:flex-end;gap:2px;height:170px;padding-top:8px;border-bottom:1.5px solid var(--line)}
+.cols div{flex:1;min-width:2px;background:var(--blue);border-radius:3px 3px 0 0;position:relative}
+.cols div.cero{background:var(--line);height:2px!important}
+.cols div:hover{background:var(--cta)}
+.xlab{display:flex;justify-content:space-between;font-size:.75rem;color:var(--ink-soft);padding-top:4px}
+.hbar{display:grid;grid-template-columns:minmax(90px,170px) 1fr auto;gap:8px;align-items:center;font-size:.88rem;padding:5px 0}
+.hbar .t{height:14px;background:var(--panel);border-radius:999px;overflow:hidden}
+.hbar .t i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.hbar .t i.top{background:var(--green)}.hbar .t i.low{background:var(--cta)}
+.tag{display:inline-block;font:800 .7rem/1 var(--f-body);padding:.35em .6em;border-radius:999px;margin-left:6px;vertical-align:1px}
+.tag.top{background:var(--green);color:#fff}.tag.low{background:var(--cta);color:#fff}
+.funnel{display:grid;gap:10px}
+.fstep{display:grid;grid-template-columns:1fr;gap:4px}
+.fstep .lbl{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}
+.fstep .lbl b{font:700 1.15rem/1.2 var(--f-display)}
+.fstep .t{height:30px;background:var(--panel);border-radius:8px;overflow:hidden}
+.fstep .t i{display:block;height:100%;background:var(--blue)}
+.fdrop{font-size:.82rem;color:var(--ink-soft);padding-left:4px}
+.destacado{padding:18px;margin-bottom:18px;border:2.5px solid var(--ink)}
+.destacado h2{font-size:1.3rem;margin-bottom:6px}
+.note{font-size:.85rem;color:var(--ink-soft);padding:10px 12px;background:var(--panel);border-radius:10px;margin-top:10px}
+.mini-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><span class="dot"></span>LudoLab <small>Ebooks</small></a></div></header>
 <main class="wrap" id="app">
   <form class="login card" id="login">
-    <h1 style="font-size:1.8rem">Panel de ventas</h1>
+    <h1 style="font-size:1.8rem">Panel de LudoLab</h1>
     <label for="pw">Contraseña</label>
     <input id="pw" type="password" autocomplete="current-password" required>
     <p class="err" id="lerr" hidden></p>
@@ -49,10 +85,17 @@ select,input.search{font:600 .92rem var(--f-body);padding:.55em .8em;border:2px 
 <script src="/assets/blob-upload.js" defer></script>
 <script>
 const app = document.getElementById("app");
-const fmt = (n) => "$" + Number(n || 0).toLocaleString("es-AR");
+const fmt = (n) => "$" + Math.round(Number(n || 0)).toLocaleString("es-AR");
+const num = (n) => Number(n || 0).toLocaleString("es-AR");
+const pct = (a, b) => b ? (Math.round(a / b * 1000) / 10).toLocaleString("es-AR") + "%" : "—";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
-const dia = (iso) => new Date(iso).toLocaleDateString("en-CA", {timeZone: "America/Argentina/Buenos_Aires"});
-const hora = (iso) => new Date(iso).toLocaleString("es-AR", {timeZone: "America/Argentina/Buenos_Aires", dateStyle: "short", timeStyle: "short"});
+const TZ = "America/Argentina/Buenos_Aires";
+const dia = (iso) => new Date(iso).toLocaleDateString("en-CA", {timeZone: TZ});
+const hora = (iso) => new Date(iso).toLocaleString("es-AR", {timeZone: TZ, dateStyle: "short", timeStyle: "short"});
+const diaCorto = (d) => { const [y, m, dd] = d.split("-"); return dd + "/" + m; };
+const horaDe = (iso) => Number(new Date(iso).toLocaleString("en-GB", {timeZone: TZ, hour: "2-digit", hour12: false})) % 24;
+const semDe = (iso) => new Date(dia(iso) + "T12:00:00Z").getUTCDay();
+const DIAS_SEM = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 let pw = ""; try { pw = sessionStorage.getItem("ll_admin") || ""; } catch (e) {}
 
 async function api(accion, extra) {
@@ -68,20 +111,191 @@ document.getElementById("login").addEventListener("submit", async (e) => {
   catch (err) { const l = document.getElementById("lerr"); l.textContent = err.message; l.hidden = false; }
 });
 
-let ventas = [], estado = {}, resenas = [], pedidos = {};
+let ventas = [], estado = {}, resenas = [], pedidos = {}, emb = {dias: [], desde: null};
+const TABS = [["ventas", "Ventas"], ["compras", "Compras"], ["resenas", "Reseñas"], ["ebooks", "Ebooks"], ["config", "Configuración"]];
+let tab = (location.hash.slice(1) || "ventas"); if (!TABS.some(t => t[0] === tab)) tab = "ventas";
+let periodo = "30"; try { periodo = localStorage.getItem("ll_periodo") || "30"; } catch (e) {}
+
 async function load() {
-  [estado, {ventas}, {resenas, pedidos}] = await Promise.all([api("estado"), api("ventas"), api("resenas").catch(() => ({resenas: [], pedidos: {}}))]);
+  [estado, {ventas}, {resenas, pedidos}, emb] = await Promise.all([api("estado"), api("ventas"),
+    api("resenas").catch(() => ({resenas: [], pedidos: {}})), api("embudo", {dias: 400}).catch(() => ({dias: [], desde: null}))]);
   draw();
 }
 
+/* ---------- Ayudas ---------- */
+const nombre = (slug) => (estado.productos || []).find(p => p.slug === slug)?.nombre || slug;
+const ebooksVenta = () => (estado.productos || []).filter(p => p.tipo !== "complemento" && p.activo);
+function rango(p) {
+  const hoy = dia(new Date().toISOString());
+  if (p === "todo") return {desde: "0000", hasta: "9999", prev: null, dias: null};
+  const n = Number(p), d = (k) => dia(new Date(Date.now() - k * 86400e3).toISOString());
+  return {desde: d(n - 1), hasta: hoy, prev: {desde: d(2 * n - 1), hasta: d(n)}, dias: n};
+}
+const enRango = (v, r) => { const d = dia(v.fecha); return d >= r.desde && d <= r.hasta; };
+function resumen(lista) {
+  const m = lista.reduce((a, v) => a + v.monto, 0);
+  return {n: lista.length, m, ticket: lista.length ? m / lista.length : 0, bump: lista.filter(v => v.complemento).length};
+}
+function variacion(act, ant) {
+  if (ant === null || ant === undefined) return "";
+  if (!ant) return act ? '<span class="var up">nuevo</span>' : "";
+  const v = Math.round((act - ant) / ant * 100);
+  return '<span class="var ' + (v >= 0 ? "up" : "down") + '">' + (v >= 0 ? "▲ " : "▼ ") + Math.abs(v) + (periodo === "1" ? "% vs. ayer" : "% vs. los " + periodo + " días anteriores") + "</span>";
+}
+const hbar = (label, val, max, txt, cls) => '<div class="hbar"><span>' + label + '</span><span class="t"><i class="' + (cls || "") + '" style="width:' + (max ? Math.max(2, val / max * 100) : 0) + '%"></i></span><span>' + txt + '</span></div>';
+
+/* ---------- Solapa Ventas ---------- */
+function ventasHtml() {
+  const r = rango(periodo);
+  const lista = ventas.filter(v => enRango(v, r)), act = resumen(lista);
+  const ant = r.prev ? resumen(ventas.filter(v => enRango(v, r.prev))) : null;
+  const hoy = resumen(ventas.filter(v => dia(v.fecha) === dia(new Date().toISOString())));
+
+  // Clientes (en el período): quién compró más de una vez o se llevó más de un ebook
+  const porMail = {};
+  ventas.forEach(v => { const c = (porMail[v.email] ||= {email: v.email, compras: [], ebooks: new Set(), m: 0});
+    c.compras.push(v); c.m += v.monto; c.ebooks.add(v.slug); if (v.complemento) c.ebooks.add(v.complemento); });
+  const mailsPeriodo = new Set(lista.map(v => v.email));
+  const clientes = Object.values(porMail).filter(c => mailsPeriodo.has(c.email));
+  const repiten = clientes.filter(c => c.compras.length > 1).sort((a, b) => b.compras.length - a.compras.length || b.m - a.m);
+  const variosEbooks = clientes.filter(c => c.ebooks.size > 1).length;
+
+  // Ranking de ebooks
+  const rk = {};
+  ebooksVenta().forEach(p => rk[p.slug] = {slug: p.slug, n: 0, ag: 0, m: 0});
+  lista.forEach(v => { (rk[v.slug] ||= {slug: v.slug, n: 0, ag: 0, m: 0}); rk[v.slug].n++; rk[v.slug].m += v.monto;
+    if (v.complemento) { (rk[v.complemento] ||= {slug: v.complemento, n: 0, ag: 0, m: 0}); rk[v.complemento].ag++; } });
+  const ranking = Object.values(rk).sort((a, b) => (b.n + b.ag) - (a.n + a.ag) || b.m - a.m);
+  const maxRk = Math.max(1, ...ranking.map(x => x.n + x.ag));
+
+  // Ventas en el tiempo
+  let serie = [];
+  if (r.dias && r.dias > 1) {
+    for (let i = r.dias - 1; i >= 0; i--) { const d = dia(new Date(Date.now() - i * 86400e3).toISOString()); serie.push({k: d, lab: diaCorto(d), n: 0, m: 0}); }
+  } else if (!r.dias) {
+    const meses = {}; ventas.forEach(v => { const k = dia(v.fecha).slice(0, 7); (meses[k] ||= {k, lab: k.slice(5) + "/" + k.slice(2, 4), n: 0, m: 0}); });
+    serie = Object.values(meses).sort((a, b) => a.k.localeCompare(b.k));
+  }
+  const idx = Object.fromEntries(serie.map((x, i) => [x.k, i]));
+  lista.forEach(v => { const k = r.dias ? dia(v.fecha) : dia(v.fecha).slice(0, 7); if (k in idx) { serie[idx[k]].n++; serie[idx[k]].m += v.monto; } });
+  const maxS = Math.max(1, ...serie.map(x => x.m));
+  const mejorDia = serie.length ? serie.reduce((a, b) => b.m > a.m ? b : a) : null;
+  const cols = serie.length > 1 ? '<div class="panel card"><h2>Ventas en el tiempo</h2><p class="sub">' + (r.dias ? "Plata que entró cada día" : "Plata que entró cada mes")
+    + (mejorDia && mejorDia.n ? " · mejor " + (r.dias ? "día" : "mes") + ": " + mejorDia.lab + " con " + fmt(mejorDia.m) + " (" + mejorDia.n + " ventas)" : "") + '</p>'
+    + '<div class="cols">' + serie.map(x => '<div class="' + (x.m ? "" : "cero") + '" style="height:' + (x.m / maxS * 100) + '%" title="' + x.lab + ": " + x.n + " ventas · " + fmt(x.m) + '"></div>').join("") + '</div>'
+    + '<div class="xlab"><span>' + serie[0].lab + '</span><span>' + serie[Math.floor(serie.length / 2)].lab + '</span><span>' + serie[serie.length - 1].lab + '</span></div></div>' : "";
+
+  // Cuándo compran
+  const hs = Array(24).fill(0), ss = Array(7).fill(0);
+  lista.forEach(v => { hs[horaDe(v.fecha)]++; ss[semDe(v.fecha)]++; });
+  const franjas = [["Madrugada (0 a 6)", 0, 6], ["Mañana (6 a 12)", 6, 12], ["Tarde (12 a 18)", 12, 18], ["Noche (18 a 24)", 18, 24]]
+    .map(([l, a, b]) => [l, hs.slice(a, b).reduce((x, y) => x + y, 0)]);
+  const maxF = Math.max(1, ...franjas.map(f => f[1])), maxSem = Math.max(1, ...ss);
+  const semOrden = [1, 2, 3, 4, 5, 6, 0];
+
+  const kpis = '<div class="kpis">'
+    + '<div class="kpi card"><b>' + fmt(act.m) + '</b><span>Plata que entró</span><br>' + variacion(act.m, ant && ant.m) + '</div>'
+    + '<div class="kpi card"><b>' + num(act.n) + '</b><span>Ventas</span><br>' + variacion(act.n, ant && ant.n) + '</div>'
+    + '<div class="kpi card"><b>' + fmt(act.ticket) + '</b><span>Gasto promedio por compra</span><br>' + variacion(act.ticket, ant && ant.ticket) + '</div>'
+    + '<div class="kpi card"><b>' + pct(act.bump, act.n) + '</b><span>Sumaron el agregado (' + act.bump + ' de ' + act.n + ')</span></div>'
+    + '<div class="kpi card"><b>' + num(repiten.length) + '</b><span>Clientes que compraron más de una vez</span></div>'
+    + '<div class="kpi card"><b>' + num(hoy.n) + '</b><span>Ventas de hoy · ' + fmt(hoy.m) + '</span></div>'
+    + '</div>';
+
+  const top = ranking.length ? ranking[0].slug : null, low = ranking.length > 1 ? ranking[ranking.length - 1].slug : null;
+  const rankHtml = '<div class="panel card"><h2>Ebooks más y menos vendidos</h2><p class="sub">Cuenta las ventas solas y las veces que se lo llevaron como agregado de otro ebook.</p>'
+    + '<table><tr><th>Ebook</th><th class="num">Vendido solo</th><th class="num">Como agregado</th><th class="num">Plata</th><th class="num">% de la plata</th></tr>'
+    + ranking.map(x => '<tr><td>' + esc(nombre(x.slug)) + (x.slug === top && (x.n + x.ag) ? '<span class="tag top">Más vendido</span>' : "") + (x.slug === low ? '<span class="tag low">Menos vendido</span>' : "") + '</td>'
+      + '<td class="num">' + x.n + '</td><td class="num">' + x.ag + '</td><td class="num">' + fmt(x.m) + '</td><td class="num">' + pct(x.m, act.m) + '</td></tr>').join("")
+    + '</table><div style="margin-top:12px">' + ranking.map(x => hbar(esc(nombre(x.slug)), x.n + x.ag, maxRk, String(x.n + x.ag), x.slug === top ? "top" : x.slug === low ? "low" : "")).join("") + '</div>'
+    + '<p class="note">La plata de una compra con agregado se cuenta en el ebook principal.</p></div>';
+
+  const cuando = '<div class="panel card"><h2>¿Cuándo compran?</h2><p class="sub">Sirve para saber en qué horarios y días conviene que los anuncios estén más fuertes.</p><div class="mini-cols"><div><h3 style="font-size:1rem;margin-bottom:6px">Por momento del día</h3>'
+    + franjas.map(([l, n]) => hbar(l, n, maxF, n + " (" + pct(n, act.n) + ")")).join("") + '</div><div><h3 style="font-size:1rem;margin-bottom:6px">Por día de la semana</h3>'
+    + semOrden.map(i => hbar(DIAS_SEM[i], ss[i], maxSem, String(ss[i]))).join("") + '</div></div></div>';
+
+  const clientesHtml = '<div class="panel card"><h2>Clientes</h2><p class="sub">' + num(clientes.length) + ' personas distintas compraron en este período. '
+    + num(repiten.length) + ' compraron más de una vez (' + pct(repiten.length, clientes.length) + ') y ' + num(variosEbooks) + ' ya tienen más de un ebook (contando el agregado).</p>'
+    + (repiten.length ? '<table><tr><th>Mail</th><th class="num">Compras</th><th>Ebooks que tiene</th><th class="num">Gastó en total</th><th>Última compra</th></tr>'
+      + repiten.slice(0, 50).map(c => '<tr><td>' + esc(c.email) + '</td><td class="num">' + c.compras.length + '</td><td class="wrap-ok">' + [...c.ebooks].map(nombre).map(esc).join(", ") + '</td><td class="num">' + fmt(c.m) + '</td><td>' + hora(c.compras[0].fecha) + '</td></tr>').join("") + '</table>'
+      : '<p class="muted">Todavía nadie volvió a comprar en este período.</p>') + '</div>';
+
+  return periodoHtml() + kpis + cols + embudoHtml(r, lista) + rankHtml + clientesHtml + cuando;
+}
+
+function periodoHtml() {
+  return '<div class="periodo">' + [["1", "Hoy"], ["7", "7 días"], ["30", "30 días"], ["90", "90 días"], ["todo", "Desde el principio"]]
+    .map(([k, l]) => '<button data-per="' + k + '" aria-pressed="' + (periodo === k) + '">' + l + '</button>').join("") + '</div>';
+}
+
+/* ---------- Embudo ---------- */
+function embudoHtml(r, lista) {
+  const dias = (emb.dias || []).filter(d => d.dia >= r.desde && d.dia <= r.hasta);
+  const sum = (pref, slug) => dias.reduce((a, d) => a + Object.entries(d).filter(([k]) => slug ? k === pref + ":" + slug : k.startsWith(pref + ":")).reduce((x, [, v]) => x + v, 0), 0);
+  const desde = emb.desde ? dia(emb.desde) : null;
+  const visitasOk = desde && desde <= r.hasta;
+  const sumVis = (slug) => slug ? sum("persona", slug) : dias.reduce((a, d) => a + Object.entries(d).filter(([k]) => k.startsWith("persona:") && k !== "persona:portal").reduce((x, [, v]) => x + v, 0), 0);
+  const vis = sumVis(), chk = sum("checkout"), ag = sum("agregado"), comp = lista.length;
+  const pasos = [["Personas que vieron una página de venta", visitasOk ? vis : null], ["Pusieron su mail y fueron a pagar", chk], ["Compraron", comp]];
+  const max = Math.max(1, ...pasos.map(p => p[1] || 0));
+  let html = '<div class="panel card"><h2>Embudo: de la visita a la compra</h2><p class="sub">Cuántas personas llegan a cada paso. Lo que se pierde entre un paso y otro es lo que hay que mejorar.</p><div class="funnel">';
+  pasos.forEach(([l, n], i) => {
+    html += '<div class="fstep"><div class="lbl"><span>' + l + '</span><b>' + (n === null ? "—" : num(n)) + '</b></div><div class="t"><i style="width:' + (n ? Math.max(1.5, n / max * 100) : 0) + '%"></i></div></div>';
+    if (i < pasos.length - 1 && n && pasos[i + 1][1] !== null) html += '<div class="fdrop">↓ sigue el ' + pct(pasos[i + 1][1], n) + '</div>';
+  });
+  html += '</div>';
+  html += '<p class="note">' + (chk ? "De los que fueron a pagar, el " + pct(ag, chk) + " marcó la casilla del agregado. " : "")
+    + (desde ? "Las visitas se cuentan desde el " + diaCorto(desde) + (desde > r.desde ? ", así que en este período el primer paso queda corto." : ".")
+      : "Las visitas se empiezan a contar desde que publiquemos este panel.")
+    + ' Los que "fueron a pagar" se guardan hasta 120 días para atrás. Una venta puede caer otro día que su visita.</p>';
+  // Por ebook
+  const filas = ebooksVenta().map(p => ({p, v: visitasOk ? sumVis(p.slug) : null, c: sum("checkout", p.slug), n: lista.filter(x => x.slug === p.slug).length}))
+    .filter(x => x.v || x.c || x.n);
+  if (filas.length) html += '<table style="margin-top:12px"><tr><th>Página</th><th class="num">Personas</th><th class="num">Fueron a pagar</th><th class="num">Compraron</th><th class="num">De visita a compra</th><th class="num">De pago a compra</th></tr>'
+    + filas.map(x => '<tr><td>' + esc(x.p.nombre) + '</td><td class="num">' + (x.v === null ? "—" : num(x.v)) + '</td><td class="num">' + num(x.c) + '</td><td class="num">' + num(x.n) + '</td><td class="num">' + (x.v ? pct(x.n, x.v) : "—") + '</td><td class="num">' + pct(x.n, x.c) + '</td></tr>').join("") + '</table>';
+  return html + '</div>';
+}
+
+/* ---------- Solapa Compras ---------- */
+function comprasHtml() {
+  const prodSel = document.getElementById("fprod")?.value || "";
+  const txt = (document.getElementById("fq")?.value || "").toLowerCase();
+  const lista = ventas.filter(v => (!prodSel || v.slug === prodSel || v.complemento === prodSel) && (!txt || (v.email + " " + v.payer_email + " " + v.payment_id).toLowerCase().includes(txt)));
+  const fallidas = ventas.filter(v => v.mail_estado !== "ENVIADO").length;
+  return '<div class="kpis">'
+    + '<div class="kpi card"><b>' + num(ventas.length) + '</b><span>Compras en total · ' + fmt(ventas.reduce((a, v) => a + v.monto, 0)) + '</span></div>'
+    + '<div class="kpi card"><b' + (fallidas ? ' style="color:var(--cta)"' : '') + '>' + fallidas + '</b><span>Mails sin entregar' + (fallidas ? " (reenvialos abajo)" : "") + '</span></div>'
+    + '<div class="kpi card"><b>' + pct(ventas.filter(v => v.aperturas > 0).length, ventas.length) + '</b><span>Abrieron su ebook (' + ventas.filter(v => v.aperturas > 0).length + ')</span></div></div>'
+    + '<div class="panel card"><div class="bar" style="padding:0 0 10px"><h2>Todas las compras</h2><div class="filters">'
+    + '<select id="fprod"><option value="">Todos los ebooks</option>' + (estado.productos || []).map(p => '<option value="' + esc(p.slug) + '"' + (p.slug === prodSel ? " selected" : "") + '>' + esc(p.titulo) + '</option>').join("") + '</select>'
+    + '<input class="search" id="fq" placeholder="Buscar mail o pago" value="' + esc(txt) + '"></div></div>'
+    + '<table><tr><th>Fecha</th><th>Ebook</th><th>Mail</th><th>Pago</th><th>Monto</th><th>Landing</th><th>Mail de entrega</th><th>Envíos</th><th>Abrió su link</th><th></th></tr>'
+    + lista.map(v => '<tr><td>' + hora(v.fecha) + '</td><td>' + esc(v.titulo) + '</td><td class="wrap-ok">' + esc(v.email) + (v.payer_email && v.payer_email !== v.email ? '<br><span class="muted">MP: ' + esc(v.payer_email) + '</span>' : '') + '</td>'
+      + '<td>' + esc(v.payment_id) + '</td><td>' + fmt(v.monto) + '</td><td>' + esc(v.variante) + '</td>'
+      + '<td class="wrap-ok"><span class="st ' + esc(v.mail_estado) + '">' + esc(v.mail_estado) + '</span>' + (v.mail_error ? '<br><span class="muted">' + esc(v.mail_error) + '</span>' : '') + '</td>'
+      + '<td>' + v.mail_envios + '</td><td>' + v.aperturas + ' veces</td><td><button class="mini" data-re="' + esc(v.payment_id) + '">Reenviar</button></td></tr>').join("")
+    + '</table>' + (lista.length ? "" : '<p class="muted" style="padding:12px 0">No hay compras con ese filtro.</p>') + '</div>';
+}
+
+/* ---------- Solapa Reseñas ---------- */
 function resenasHtml() {
   const pend = resenas.filter(r => r.estado === "pendiente").length;
+  const pub = resenas.filter(r => r.estado === "aprobada").length;
   const pedidosOk = ventas.filter(v => /^\d{4}-/.test(v.resena_pedida)).length;
+  const prom = resenas.length ? (resenas.reduce((a, r) => a + r.estrellas, 0) / resenas.length).toFixed(1).replace(".", ",") : "—";
+  const n = pedidos.anteriores_sin_pedir;
   const btn = (r, est, txt) => r.estado === est ? "" : '<button class="mini" data-rv="' + esc(r.pid) + '" data-est="' + est + '">' + txt + '</button> ';
-  return '<div class="panel card" id="resenas"><h2>Reseñas' + (pend ? ' · <span style="color:#B87900">' + pend + ' para revisar</span>' : '') + '</h2>'
-    + '<p class="muted" style="margin-bottom:10px">Cada comprador recibe un mail ' + (pedidos.dias || 5) + ' días después de su compra pidiéndole una reseña (ya salieron ' + pedidosOk + '). '
-    + 'Las reseñas nuevas quedan <b>para revisar</b>: solo las que aprobás aparecen en la página de ese ebook.</p>'
-    + (pedidos.anteriores_sin_pedir ? '<p style="margin-bottom:12px"><button class="mini" id="pedir-ant">Pedir reseña a ' + pedidos.anteriores_sin_pedir + ' compradores anteriores</button> <span class="muted" id="pedir-res"></span></p>' : '')
+  return '<div class="card destacado"><h2>Pedir reseña a compradores anteriores</h2>'
+    + '<p style="margin-bottom:12px">Los que compran desde ahora reciben el mail solos, ' + (pedidos.dias || 5) + ' días después de su compra. Los que compraron antes, solo si tocás este botón (se manda una sola vez a cada uno).</p>'
+    + (n > 0 ? '<button class="btn" id="pedir-ant">Pedir reseña a ' + n + ' compradores anteriores</button> <p class="muted" id="pedir-res" style="margin-top:8px"></p>'
+      : '<p><b>' + (n === 0 ? "✅ Ya se les pidió a todos los compradores anteriores." : "Todavía no hay compradores anteriores para pedirles.") + '</b></p>')
+    + '</div>'
+    + '<div class="kpis">'
+    + '<div class="kpi card"><b' + (pend ? ' style="color:#B87900"' : '') + '>' + pend + '</b><span>Para revisar</span></div>'
+    + '<div class="kpi card"><b>' + pub + '</b><span>Publicadas en las páginas</span></div>'
+    + '<div class="kpi card"><b>' + prom + '</b><span>Estrellas promedio</span></div>'
+    + '<div class="kpi card"><b>' + pedidosOk + '</b><span>Mails de reseña enviados · ' + pct(resenas.length, pedidosOk) + ' respondió</span></div></div>'
+    + '<div class="panel card"><h2>Reseñas que llegaron</h2><p class="sub">Las nuevas quedan <b>para revisar</b>: solo las que publicás aparecen en la página de ese ebook.</p>'
     + (resenas.length ? '<table><tr><th>Fecha</th><th>Ebook</th><th>Estrellas</th><th>Reseña</th><th>Nombre</th><th>Estado</th><th></th></tr>'
       + resenas.map(r => '<tr><td>' + hora(r.fecha) + '</td><td>' + esc(r.titulo) + '</td><td class="rv-stars">' + "★".repeat(r.estrellas) + "☆".repeat(5 - r.estrellas) + '</td>'
         + '<td class="rv-txt">' + esc(r.texto) + '</td><td class="wrap-ok">' + esc(r.nombre) + (r.ciudad ? '<br><span class="muted">' + esc(r.ciudad) + '</span>' : '') + '<br><span class="muted">' + esc(r.email) + '</span></td>'
@@ -91,50 +305,59 @@ function resenasHtml() {
     + '</div>';
 }
 
-function draw() {
-  const prodSel = document.getElementById("fprod")?.value || "";
-  const txt = (document.getElementById("fq")?.value || "").toLowerCase();
-  const lista = ventas.filter(v => (!prodSel || v.slug === prodSel) && (!txt || (v.email + " " + v.payer_email + " " + v.payment_id).toLowerCase().includes(txt)));
-  const hoy = dia(new Date().toISOString());
-  const deHoy = ventas.filter(v => dia(v.fecha) === hoy);
-  const fallidas = ventas.filter(v => v.mail_estado !== "ENVIADO").length;
-  const porDia = {}, porProd = {};
-  ventas.forEach(v => { const d = dia(v.fecha); (porDia[d] ||= {n: 0, m: 0}); porDia[d].n++; porDia[d].m += v.monto;
-    (porProd[v.titulo] ||= {n: 0, m: 0}); porProd[v.titulo].n++; porProd[v.titulo].m += v.monto; });
-  const ok = (b, t) => '<span>' + (b ? "✅" : "⚠️") + " " + t + "</span>";
+/* ---------- Solapa Ebooks ---------- */
+function ebooksHtml() {
+  const r30 = rango("30");
+  const st = (slug) => { const a = ventas.filter(v => v.slug === slug), b = ventas.filter(v => v.complemento === slug);
+    return {n: a.length, ag: b.length, m: a.reduce((x, v) => x + v.monto, 0), n30: a.filter(v => enRango(v, r30)).length,
+      rs: resenas.filter(x => x.slug === slug && x.estado === "aprobada").length}; };
+  const faltan = (estado.productos || []).filter(p => p.activo && !p.pdf);
+  return (faltan.length ? '<div class="card destacado" style="border-color:var(--cta)"><h2>⚠️ Falta subir el PDF de ' + faltan.length + ' ebook' + (faltan.length > 1 ? "s" : "") + '</h2><p>' + faltan.map(p => esc(p.titulo)).join(", ") + '. Hasta que lo subas, esa página no deja comprar.</p></div>' : "")
+    + '<div class="panel card"><h2>Tus ebooks</h2><p class="sub">Para cambiar el PDF de un ebook, elegí el archivo nuevo en su fila: reemplaza al anterior y los compradores ya ven el nuevo.</p>'
+    + '<table><tr><th>Ebook</th><th class="num">Precio</th><th>En venta</th><th>PDF</th><th>Subir PDF nuevo</th><th class="num">Ventas</th><th class="num">Últ. 30 días</th><th class="num">Como agregado</th><th class="num">Plata</th><th class="num">Reseñas</th><th>Página</th></tr>'
+    + (estado.productos || []).map(p => { const s = st(p.slug); return '<tr><td>' + esc(p.titulo) + '</td><td class="num">' + fmt(p.precio) + '</td><td>' + (p.activo ? "Sí" : "No") + '</td>'
+      + '<td>' + (p.pdf ? "✅ cargado" : "⚠️ falta") + '</td>'
+      + '<td class="wrap-ok"><input type="file" accept="application/pdf" data-pdf="' + esc(p.slug) + '"> <span class="muted" data-pdfres="' + esc(p.slug) + '"></span></td>'
+      + '<td class="num">' + s.n + '</td><td class="num">' + s.n30 + '</td><td class="num">' + s.ag + '</td><td class="num">' + fmt(s.m) + '</td><td class="num">' + s.rs + '</td>'
+      + '<td>' + (p.tipo !== "complemento" ? '<a href="/' + esc(p.slug) + '" target="_blank" rel="noopener">ludolab.app/' + esc(p.slug) + '</a>' : '<span class="muted">solo agregado</span>') + '</td>'
+      + '</tr>'; }).join("") + '</table></div>';
+}
 
-  app.innerHTML = '<div class="bar"><h1 style="font-size:1.9rem">Panel de ventas</h1><button class="mini" id="reload">Actualizar</button></div>'
-    + '<div class="kpis">'
-    + '<div class="kpi card"><b>' + deHoy.length + '</b><span>Ventas hoy · ' + fmt(deHoy.reduce((a, v) => a + v.monto, 0)) + '</span></div>'
-    + '<div class="kpi card"><b>' + ventas.length + '</b><span>Ventas totales · ' + fmt(ventas.reduce((a, v) => a + v.monto, 0)) + '</span></div>'
-    + '<div class="kpi card"><b>' + fallidas + '</b><span>Mails sin entregar</span></div>'
-    + '<div class="kpi card"><b>' + ventas.filter(v => v.aperturas > 0).length + '</b><span>Abrieron su ebook</span></div></div>'
-    + resenasHtml()
-    + '<div class="panel card"><h2>Configuración</h2><div class="checks">'
-    + ok(estado.base, "Base de datos (Upstash Redis)") + ok(estado.resend, "Mails con Resend" + (estado.remitente ? " · desde " + esc(estado.remitente) : ""))
-    + ok(estado.pdfPrivado, "PDFs en Blob privado") + ok(estado.metaCapi, "API de conversiones de Meta") + ok(estado.copiaA, "Copia oculta y aviso de ventas")
-    + (estado.pdfPrivado ? '<span><button class="mini" id="migrar">Copiar el PDF de dados al Blob privado</button> <span id="mres" class="muted"></span></span>' : '')
+/* ---------- Solapa Configuración ---------- */
+function configHtml() {
+  const ok = (b, t, q) => '<span>' + (b ? "✅" : "⚠️") + " " + t + (q ? ' <span class="muted">· ' + q + '</span>' : "") + "</span>";
+  return '<div class="panel card"><h2>¿Está todo funcionando?</h2><p class="sub">Si algo tiene ⚠️, avisale a Claude.</p><div class="checks">'
+    + ok(estado.base, "Base de datos", "guarda ventas, pedidos y reseñas")
+    + ok(estado.resend, "Envío de mails" + (estado.remitente ? " desde " + esc(estado.remitente) : ""), "el link del ebook y el pedido de reseña")
+    + ok(estado.pdfPrivado, "Lugar privado de los PDFs", "nadie puede bajarlos sin comprar")
+    + ok(estado.metaCapi, "Aviso de ventas a Meta desde el servidor", "ayuda a que los anuncios midan mejor")
+    + ok(estado.copiaA, "Copia de cada venta a tu mail")
+    + ok(pedidos.desde, "Mail automático de reseñas", pedidos.desde ? "activo desde el " + hora(pedidos.desde) : "arranca solo")
+    + ok(emb.desde, "Conteo de visitas para el embudo", emb.desde ? "desde el " + hora(emb.desde) : "arranca cuando entre la primera visita")
+    + (estado.sitio ? '<span>🌐 Sitio: ' + esc(estado.sitio) + '</span>' : "")
     + '</div></div>'
-    + '<div class="panel card"><h2>Ebooks</h2><table><tr><th>Ebook</th><th>Precio</th><th>En venta</th><th>PDF</th><th>Subir PDF</th></tr>'
-    + (estado.productos || []).map(p => '<tr><td>' + esc(p.titulo) + '</td><td>' + fmt(p.precio) + '</td><td>' + (p.activo ? "Sí" : "No") + '</td><td>' + (p.pdf ? "✅ cargado" : "⚠️ falta") + '</td>'
-      + '<td class="wrap-ok"><input type="file" accept="application/pdf" data-pdf="' + esc(p.slug) + '"> <span class="muted" data-pdfres="' + esc(p.slug) + '"></span></td></tr>').join("") + '</table></div>'
-    + '<div class="panel card"><h2>Por producto</h2><table><tr><th>Ebook</th><th>Ventas</th><th>Total</th></tr>'
-    + Object.entries(porProd).map(([k, x]) => '<tr><td>' + esc(k) + '</td><td>' + x.n + '</td><td>' + fmt(x.m) + '</td></tr>').join("") + '</table></div>'
-    + '<div class="panel card"><h2>Por día</h2><table><tr><th>Día</th><th>Ventas</th><th>Total</th></tr>'
-    + Object.entries(porDia).slice(0, 31).map(([k, x]) => '<tr><td>' + k + '</td><td>' + x.n + '</td><td>' + fmt(x.m) + '</td></tr>').join("") + '</table></div>'
-    + '<div class="panel card"><div class="bar" style="padding:0 0 10px"><h2>Ventas</h2><div class="filters">'
-    + '<select id="fprod"><option value="">Todos los ebooks</option>' + (estado.productos || []).map(p => '<option value="' + esc(p.slug) + '"' + (p.slug === prodSel ? " selected" : "") + '>' + esc(p.titulo) + '</option>').join("") + '</select>'
-    + '<input class="search" id="fq" placeholder="Buscar mail o pago" value="' + esc(txt) + '"></div></div>'
-    + '<table><tr><th>Fecha</th><th>Ebook</th><th>Mail</th><th>Pago</th><th>Monto</th><th>Landing</th><th>Mail de entrega</th><th>Envíos</th><th>Abrió su link</th><th></th></tr>'
-    + lista.map(v => '<tr><td>' + hora(v.fecha) + '</td><td>' + esc(v.titulo) + '</td><td class="wrap-ok">' + esc(v.email) + (v.payer_email && v.payer_email !== v.email ? '<br><span class="muted">MP: ' + esc(v.payer_email) + '</span>' : '') + '</td>'
-      + '<td>' + esc(v.payment_id) + '</td><td>' + fmt(v.monto) + '</td><td>' + esc(v.variante) + '</td>'
-      + '<td class="wrap-ok"><span class="st ' + esc(v.mail_estado) + '">' + esc(v.mail_estado) + '</span>' + (v.mail_error ? '<br><span class="muted">' + esc(v.mail_error) + '</span>' : '') + '</td>'
-      + '<td>' + v.mail_envios + '</td><td>' + v.aperturas + ' veces</td><td><button class="mini" data-re="' + esc(v.payment_id) + '">Reenviar</button></td></tr>').join("")
-    + '</table>' + (lista.length ? "" : '<p class="muted" style="padding:12px 0">Todavía no hay ventas.</p>') + '</div>';
+    + (estado.pdfPrivado ? '<div class="panel card"><h2>Herramientas</h2><p class="sub">Solo si Claude te lo pide.</p><button class="mini" id="migrar">Copiar el PDF de dados al lugar privado</button> <span id="mres" class="muted"></span></div>' : '');
+}
 
-  document.getElementById("reload").onclick = () => load().catch(alert);
-  document.getElementById("fprod").onchange = draw;
-  const fq = document.getElementById("fq"); fq.oninput = () => { clearTimeout(fq._t); fq._t = setTimeout(() => { draw(); document.getElementById("fq").focus(); }, 350); };
+/* ---------- Dibujar ---------- */
+function draw() {
+  const pend = resenas.filter(r => r.estado === "pendiente").length + (pedidos.anteriores_sin_pedir > 0 ? 1 : 0);
+  const fallidas = ventas.filter(v => v.mail_estado !== "ENVIADO").length;
+  const faltaPdf = (estado.productos || []).filter(p => p.activo && !p.pdf).length;
+  const bdg = {resenas: pend, compras: fallidas, ebooks: faltaPdf};
+  const cuerpo = {ventas: ventasHtml, compras: comprasHtml, resenas: resenasHtml, ebooks: ebooksHtml, config: configHtml}[tab]();
+  app.innerHTML = '<div class="bar"><h1 style="font-size:1.9rem">Panel de LudoLab</h1><button class="mini" id="reload">Actualizar</button></div>'
+    + '<nav class="tabs" role="tablist">' + TABS.map(([k, l]) => '<button class="tab" role="tab" data-tab="' + k + '" aria-selected="' + (k === tab) + '">' + l + (bdg[k] ? '<span class="bdg">' + bdg[k] + '</span>' : "") + '</button>').join("") + '</nav>'
+    + cuerpo;
+  bind();
+}
+
+function bind() {
+  document.getElementById("reload").onclick = () => load().catch(e => alert(e.message));
+  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; history.replaceState(null, "", "#" + tab); draw(); window.scrollTo(0, 0); });
+  document.querySelectorAll("[data-per]").forEach(b => b.onclick = () => { periodo = b.dataset.per; try { localStorage.setItem("ll_periodo", periodo); } catch (e) {} draw(); });
+  const fp = document.getElementById("fprod"); if (fp) fp.onchange = draw;
+  const fq = document.getElementById("fq"); if (fq) fq.oninput = () => { clearTimeout(fq._t); fq._t = setTimeout(() => { draw(); const n = document.getElementById("fq"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 350); };
   document.querySelectorAll("[data-re]").forEach(b => b.onclick = async () => {
     b.disabled = true; b.textContent = "Enviando…";
     try { const r = await api("reenviar", {payment_id: b.dataset.re}); b.textContent = r.ok ? "¡Enviado!" : "Falló"; setTimeout(() => load(), 1200); }
