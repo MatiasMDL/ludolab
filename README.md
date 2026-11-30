@@ -57,3 +57,9 @@ Sitio de venta de ebooks imprimibles. Páginas estáticas + funciones de Vercel.
 | `CRON_SECRET` | Opcional: si existe, Vercel lo manda al envío diario de reseñas y nadie más lo puede disparar |
 | `ADMIN_PASSWORD` | Contraseña de `/admin` (mínimo 10 caracteres) |
 | `DOWNLOAD_SECRET`, `PDF_URL` | Solo para los links de descarga viejos y para copiar el PDF al Blob privado |
+
+## Buscadores e IAs (SEO / GEO)
+
+`node scripts/seo.mjs` genera `robots.txt`, `sitemap.xml`, `llms.txt`, los datos estructurados (JSON-LD) del `<head>` de cada landing y de la home, y la grilla de ebooks escrita en el HTML de la home (los robots de las IAs no ejecutan JavaScript). Lo toma todo de `productos.json` y de las preguntas frecuentes (`<details>`) de cada página.
+
+**Correrlo cada vez que cambie un precio, un texto o se agregue un ebook**, y commitear lo que cambie. Es idempotente (reemplaza lo que está entre `SEO:INICIO` / `SEO:FIN`).
