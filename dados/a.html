@@ -222,6 +222,9 @@ legend{font-weight:800;margin-bottom:10px;padding:0}
 .gift-box p{margin:0}
 .proof{display:flex;align-items:center;gap:8px;font-weight:700;margin:0;font-size:.95rem}
 .proof-ic{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.8rem}
+.inside-video{margin:0 auto 26px;max-width:240px;text-align:center}
+.inside-video video{width:100%;border-radius:18px;box-shadow:var(--shadow);display:block;aspect-ratio:464/832;object-fit:cover;background:#000}
+.inside-video figcaption{margin-top:10px;font-weight:700;color:var(--ink-soft);font-size:.92rem}
 .hero-photo video{width:100%;border-radius:18px;box-shadow:var(--shadow);display:block;aspect-ratio:4/5;object-fit:cover;background:#000}
 
 /* conversión */
@@ -480,6 +483,10 @@ footer a{color:inherit}
       <h2>100 juegos, ninguno se repite</h2>
       <p>Ordenados por edad y dificultad, así encontrás rápido el ideal para hoy.</p>
     </div>
+    <figure class="inside-video js-inside" hidden>
+      <video muted loop playsinline preload="none" poster="/img/video-por-dentro.jpg" aria-label="Tres juegos distintos del libro y las páginas pasando"></video>
+      <figcaption>Juego 61, juego 70… y 98 más</figcaption>
+    </figure>
     <div class="cats">
       <article class="cat"><h3>Largos caminos y laberintos</h3><p>Tirás, avanzás y mirás qué pasa en cada casillero. Gana quien llega primero a la meta.</p></article>
       <article class="cat"><h3>Pintar y completar</h3><p>Estrellas, figuras y casilleros que se van llenando según lo que sale en el dado.</p></article>
@@ -707,7 +714,9 @@ const CONFIG = {
   promoEndsAt: "2026-12-24T23:59:00-03:00",
   // Prueba social verdadera. Actualizá el número cuando crezca (lo ves en /admin).
   proofText: "Más de 70 familias ya juegan con LudoLab",
-  heroVideo: "",                // ej "/video/dados.mp4": video corto sin sonido que reemplaza la foto de arriba
+  heroVideo: "/video/dados-juego19.mp4",   // video corto sin sonido que reemplaza la foto de arriba ("" = foto)
+  heroPoster: "/img/video-juego19.jpg",
+  insideVideo: "/video/dados-por-dentro.mp4", // video en "Qué hay adentro" ("" = no aparece)
   familyPhoto: "",              // ej "/img/familia.jpg": foto de la familia detrás de LudoLab (reemplaza la del juego 19)
   // Textos de botón que se prueban (A/B). A cada visitante le toca uno y se mide en el píxel y en Mercado Pago.
   ctaVariants: {a: "Quiero el ebook ahora"},   // un solo texto en todos los botones (antes se probaban 3)
@@ -770,9 +779,18 @@ if (tick()) { const iv = setInterval(() => { if (!tick()) clearInterval(iv); }, 
 if (CONFIG.proofText) { document.querySelector(".js-proof-txt").textContent = CONFIG.proofText; document.querySelector(".js-proof").hidden = false; }
 if (CONFIG.heroVideo) {
   const v = document.querySelector(".js-hero-video");
+  if (CONFIG.heroPoster) v.poster = CONFIG.heroPoster;
   v.src = CONFIG.heroVideo; v.hidden = false;
   document.querySelector(".js-hero-img").hidden = true;
   document.querySelector(".js-hero-cap").textContent = "Así se juega: una hoja, un dado y un marcador";
+}
+if (CONFIG.insideVideo) {
+  const box = document.querySelector(".js-inside"), iv = box.querySelector("video");
+  box.hidden = false;
+  // Se carga y arranca recién cuando aparece en pantalla, para no hacer lenta la página
+  const start = () => { if (!iv.src) iv.src = CONFIG.insideVideo; iv.play().catch(() => {}); };
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? start() : iv.pause()), {rootMargin: "200px"}).observe(iv);
+  else start();
 }
 if (CONFIG.familyPhoto) { const fi = document.querySelector(".js-family-img"); fi.src = CONFIG.familyPhoto; fi.alt = "La familia detrás de LudoLab jugando con el libro"; }
 
