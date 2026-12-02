@@ -965,7 +965,7 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver(([en]) => sticky.classList.toggle("hide", en.isIntersecting), {threshold: .15})
     .observe(document.getElementById("comprar"));
 }
-document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener("click", () => { try { window.fbq && fbq("trackCustom", "CTAClick", {cta_variant: ctaVariant, cta_place: a.dataset.cta, variante: VARIANTE}); } catch (e) {} }));
+document.querySelectorAll('a[data-cta]').forEach(a => a.addEventListener("click", () => { try { window.fbq && fbq("trackCustom", "CTAClick", {cta_variant: ctaVariant, cta_place: a.dataset.cta, variante: VARIANTE}); } catch (e) {} }));
 // Los botones abren el formulario como ventanita, sin bajar hasta el final de la página
 let sheetBg = null;
 function openSheet() {
@@ -977,7 +977,7 @@ function openSheet() {
 function closeSheet() { form.classList.remove("sheet"); document.body.classList.remove("sheet-open"); if (sheetBg) { sheetBg.remove(); sheetBg = null; } }
 document.querySelector(".js-sheet-close").addEventListener("click", closeSheet);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
-document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); openSheet(); }));
+document.querySelectorAll('a[data-cta]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); openSheet(); }));
 </script>
 </body>
 </html>
