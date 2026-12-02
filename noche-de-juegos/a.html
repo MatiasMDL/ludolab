@@ -226,10 +226,36 @@ legend{font-weight:800;margin-bottom:10px;padding:0}
 .proof{display:flex;align-items:center;gap:8px;font-weight:700;margin:0;font-size:.95rem}
 .proof-ic{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.8rem}
 
+/* propuesta: arriba de todo, más corto y con el precio a la vista */
+.h1-sub{display:block;font-size:.5em;line-height:1.25;margin-top:10px;color:var(--ink-soft);font-weight:600;letter-spacing:0}
+.per-game{font-size:.95rem;color:var(--ink-soft);font-weight:600}
+.per-game b{color:var(--ink)}
+.mini-trust{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem;font-weight:600}
+.mini-trust li{display:flex;gap:8px;align-items:flex-start}
+.mini-trust li > span:first-child{color:var(--buy);font-weight:800}
+.hero-proof{border-top:1.5px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.hp-line{margin:0;font-weight:700;font-size:.95rem}
+.hp-stars{color:#E9B200;letter-spacing:1px;margin-right:6px}
+.hp-quote{margin:0;font-style:italic;color:var(--ink-soft);font-size:.95rem}
+
+/* ventanita de pago (versión 3) */
+.tipos{max-width:720px;margin:0 auto 22px;text-align:center;color:var(--ink-soft);font-weight:600}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60}
+.sheet-x{display:none}
+#buy-form.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:92vh;overflow:auto;z-index:61;
+  border-radius:20px 20px 0 0;margin:0;box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:up .22s ease-out}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+#buy-form.sheet .sheet-x{display:flex;justify-content:space-between;align-items:center;font:700 1.1rem/1.2 var(--f-display);margin-bottom:4px}
+#buy-form.sheet .sheet-x button{border:0;background:var(--panel);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+#buy-form.sheet .bump-list,#buy-form.sheet .bump-note,#buy-form.sheet .bump-desc,#buy-form.sheet .pays{display:none}
+body.sheet-open{overflow:hidden}
+body.sheet-open .sticky{transform:translateY(110%)}
+
 /* conversión */
 .urgency{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#18181B;color:#fff;display:flex;flex-wrap:wrap;
   justify-content:center;align-items:center;gap:6px 16px;padding:9px 16px;font-size:.92rem;text-align:center}
 .u-txt b{text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:480px){.urgency{flex-wrap:nowrap;gap:8px;padding:7px 10px;font-size:.78rem}.u-timer > span:last-child{display:none}.u-txt{white-space:nowrap}.u-timer{gap:3px}.u-timer > span{padding:1px 4px;font-size:.72rem}.u-timer b{font-size:.9rem}}
 .u-timer{display:inline-flex;gap:6px;font-variant-numeric:tabular-nums}
 .u-timer > span{background:rgba(0,0,0,.22);border-radius:6px;padding:2px 7px;font-size:.85rem}
 .u-timer b{font:700 1.05rem/1 var(--f-display);color:var(--hl)}
@@ -246,9 +272,6 @@ legend{font-weight:800;margin-bottom:10px;padding:0}
   @keyframes nudge{0%,88%,100%{transform:none}92%{transform:scale(1.035)}96%{transform:scale(.99)}}}
 .secure-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.88rem;font-weight:600;color:var(--ink-soft)}
 .secure-line > svg{width:16px;height:16px;color:var(--green)}
-.mp-badge{display:inline-flex;align-items:center;gap:5px;background:#009EE3;color:#fff;border-radius:999px;padding:3px 10px 3px 4px;
-  font:800 .8rem/1 var(--f-body);letter-spacing:-.01em;white-space:nowrap}
-.mp-badge svg{width:24px;height:16px}
 .trust{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .trust li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
 .trust svg{width:22px;height:22px;flex:none;color:var(--ink)}
@@ -315,6 +338,9 @@ footer a{color:inherit}
   .hero{padding-block:24px 48px}
   .hero .wrap{grid-template-columns:1fr;grid-template-areas:"copy" "photo" "cta";row-gap:22px}
   .hero-photo img{aspect-ratio:16/11;object-position:50% 40%}
+  .hero{padding-block:16px 40px}
+  .hero .wrap{row-gap:16px}
+  .hero-cta{gap:14px}
   .buy .wrap,.story .wrap{grid-template-columns:1fr;gap:28px}
   .story img{aspect-ratio:4/3}
   .steps{grid-template-columns:1fr;gap:20px}
@@ -357,6 +383,7 @@ footer a{color:inherit}
   .story .sheet{max-width:300px}
 }
 @media (max-width:480px){.pages{gap:24px 16px}.pages figcaption strong{font-size:.9rem}}
+.mp-logo{height:24px;width:auto;vertical-align:middle;background:#fff;border-radius:6px;padding:3px 6px;box-sizing:content-box;flex:none}
 </style>
 <!-- SEO:INICIO -->
 <script type="application/ld+json">
@@ -367,7 +394,7 @@ footer a{color:inherit}
 <body>
 
 <div class="urgency" role="status">
-  <span class="u-txt"><b class="js-promo-name">Precio especial de Navidad</b> · termina en</span>
+  <span class="u-txt"><b class="js-promo-name">Precio de Navidad</b> · termina en</span>
   <span class="u-timer" aria-label="Tiempo restante de la promoción"><span id="cd-dw"><b id="cd-d">00</b>d</span><span><b id="cd-h">05</b>h</span><span><b id="cd-m">12</b>m</span><span><b id="cd-s">33</b>s</span></span>
 </div>
 
@@ -382,11 +409,8 @@ footer a{color:inherit}
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <div class="pills"><span class="pill new">Ideal para el amigo invisible</span><span class="pill">Ebook imprimible</span><span class="pill">Para grandes 14+</span></div>
-      <h1>40 juegos para la juntada: dados, birome y estas hojas</h1>
-      <p class="lead"><b>Imprimís la hoja y ya tienen juego.</b> Generala y Tutti frutti con planillas listas, juegos de lápiz y papel donde cada uno arma su ciudad o su mapa, rompehielos y duelos para dos. Sin cartas, sin fichas, sin tableros.</p>
-      <p class="proof js-proof" hidden><span class="proof-ic" aria-hidden="true">✓</span><span class="js-proof-txt"></span></p>
-      <div class="pills"><span class="pill">De 2 a 12 jugadores</span><span class="pill">De 1 a 5 dados</span><span class="pill">Formato A4</span></div>
+      <h1>La juntada, con juego <span class="h1-sub">40 juegos con dados, birome y estas hojas, para 14 años en adelante</span></h1>
+      <p class="lead">Imprimís la planilla, explicás en un minuto y arranca. <b>De 2 a 12 jugadores.</b></p>
     </div>
     <figure class="hero-book">
       <span class="sheet s1"><img src="/img/noche-de-juegos/pag-20.jpg" alt="Página de muestra: juego 17, Ciudad en obra" width="827" height="1170"></span>
@@ -398,16 +422,19 @@ footer a{color:inherit}
       <div class="big-offer">
         <span class="pill new js-promo-pill">Precio de Navidad</span>
         <div class="offer-row"><span class="was">Antes <s class="js-anchor">$19.990</s></span><b class="js-price">$14.990</b><span class="off js-off">-25%</span></div>
-        <span class="offer-note">Pago único · Ebook imprimible · Lo abrís al instante y te llega a tu mail</span>
+        <span class="per-game">Menos de <b>$375 por juego</b> · Pago único, sin suscripción</span>
       </div>
       <a class="btn big js-cta" href="#comprar" data-cta="hero">Quiero el ebook ahora</a>
-      <p class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></p>
-      <ul class="trust">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b>Entrega al instante</b>Apenas se aprueba el pago</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><span><b>A tu mail</b>Con un link que es tuyo para siempre</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span><b>PDF imprimible A4</b>Imprimís cuando quieras</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Pago 100% seguro</b>Con Mercado Pago</span></li>
+      <ul class="mini-trust">
+        <li><span aria-hidden="true">✓</span><span>Lo abrís en 1 minuto y te llega al mail</span></li>
+        <li><span aria-hidden="true">✓</span><span><b>7 días de garantía:</b> si no te convence, te devolvemos la plata</span></li>
+        <li><span aria-hidden="true">✓</span><span>Pagás seguro con Mercado Pago</span></li>
       </ul>
+      <div class="hero-proof">
+        <p class="hp-line js-hp-rating" hidden><span class="hp-stars">★★★★★</span><span class="js-hp-count"></span></p>
+        <p class="hp-line js-proof-txt"></p>
+        <blockquote class="hp-quote js-hp-quote" hidden></blockquote>
+      </div>
     </div>
   </div>
 </section>
@@ -425,6 +452,18 @@ footer a{color:inherit}
       <li>Los juegos de mesa están caros y no siempre hay uno a mano.</li>
     </ul>
     <p class="pains-fix"><b>Con dados, birome y estas hojas ya tienen plan.</b> Imprimís la planilla, explicás en un minuto y arranca el juego. Hay para 2 y para 12, para romper el hielo o para picarse toda la noche.</p>
+  </div>
+</section>
+
+<section id="testimonios" hidden>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Reseñas</span>
+      <h2>Lo que dicen quienes ya lo jugaron</h2>
+      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b class="js-avg">5,0</b> · <span class="js-count">10</span> reseñas</p>
+      <p class="sample-note" id="sample-note" hidden>Reseñas de ejemplo para probar el diseño. Solo se ven en la vista previa; en el sitio publicado aparecen únicamente las reseñas reales que dejan los compradores y aprobás en el panel.</p>
+    </div>
+    <div class="quotes" id="quotes"></div>
   </div>
 </section>
 
@@ -481,17 +520,6 @@ footer a{color:inherit}
   </div>
 </section>
 
-<section class="cta-sec">
-  <div class="wrap">
-    <div class="cta-block">
-      <p class="cta-title">¿Lo imaginás en la mesa este sábado?</p>
-      <div class="offer-row"><span class="was">Antes <s class="js-anchor">$19.990</s></span><b class="js-price">$14.990</b><span class="off js-off">-25%</span></div>
-      <a class="btn big js-cta" href="#comprar" data-cta="juegos">Quiero el ebook ahora</a>
-      <p class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra segura con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></p>
-    </div>
-  </div>
-</section>
-
 <section id="que-trae">
   <div class="wrap">
     <div class="head">
@@ -506,18 +534,6 @@ footer a{color:inherit}
       <article class="cat"><h3>De palabras e ingenio</h3><p>Tutti frutti, El impostor, Mente colmena, Siglas locas y 20 preguntas.</p></article>
       <article class="cat"><h3>En pareja</h3><p>Batalla naval, Cuadraditos, Hex, Picas y fijas y ¿Cuánto me conocés?</p></article>
     </div>
-  </div>
-</section>
-
-<section id="testimonios" hidden>
-  <div class="wrap">
-    <div class="head">
-      <span class="label">Reseñas</span>
-      <h2>Lo que dicen quienes ya lo jugaron</h2>
-      <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <b class="js-avg">5,0</b> · <span class="js-count">10</span> reseñas</p>
-      <p class="sample-note" id="sample-note" hidden>Reseñas de ejemplo para probar el diseño. Solo se ven en la vista previa; en el sitio publicado aparecen únicamente las reseñas reales que dejan los compradores y aprobás en el panel.</p>
-    </div>
-    <div class="quotes" id="quotes"></div>
   </div>
 </section>
 
@@ -543,7 +559,7 @@ footer a{color:inherit}
         <p class="sp-now">Hoy solo <b class="js-price">$14.990</b></p>
         <p class="sp-save">Ahorrás <b class="js-save">$5.000</b> · La promo termina en <b class="js-cd-inline">00:00:00</b></p>
         <a class="btn big js-cta" href="#comprar" data-cta="incluye">Quiero el ebook ahora</a>
-        <p class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago seguro con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></p>
+        <p class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago seguro con <img class="mp-logo" src="/img/mercadopago.svg" alt="Mercado Pago" width="83" height="24"></p>
         <div class="pays"><span>Crédito</span><span>Débito</span><span>Dinero en cuenta</span><span>Efectivo</span></div>
       </div>
     </div>
@@ -561,23 +577,6 @@ footer a{color:inherit}
   </div>
 </section>
 
-<section class="panel" id="por-que">
-  <div class="wrap">
-    <div class="head">
-      <span class="label">Por qué funciona</span>
-      <h2>Todo lo que hace falta ya está en un cajón</h2>
-    </div>
-    <div class="why">
-      <div><h3>Sin cartas ni fichas</h3><p>De 1 a 5 dados comunes, una birome y las hojas. En 3 juegos, también una tijera.</p></div>
-      <div><h3>Para cualquier grupo</h3><p>Rompehielos para cuando llega gente nueva, juegos de equipo y duelos para dos.</p></div>
-      <div><h3>Decisiones de verdad</h3><p>En los roll & write todos usan la misma tirada y cada uno arma su jugada. No es solo suerte.</p></div>
-      <div><h3>Los clásicos, con planilla</h3><p>Generala, Tutti frutti y Diez mil, con la hoja lista para anotar.</p></div>
-      <div><h3>El truco del folio</h3><p>Metés la hoja en un folio, anotás con fibrón de pizarra y la usás mil veces.</p></div>
-      <div><h3>Torneo de la noche</h3><p>Una planilla para sumar puntos entre juegos y coronar al campeón.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="gift">
   <div class="wrap">
     <div class="gift-box">
@@ -585,20 +584,6 @@ footer a{color:inherit}
       <h2>Un regalo que se estrena esa misma noche</h2>
       <p>¿Lo querés regalar? En el formulario poné el mail de quien lo va a recibir y le llega directo, con su link para siempre. También podés comprarlo con tu mail, imprimir las planillas y regalarlas con un par de dados.</p>
       <a class="btn js-cta" href="#comprar" data-cta="regalo">Quiero el ebook ahora</a>
-    </div>
-  </div>
-</section>
-
-<section id="como">
-  <div class="wrap">
-    <div class="head">
-      <span class="label">Cómo es la compra</span>
-      <h2>En dos minutos lo tenés en tus manos</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><div><h3>Dejás tu mail</h3><p>Es el único dato que te pedimos.</p></div></div>
-      <div class="step"><span class="n">2</span><div><h3>Pagás con Mercado Pago</h3><p>Tarjeta, débito, dinero en cuenta o efectivo.</p></div></div>
-      <div class="step"><span class="n">3</span><div><h3>Descargás e imprimís</h3><p>Apenas se aprueba el pago aparece el botón de descarga y te llega el link a tu mail.</p></div></div>
     </div>
   </div>
 </section>
@@ -620,6 +605,7 @@ footer a{color:inherit}
     </div>
 
     <form class="box" id="buy-form" novalidate>
+      <div class="sheet-x"><span>Último paso: tu mail y listo</span><button type="button" class="js-sheet-close" aria-label="Cerrar">✕</button></div>
       <div class="box-top">
         <div class="price"><span class="was">Antes <s class="js-anchor">$19.990</s></span><b class="js-price">$14.990</b><span>pago único · ARS</span></div>
         <span class="off js-off">-25%</span>
@@ -636,7 +622,7 @@ footer a{color:inherit}
       <button class="btn big" type="submit" id="pay-btn"><span class="js-pay-label">Pagar con Mercado Pago</span> · <span class="js-price">$14.990</span></button>
 
       <div class="secure">
-        <span class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago 100% seguro con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></span>
+        <span class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago 100% seguro con <img class="mp-logo" src="/img/mercadopago.svg" alt="Mercado Pago" width="83" height="24"></span>
         <div class="pays"><span>Crédito</span><span>Débito</span><span>Dinero en cuenta</span><span>Efectivo</span></div>
       </div>
       <p class="guarantee" id="guarantee" hidden><strong>Garantía de 7 días.</strong> Si no te convence, te devolvemos el dinero. Solo tenés que escribirnos.</p>
@@ -685,7 +671,7 @@ const CONFIG = {
   price: 14990,                 // precio en ARS; tiene que coincidir con PRICE_ARS del backend
   anchorPrice: 19990,           // precio anterior (tachado)
   // Promo con fecha REAL. Cuando termina, el reloj y los carteles de promo desaparecen solos.
-  promoName: "Precio especial de Navidad",
+  promoName: "Precio de Navidad",
   promoEndsAt: "2026-12-24T23:59:00-03:00",
   // Prueba social verdadera (de toda la marca). Actualizá el número cuando crezca (lo ves en /admin).
   proofText: "Más de 70 familias ya juegan con LudoLab",
@@ -745,7 +731,7 @@ function tick() {
   return true;
 }
 if (tick()) { const iv = setInterval(() => { if (!tick()) clearInterval(iv); }, 1000); }
-if (CONFIG.proofText) { document.querySelector(".js-proof-txt").textContent = CONFIG.proofText; document.querySelector(".js-proof").hidden = false; }
+if (CONFIG.proofText) document.querySelector(".js-proof-txt").textContent = CONFIG.proofText;
 
 // A/B de textos de botón: ?cta=b fuerza una variante; si no, se sortea una vez por visitante
 const CTA_KEYS = Object.keys(CONFIG.ctaVariants);
@@ -786,7 +772,17 @@ function renderReviews(real) {
 }
 renderReviews();
 // Reseñas reales de compradores: llegan por el mail de reseña y se publican al aprobarlas en /admin
-fetch("/api/resenas?slug=noche-de-juegos").then(r => r.ok ? r.json() : null).then(d => { if (d && d.resenas && d.resenas.length) renderReviews(d.resenas); }).catch(() => {});
+fetch("/api/resenas?slug=noche-de-juegos").then(r => r.ok ? r.json() : null).then(d => { if (d && d.resenas && d.resenas.length) { renderReviews(d.resenas); heroReviews(d.resenas); } }).catch(() => {});
+// Arriba, al lado del botón: estrellas, cantidad de reseñas y la reseña corta mejor puntuada
+function heroReviews(list) {
+  const avg = list.reduce((a, t) => a + (t.stars || 5), 0) / list.length;
+  document.querySelector(".js-hp-rating").hidden = false;
+  document.querySelector(".js-hp-count").textContent = avg.toFixed(1).replace(".", ",") + " de 5 · " + list.length + (list.length === 1 ? " reseña de compradores" : " reseñas de compradores");
+  const best = list.filter(t => (t.stars || 5) >= 5 && t.text && t.text.length <= 160).sort((a, b) => a.text.length - b.text.length)[0];
+  if (best) { const q = document.querySelector(".js-hp-quote"); q.textContent = "“" + best.text + "” — " + best.name; q.hidden = false; }
+}
+if (PREVIEW_REVIEWS()) heroReviews([{stars: 5, name: "Ejemplo", text: "Lo imprimí un domingo y estuvieron toda la tarde jugando."}]);
+function PREVIEW_REVIEWS() { try { return new URLSearchParams(location.search).has("demo-resenas"); } catch (e) { return false; } }
 
 // Píxel de Meta (solo en el sitio real)
 const PIXEL_ID = "4240054562902602";   // el código base del píxel está en el <head>
@@ -900,7 +896,18 @@ if ("IntersectionObserver" in window) {
     .observe(document.getElementById("comprar"));
 }
 document.querySelectorAll('a[data-cta]').forEach(a => a.addEventListener("click", () => { try { window.fbq && fbq("trackCustom", "CTAClick", {cta_variant: ctaVariant, cta_place: a.dataset.cta, variante: VARIANTE}); } catch (e) {} }));
-document.querySelectorAll('a[data-cta]').forEach(a => a.addEventListener("click", () => setTimeout(() => email.focus({preventScroll: true}), 450)));
+// Los botones abren el formulario como ventanita, sin bajar hasta el final de la página
+let sheetBg = null;
+function openSheet() {
+  if (form.classList.contains("sheet")) return;
+  sheetBg = document.createElement("div"); sheetBg.className = "sheet-bg"; sheetBg.addEventListener("click", closeSheet);
+  document.body.appendChild(sheetBg); form.classList.add("sheet"); document.body.classList.add("sheet-open");
+  setTimeout(() => email.focus({preventScroll: true}), 250);
+}
+function closeSheet() { form.classList.remove("sheet"); document.body.classList.remove("sheet-open"); if (sheetBg) { sheetBg.remove(); sheetBg = null; } }
+document.querySelector(".js-sheet-close").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+document.querySelectorAll('a[data-cta]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); openSheet(); }));
 </script>
 </body>
 </html>
