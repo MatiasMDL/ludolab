@@ -227,10 +227,23 @@ legend{font-weight:800;margin-bottom:10px;padding:0}
 .inside-video figcaption{margin-top:10px;font-weight:700;color:var(--ink-soft);font-size:.92rem}
 .hero-photo video{width:100%;border-radius:18px;box-shadow:var(--shadow);display:block;aspect-ratio:4/5;object-fit:cover;background:#000}
 
+/* propuesta: arriba de todo, más corto y con el precio a la vista */
+.h1-sub{display:block;font-size:.5em;line-height:1.25;margin-top:10px;color:var(--ink-soft);font-weight:600;letter-spacing:0}
+.per-game{font-size:.95rem;color:var(--ink-soft);font-weight:600}
+.per-game b{color:var(--ink)}
+.mini-trust{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem;font-weight:600}
+.mini-trust li{display:flex;gap:8px;align-items:flex-start}
+.mini-trust li > span:first-child{color:var(--buy);font-weight:800}
+.hero-proof{border-top:1.5px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.hp-line{margin:0;font-weight:700;font-size:.95rem}
+.hp-stars{color:#E9B200;letter-spacing:1px;margin-right:6px}
+.hp-quote{margin:0;font-style:italic;color:var(--ink-soft);font-size:.95rem}
+
 /* conversión */
 .urgency{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#18181B;color:#fff;display:flex;flex-wrap:wrap;
   justify-content:center;align-items:center;gap:6px 16px;padding:9px 16px;font-size:.92rem;text-align:center}
 .u-txt b{text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:480px){.urgency{flex-wrap:nowrap;gap:8px;padding:7px 10px;font-size:.78rem}.u-timer > span:last-child{display:none}.u-txt{white-space:nowrap}.u-timer{gap:3px}.u-timer > span{padding:1px 4px;font-size:.72rem}.u-timer b{font-size:.9rem}}
 .u-timer{display:inline-flex;gap:6px;font-variant-numeric:tabular-nums}
 .u-timer > span{background:rgba(0,0,0,.22);border-radius:6px;padding:2px 7px;font-size:.85rem}
 .u-timer b{font:700 1.05rem/1 var(--f-display);color:var(--hl)}
@@ -316,6 +329,10 @@ footer a{color:inherit}
   .hero{padding-block:24px 48px}
   .hero .wrap{grid-template-columns:1fr;grid-template-areas:"copy" "photo" "cta";row-gap:22px}
   .hero-photo img{aspect-ratio:16/11;object-position:50% 40%}
+  .hero-photo video{aspect-ratio:4/3;object-position:50% 40%}
+  .hero{padding-block:16px 40px}
+  .hero .wrap{row-gap:16px}
+  .hero-cta{gap:14px}
   .buy .wrap,.story .wrap{grid-template-columns:1fr;gap:28px}
   .story img{aspect-ratio:4/3}
   .steps{grid-template-columns:1fr;gap:20px}
@@ -369,7 +386,7 @@ footer a{color:inherit}
 <body>
 
 <div class="urgency" role="status">
-  <span class="u-txt"><b class="js-promo-name">Precio especial de Navidad</b> · termina en</span>
+  <span class="u-txt"><b class="js-promo-name">Precio de Navidad</b> · termina en</span>
   <span class="u-timer" aria-label="Tiempo restante de la promoción"><span id="cd-dw"><b id="cd-d">00</b>d</span><span><b id="cd-h">05</b>h</span><span><b id="cd-m">12</b>m</span><span><b id="cd-s">33</b>s</span></span>
 </div>
 
@@ -384,11 +401,8 @@ footer a{color:inherit}
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <div class="pills"><span class="pill new">Ideal para regalar</span><span class="pill">Ebook imprimible</span><span class="pill">Llega al instante</span></div>
-      <h1>100 juegos con dados para jugar en familia, sin pantallas</h1>
-      <p class="lead"><b>Una hoja, un dado, un marcador ¡y listo!</b> Imprimís el juego que quieran y en un minuto están jugando. Cambiá el celu por un dado.</p>
-      <p class="proof js-proof" hidden><span class="proof-ic" aria-hidden="true">✓</span><span class="js-proof-txt"></span></p>
-      <div class="pills"><span class="pill">Desde 4 años</span><span class="pill">De 1 a 6 jugadores</span><span class="pill">Formato A4</span></div>
+      <h1>Cambiá el celu por un dado <span class="h1-sub">100 juegos para jugar en familia, sin pantallas</span></h1>
+      <p class="lead">Imprimís una hoja y en un minuto están jugando. <b>Desde los 4 años hasta los abuelos.</b></p>
     </div>
     <figure class="hero-photo" style="margin:0">
       <img src="/img/tapa.jpg" alt="Tapa del libro 100 juegos con dados impreso y anillado sobre una mesa de madera" width="900" height="1200" class="js-hero-img">
@@ -399,16 +413,19 @@ footer a{color:inherit}
       <div class="big-offer">
         <span class="pill new js-promo-pill">Precio de Navidad</span>
         <div class="offer-row"><span class="was">Antes <s class="js-anchor">$21.990</s></span><b class="js-price">$16.990</b><span class="off js-off">-23%</span></div>
-        <span class="offer-note">Pago único · Ebook imprimible · Lo abrís al instante y te llega a tu mail</span>
+        <span class="per-game">Menos de <b>$170 por juego</b> · Pago único, sin suscripción</span>
       </div>
       <a class="btn big js-cta" href="#comprar" data-cta="hero">Quiero el ebook ahora</a>
-      <p class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></p>
-      <ul class="trust">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b>Entrega al instante</b>Apenas se aprueba el pago</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><span><b>A tu mail</b>Con un link que es tuyo para siempre</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span><b>PDF imprimible A4</b>Imprimís cuando quieras</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Pago 100% seguro</b>Con Mercado Pago</span></li>
+      <ul class="mini-trust">
+        <li><span aria-hidden="true">✓</span><span>Lo abrís en 1 minuto y te llega al mail</span></li>
+        <li><span aria-hidden="true">✓</span><span><b>7 días de garantía:</b> si no les gusta, te devolvemos la plata</span></li>
+        <li><span aria-hidden="true">✓</span><span>Pagás seguro con Mercado Pago</span></li>
       </ul>
+      <div class="hero-proof">
+        <p class="hp-line js-hp-rating" hidden><span class="hp-stars">★★★★★</span><span class="js-hp-count"></span></p>
+        <p class="hp-line js-proof-txt"></p>
+        <blockquote class="hp-quote js-hp-quote" hidden></blockquote>
+      </div>
     </div>
   </div>
 </section>
@@ -710,7 +727,7 @@ const CONFIG = {
   price: 16990,                 // precio en ARS; tiene que coincidir con PRICE_ARS del backend
   anchorPrice: 21990,           // precio anterior (tachado)
   // Promo con fecha REAL. Cuando termina, el reloj y los carteles de promo desaparecen solos.
-  promoName: "Precio especial de Navidad",
+  promoName: "Precio de Navidad",
   promoEndsAt: "2026-12-24T23:59:00-03:00",
   // Prueba social verdadera. Actualizá el número cuando crezca (lo ves en /admin).
   proofText: "Más de 70 familias ya juegan con LudoLab",
@@ -776,7 +793,7 @@ function tick() {
   return true;
 }
 if (tick()) { const iv = setInterval(() => { if (!tick()) clearInterval(iv); }, 1000); }
-if (CONFIG.proofText) { document.querySelector(".js-proof-txt").textContent = CONFIG.proofText; document.querySelector(".js-proof").hidden = false; }
+if (CONFIG.proofText) document.querySelector(".js-proof-txt").textContent = CONFIG.proofText;
 if (CONFIG.heroVideo) {
   const v = document.querySelector(".js-hero-video");
   if (CONFIG.heroPoster) v.poster = CONFIG.heroPoster;
@@ -848,7 +865,17 @@ function renderReviews(real) {
 }
 renderReviews();
 // Reseñas reales de compradores: llegan por el mail de reseña y se publican al aprobarlas en /admin
-fetch("/api/resenas?slug=dados").then(r => r.ok ? r.json() : null).then(d => { if (d && d.resenas && d.resenas.length) renderReviews(d.resenas); }).catch(() => {});
+fetch("/api/resenas?slug=dados").then(r => r.ok ? r.json() : null).then(d => { if (d && d.resenas && d.resenas.length) { renderReviews(d.resenas); heroReviews(d.resenas); } }).catch(() => {});
+// Arriba, al lado del botón: estrellas, cantidad de reseñas y la reseña corta mejor puntuada
+function heroReviews(list) {
+  const avg = list.reduce((a, t) => a + (t.stars || 5), 0) / list.length;
+  document.querySelector(".js-hp-rating").hidden = false;
+  document.querySelector(".js-hp-count").textContent = avg.toFixed(1).replace(".", ",") + " de 5 · " + list.length + (list.length === 1 ? " reseña de compradores" : " reseñas de compradores");
+  const best = list.filter(t => (t.stars || 5) >= 5 && t.text && t.text.length <= 160).sort((a, b) => a.text.length - b.text.length)[0];
+  if (best) { const q = document.querySelector(".js-hp-quote"); q.textContent = "“" + best.text + "” — " + best.name; q.hidden = false; }
+}
+if (PREVIEW_REVIEWS()) heroReviews([{stars: 5, name: "Ejemplo", text: "Lo imprimí un domingo y estuvieron toda la tarde jugando."}]);
+function PREVIEW_REVIEWS() { try { return new URLSearchParams(location.search).has("demo-resenas"); } catch (e) { return false; } }
 
 // Píxel de Meta (solo en el sitio real)
 const PIXEL_ID = "4240054562902602";   // el código base del píxel está en el <head>
