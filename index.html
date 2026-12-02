@@ -36,8 +36,6 @@ fbq('track', 'PageView');
 .strip b{font-weight:800}
 .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
 .help{font-size:.92rem;font-weight:700;white-space:nowrap}
-.mp-badge{display:inline-flex;align-items:center;gap:5px;background:#009EE3;color:#fff;border-radius:999px;padding:3px 11px 3px 4px;font:800 .8rem/1 var(--f-body);text-transform:lowercase;letter-spacing:.01em;vertical-align:middle}
-.mp-badge svg{width:24px;height:16px}
 
 .hero{position:relative;overflow:hidden;padding-block:34px 44px;background:
   radial-gradient(circle at 92% 8%,var(--sun) 0 70px,transparent 71px),
@@ -64,8 +62,7 @@ fbq('track', 'PageView');
 .trust span{display:flex;flex-direction:column;font-size:.82rem;color:var(--ink-soft);line-height:1.3}
 .trust b{font-size:.95rem;color:var(--ink)}
 .pays{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:14px 0 6px;font-size:.88rem;font-weight:700}
-.pays span:not(.mp-badge){border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--card)}
-
+.pays span{border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--card)}
 .sec{padding-block:34px 10px}
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
@@ -111,6 +108,7 @@ fbq('track', 'PageView');
   .trust{grid-template-columns:repeat(4,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
 }
+.mp-logo{height:24px;width:auto;vertical-align:middle;background:#fff;border-radius:6px;padding:3px 6px;box-sizing:content-box;flex:none}
 </style>
 <!-- SEO:INICIO -->
 <script type="application/ld+json">
@@ -134,7 +132,7 @@ fbq('track', 'PageView');
         <h1>Ebooks para <span class="hl">imprimir</span> y disfrutar en familia</h1>
         <p class="lead">Juegos y actividades probados en casa, juego por juego. Los pagás con Mercado Pago y los abrís al instante en tu celu o tu compu.</p>
         <div class="ctas"><a class="btn" href="#ebooks">Ver los ebooks</a></div>
-        <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></p>
+        <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura con <img class="mp-logo" src="/img/mercadopago.svg" alt="Mercado Pago" width="83" height="24"></p>
       </div>
       <div class="collage" aria-hidden="true">
         <img class="c2" src="/img/juego-45.jpg" alt="" width="1000" height="1333">
@@ -152,7 +150,7 @@ fbq('track', 'PageView');
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span><b>Imprimilo</b>Todas las veces que quieras</span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span><b>Link para siempre</b>Te llega a tu mail</span></div>
     </div>
-    <div class="pays"><span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span><span>Crédito</span><span>Débito</span><span>Dinero en cuenta</span><span>Efectivo</span></div>
+    <div class="pays"><img class="mp-logo" src="/img/mercadopago.svg" alt="Mercado Pago" width="83" height="24"><span>Crédito</span><span>Débito</span><span>Dinero en cuenta</span><span>Efectivo</span></div>
   </div>
 
   <section class="sec wrap" id="ebooks">

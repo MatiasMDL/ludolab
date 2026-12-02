@@ -107,8 +107,6 @@ h2{font:400 clamp(2.3rem,6.5vw,3.6rem)/.95 var(--f-head);letter-spacing:.01em;te
 .off{display:inline-block;background:var(--hl);color:#111;font:700 .95rem/1 var(--f-mono);border-radius:6px;padding:6px 8px;transform:rotate(-3deg)}
 .secure-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.86rem;font-weight:600;color:var(--soft)}
 .secure-line>svg{width:16px;height:16px;color:var(--green)}
-.mp-badge{display:inline-flex;align-items:center;gap:5px;background:#009EE3;color:#fff;border-radius:999px;padding:3px 10px 3px 4px;font:800 .8rem/1 var(--f-body);white-space:nowrap}
-.mp-badge svg{width:24px;height:16px}
 .proof{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.93rem;color:#D8D3C9}
 .proof-ic{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--txt);color:var(--bg);font-size:.8rem}
 .scroll-hint{font:500 .75rem/1 var(--f-mono);letter-spacing:.2em;color:var(--soft);text-transform:uppercase}
@@ -343,6 +341,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .box{padding:22px 18px}
 }
 @media (max-width:380px){.grid{grid-template-columns:repeat(4,54px)}.grid button{width:54px;height:54px}}
+.mp-logo{height:24px;width:auto;vertical-align:middle;background:#fff;border-radius:6px;padding:3px 6px;box-sizing:content-box;flex:none}
 </style>
 </head>
 <body>
@@ -364,7 +363,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <p class="proof js-proof" hidden><span class="proof-ic" aria-hidden="true">✓</span><span class="js-proof-txt"></span></p>
     <div class="offer"><span class="was">Antes <s class="js-anchor">$16.999</s></span><b class="js-price">$12.999</b><span class="off js-off">-24%</span></div>
     <a class="btn big js-cta" href="#comprar" data-cta="hero">Quiero el ebook ahora</a>
-    <p class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra segura con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></p>
+    <p class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra segura con <img class="mp-logo" src="/img/mercadopago.svg" alt="Mercado Pago" width="83" height="24"></p>
     <p class="scroll-hint">↓ Seguí bajando para ver el expediente</p>
   </div>
 </section>
@@ -510,7 +509,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p class="err" id="err" hidden></p>
       <button class="btn big" type="submit" id="pay-btn"><span class="js-pay-label">Pagar con Mercado Pago</span> · <span class="js-total">$12.999</span></button>
       <div class="secure">
-        <span class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago 100% seguro con <span class="mp-badge"><svg viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="8" rx="11.5" ry="7.5" fill="#fff"/><path d="M5 7.6c1.7-1.5 3.4-2 4.9-1.3l2.1 1.2 2.1-1.2c1.5-.7 3.2-.2 4.9 1.3M7.8 9.4l2.6 1.7c.6.4 1.5.4 2.1 0l3.8-2.6" fill="none" stroke="#009EE3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>mercado pago</span></span>
+        <span class="secure-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago 100% seguro con <img class="mp-logo" src="/img/mercadopago.svg" alt="Mercado Pago" width="83" height="24"></span>
         <div class="pays"><span>Crédito</span><span>Débito</span><span>Dinero en cuenta</span><span>Efectivo</span></div>
       </div>
       <p class="guarantee" id="guarantee" hidden><strong>Garantía de 7 días.</strong> Si no te convence, te devolvemos el dinero. Solo tenés que escribirnos.</p>
