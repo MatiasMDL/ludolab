@@ -75,7 +75,7 @@ select,input.search{font:600 .92rem var(--f-body);padding:.55em .8em;border:2px 
 .fbox b{display:block;font:700 2rem/1.1 var(--f-display)}
 .fbox span{font-size:.85rem;color:var(--ink-soft)}
 .farrow{text-align:center;font-size:.82rem;color:var(--ink-soft)}.farrow::after{content:"→";display:block;font-size:1.4rem;line-height:1;color:var(--ink)}
-.frase{font-size:1.05rem}.pista{margin-top:6px;padding:10px 12px;border-radius:10px;background:#FFF4D6;font-size:.92rem}
+.frase{font-size:1.05rem}.aviso{font-size:.88rem;padding:10px 12px;border-radius:10px;background:var(--panel);margin:0 0 12px}.pista{margin-top:6px;padding:10px 12px;border-radius:10px;background:#FFF4D6;font-size:.92rem}
 .small{font-size:.82rem}.h3{font-size:1rem;margin-bottom:6px}
 @media (max-width:560px){.fflow{grid-template-columns:1fr}.farrow::after{content:"↓"}.tabla-ebook th,.tabla-ebook td,.tabla-cli th,.tabla-cli td{white-space:normal;padding:7px 4px;font-size:.82rem}.tabla-ebook th{font-size:.68rem;letter-spacing:0}.tabla-cli td:first-child{word-break:break-all}}
 </style>
@@ -230,46 +230,67 @@ function periodoHtml() {
 }
 
 /* ---------- Embudo ---------- */
-function contadores(r) {
-  const dias = (emb.dias || []).filter(d => d.dia >= r.desde && d.dia <= r.hasta);
-  const sum = (pref, slug) => dias.reduce((a, d) => a + Object.entries(d).filter(([k]) => slug ? k === pref + ":" + slug : k.startsWith(pref + ":")).reduce((x, [, v]) => x + v, 0), 0);
-  const desde = emb.desde ? dia(emb.desde) : null;
-  const visitasOk = !!desde && desde <= r.hasta;
-  const vis = (slug) => !visitasOk ? null : slug ? sum("persona", slug) : dias.reduce((a, d) => a + Object.entries(d).filter(([k]) => k.startsWith("persona:") && k !== "persona:portal").reduce((x, [, v]) => x + v, 0), 0);
-  return {sum, vis, desde, incompleto: visitasOk && desde > r.desde};
+// El embudo solo usa días con visitas medidas completas: así visitas, pagos y compras salen de los mismos días.
+function primerDiaVisitas() {
+  if (!emb.desde) return null;
+  const t = new Date(emb.desde), d = dia(t.toISOString());
+  return horaDe(t.toISOString()) === 0 ? d : dia(new Date(t.getTime() + 86400e3).toISOString());
 }
+function rangoEmbudo(r) {
+  const ini = primerDiaVisitas();
+  if (!ini || ini > r.hasta) return null;
+  return {desde: ini > r.desde ? ini : r.desde, hasta: r.hasta, recortado: ini > r.desde};
+}
+function contadores(re) {
+  const dias = re ? (emb.dias || []).filter(d => d.dia >= re.desde && d.dia <= re.hasta) : [];
+  const sum = (pref, slug) => dias.reduce((a, d) => a + Object.entries(d).filter(([k]) => slug ? k === pref + ":" + slug : k.startsWith(pref + ":")).reduce((x, [, v]) => x + v, 0), 0);
+  const vis = (slug) => !re ? null : slug ? sum("persona", slug) : dias.reduce((a, d) => a + Object.entries(d).filter(([k]) => k.startsWith("persona:") && k !== "persona:portal").reduce((x, [, v]) => x + v, 0), 0);
+  return {sum, vis};
+}
+const textoRango = (re) => re.desde === re.hasta ? "del " + diaCorto(re.desde) : "del " + diaCorto(re.desde) + " al " + diaCorto(re.hasta);
 
-function embudoHtml(r, lista) {
-  const c = contadores(r), vis = c.vis(), chk = c.sum("checkout"), comp = lista.length;
-  const caja = (n, l) => '<div class="fbox"><b>' + (n === null ? "—" : num(n)) + '</b><span>' + l + '</span></div>';
+function embudoHtml(r, listaPeriodo) {
+  const re = rangoEmbudo(r);
+  if (!re) return '<div class="panel card"><h2>Embudo: cuántos entran y cuántos compran</h2><p class="muted">Para este período no hay visitas medidas (se empezaron a contar el ' + (emb.desde ? diaCorto(dia(emb.desde)) : "—") + ').</p></div>';
+  const lista = listaPeriodo.filter(v => enRango(v, re));
+  const c = contadores(re), vis = c.vis(), chk = c.sum("checkout"), comp = lista.length;
+  const caja = (n, l) => '<div class="fbox"><b>' + num(n) + '</b><span>' + l + '</span></div>';
   const flecha = (a, b) => '<div class="farrow">' + (a ? "<b>" + pct(b, a) + "</b> sigue" : "&nbsp;") + '</div>';
   let frase = "";
   if (vis && comp) frase = "De cada 100 personas que entraron, compraron <b>" + (Math.round(comp / vis * 1000) / 10).toLocaleString("es-AR") + "</b>.";
   else if (vis) frase = "Entraron " + num(vis) + " personas y todavía nadie compró.";
-  else if (vis === 0) frase = "Todavía no entró nadie en este período.";
+  else frase = "Todavía no entró nadie en estos días.";
   let pista = "";
   if (vis >= 20 && chk / vis < 0.05) pista = "Casi todos se van sin ir a pagar: lo que hay que mejorar es la página (o el precio).";
   else if (chk >= 4 && comp / chk < 0.5) pista = "Muchos van a pagar y no terminan: puede ser el medio de pago o el precio final.";
   return '<div class="panel card"><h2>Embudo: cuántos entran y cuántos compran</h2>'
+    + (re.recortado ? '<p class="aviso">Embudo <b>' + textoRango(re) + '</b>: las visitas se miden recién desde ese día, así que el embudo usa solo esos días para no mezclar. La plata y las ventas de arriba sí son del período completo.</p>' : "")
     + '<div class="fflow">' + caja(vis, "entraron a ver un ebook") + flecha(vis, chk) + caja(chk, "pusieron su mail y fueron a pagar") + flecha(chk, comp) + caja(comp, "compraron") + '</div>'
-    + (frase ? '<p class="frase">' + frase + '</p>' : "") + (pista ? '<p class="pista">' + pista + '</p>' : "")
-    + (c.incompleto ? '<p class="muted small">Las visitas se cuentan recién desde el ' + diaCorto(c.desde) + '.</p>' : "")
+    + '<p class="frase">' + frase + '</p>' + (pista ? '<p class="pista">' + pista + '</p>' : "")
     + '</div>';
 }
 
 /* ---------- Por ebook: embudo + ventas en una sola tabla ---------- */
 function porEbookHtml(r, lista, act) {
-  const c = contadores(r);
+  const re = rangoEmbudo(r), c = contadores(re);
+  const enEmb = re ? lista.filter(v => enRango(v, re)) : [];
   const filas = ebooksVenta().map(p => {
     const vs = lista.filter(x => x.slug === p.slug);
-    return {p, v: c.vis(p.slug), chk: c.sum("checkout", p.slug), n: vs.length, ag: lista.filter(x => x.complemento === p.slug).length, m: vs.reduce((a, x) => a + x.monto, 0)};
+    return {p, v: c.vis(p.slug), chk: re ? c.sum("checkout", p.slug) : null, ne: re ? enEmb.filter(x => x.slug === p.slug).length : null, n: vs.length, ag: lista.filter(x => x.complemento === p.slug).length, m: vs.reduce((a, x) => a + x.monto, 0)};
   });
   const activas = filas.filter(x => x.v || x.chk || x.n || x.ag).sort((a, b) => b.m - a.m || b.n - a.n || (b.v || 0) - (a.v || 0));
   const quietas = filas.filter(x => !(x.v || x.chk || x.n || x.ag));
-  let html = '<div class="panel card"><h2>Cada ebook</h2><p class="sub">Ordenados del que más plata hizo al que menos.</p>';
-  if (activas.length) html += '<table class="tabla-ebook"><tr><th>Ebook</th><th class="num">Entraron</th><th class="num">Fueron a pagar</th><th class="num">Compraron</th><th class="num">Plata</th></tr>'
-    + activas.map(x => '<tr><td class="wrap-ok">' + esc(x.p.nombre) + '</td><td class="num">' + (x.v === null ? "—" : num(x.v)) + '</td><td class="num">' + num(x.chk) + '</td><td class="num"><b>' + num(x.n) + '</b>'
-      + (x.ag ? '<br><span class="muted small">+' + x.ag + ' como agregado</span>' : "") + '</td><td class="num">' + fmt(x.m) + '</td></tr>').join("") + '</table>';
+  const mismo = re && !re.recortado;
+  const sub = !re ? "Ordenados del que más plata hizo al que menos. En este período no hay visitas medidas."
+    : re.recortado ? "Ordenados del que más plata hizo al que menos. Las 3 primeras columnas son " + textoRango(re) + " (días con visitas medidas); ventas y plata, de todo el período."
+    : "Ordenados del que más plata hizo al que menos.";
+  const agTxt = (x) => x.ag ? '<br><span class="muted small">+' + x.ag + ' como agregado</span>' : "";
+  let html = '<div class="panel card"><h2>Cada ebook</h2><p class="sub">' + sub + '</p>';
+  if (activas.length) html += '<table class="tabla-ebook"><tr><th>Ebook</th><th class="num">Entraron</th><th class="num">Fueron a pagar</th><th class="num">' + (mismo ? "Compraron" : "De esos, compraron") + '</th>' + (mismo ? "" : '<th class="num">Ventas del período</th>') + '<th class="num">Plata</th></tr>'
+    + activas.map(x => '<tr><td class="wrap-ok">' + esc(x.p.nombre) + '</td><td class="num">' + (x.v === null ? "—" : num(x.v)) + '</td><td class="num">' + (x.chk === null ? "—" : num(x.chk)) + '</td>'
+      + (mismo ? '<td class="num"><b>' + num(x.n) + '</b>' + agTxt(x) + '</td>'
+        : '<td class="num">' + (x.ne === null ? "—" : num(x.ne)) + '</td><td class="num"><b>' + num(x.n) + '</b>' + agTxt(x) + '</td>')
+      + '<td class="num">' + fmt(x.m) + '</td></tr>').join("") + '</table>';
   else html += '<p class="muted">Ningún ebook tuvo movimiento en este período.</p>';
   if (quietas.length) html += '<p class="muted small" style="margin-top:10px">Sin visitas ni ventas: ' + quietas.map(x => esc(x.p.nombre)).join(", ") + '.</p>';
   return html + '</div>';
