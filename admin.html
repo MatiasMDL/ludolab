@@ -69,6 +69,15 @@ select,input.search{font:600 .92rem var(--f-body);padding:.55em .8em;border:2px 
 .destacado h2{font-size:1.3rem;margin-bottom:6px}
 .note{font-size:.85rem;color:var(--ink-soft);padding:10px 12px;background:var(--panel);border-radius:10px;margin-top:10px}
 .mini-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.viendo{font-size:1rem;margin:-4px 0 14px}.viendo span{color:var(--ink-soft);font-size:.88rem}
+.fflow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin:6px 0 12px}
+.fbox{background:var(--panel);border-radius:12px;padding:14px 10px;text-align:center}
+.fbox b{display:block;font:700 2rem/1.1 var(--f-display)}
+.fbox span{font-size:.85rem;color:var(--ink-soft)}
+.farrow{text-align:center;font-size:.82rem;color:var(--ink-soft)}.farrow::after{content:"→";display:block;font-size:1.4rem;line-height:1;color:var(--ink)}
+.frase{font-size:1.05rem}.pista{margin-top:6px;padding:10px 12px;border-radius:10px;background:#FFF4D6;font-size:.92rem}
+.small{font-size:.82rem}.h3{font-size:1rem;margin-bottom:6px}
+@media (max-width:560px){.fflow{grid-template-columns:1fr}.farrow::after{content:"↓"}.tabla-ebook th,.tabla-ebook td,.tabla-cli th,.tabla-cli td{white-space:normal;padding:7px 4px;font-size:.82rem}.tabla-ebook th{font-size:.68rem;letter-spacing:0}.tabla-cli td:first-child{word-break:break-all}}
 </style>
 </head>
 <body>
@@ -138,39 +147,47 @@ function resumen(lista) {
   const m = lista.reduce((a, v) => a + v.monto, 0);
   return {n: lista.length, m, ticket: lista.length ? m / lista.length : 0, bump: lista.filter(v => v.complemento).length};
 }
-function variacion(act, ant) {
-  if (ant === null || ant === undefined) return "";
-  if (!ant) return act ? '<span class="var up">nuevo</span>' : "";
+function variacion(act, ant, contra) {
+  if (ant === null || ant === undefined || !contra) return "";
+  if (!ant) return act ? '<span class="var up">▲ (' + contra + ': 0)</span>' : "";
   const v = Math.round((act - ant) / ant * 100);
-  return '<span class="var ' + (v >= 0 ? "up" : "down") + '">' + (v >= 0 ? "▲ " : "▼ ") + Math.abs(v) + (periodo === "1" ? "% vs. ayer" : periodo === "ayer" ? "% vs. anteayer" : "% vs. los " + periodo + " días anteriores") + "</span>";
+  if (v === 0) return '<span class="var">igual que ' + contra + '</span>';
+  return '<span class="var ' + (v > 0 ? "up" : "down") + '">' + (v > 0 ? "▲ " : "▼ ") + Math.abs(v) + "% " + (v > 0 ? "más" : "menos") + " que " + contra + "</span>";
 }
 const hbar = (label, val, max, txt, cls) => '<div class="hbar"><span>' + label + '</span><span class="t"><i class="' + (cls || "") + '" style="width:' + (max ? Math.max(2, val / max * 100) : 0) + '%"></i></span><span>' + txt + '</span></div>';
 
 /* ---------- Solapa Ventas ---------- */
+function etiquetaPeriodo(r) {
+  const largo = (d) => DIAS_SEM[new Date(d + "T12:00:00Z").getUTCDay()].toLowerCase() + " " + diaCorto(d);
+  if (periodo === "1") return {que: "Hoy, " + largo(r.desde), contra: "ayer"};
+  if (periodo === "ayer") return {que: "Ayer, " + largo(r.desde), contra: "anteayer"};
+  if (periodo === "todo") return {que: "Desde el principio", contra: null};
+  return {que: "Últimos " + periodo + " días (del " + diaCorto(r.desde) + " al " + diaCorto(r.hasta) + ")", contra: "los " + periodo + " días anteriores"};
+}
+
 function ventasHtml() {
-  const r = rango(periodo);
+  const r = rango(periodo), et = etiquetaPeriodo(r);
   const lista = ventas.filter(v => enRango(v, r)), act = resumen(lista);
   const ant = r.prev ? resumen(ventas.filter(v => enRango(v, r.prev))) : null;
-  const hoy = resumen(ventas.filter(v => dia(v.fecha) === dia(new Date().toISOString())));
+  const cmp = (a, b) => variacion(a, b, et.contra);
 
-  // Clientes (en el período): quién compró más de una vez o se llevó más de un ebook
+  // Clientes que repiten (de los que compraron en el período)
   const porMail = {};
   ventas.forEach(v => { const c = (porMail[v.email] ||= {email: v.email, compras: [], ebooks: new Set(), m: 0});
     c.compras.push(v); c.m += v.monto; c.ebooks.add(v.slug); if (v.complemento) c.ebooks.add(v.complemento); });
   const mailsPeriodo = new Set(lista.map(v => v.email));
-  const clientes = Object.values(porMail).filter(c => mailsPeriodo.has(c.email));
-  const repiten = clientes.filter(c => c.compras.length > 1).sort((a, b) => b.compras.length - a.compras.length || b.m - a.m);
-  const variosEbooks = clientes.filter(c => c.ebooks.size > 1).length;
+  const repiten = Object.values(porMail).filter(c => mailsPeriodo.has(c.email) && c.compras.length > 1).sort((a, b) => b.compras.length - a.compras.length || b.m - a.m);
 
-  // Ranking de ebooks
-  const rk = {};
-  ebooksVenta().forEach(p => rk[p.slug] = {slug: p.slug, n: 0, ag: 0, m: 0});
-  lista.forEach(v => { (rk[v.slug] ||= {slug: v.slug, n: 0, ag: 0, m: 0}); rk[v.slug].n++; rk[v.slug].m += v.monto;
-    if (v.complemento) { (rk[v.complemento] ||= {slug: v.complemento, n: 0, ag: 0, m: 0}); rk[v.complemento].ag++; } });
-  const ranking = Object.values(rk).sort((a, b) => (b.n + b.ag) - (a.n + a.ag) || b.m - a.m);
-  const maxRk = Math.max(1, ...ranking.map(x => x.n + x.ag));
+  const cabecera = periodoHtml() + '<p class="viendo">Estás viendo: <b>' + et.que + '</b>' + (et.contra ? ' <span>· las flechas comparan con ' + et.contra + '</span>' : '') + '</p>';
 
-  // Ventas en el tiempo
+  const kpis = '<div class="kpis">'
+    + '<div class="kpi card"><b>' + fmt(act.m) + '</b><span>Plata que entró</span><br>' + cmp(act.m, ant && ant.m) + '</div>'
+    + '<div class="kpi card"><b>' + num(act.n) + '</b><span>' + (act.n === 1 ? "Venta" : "Ventas") + '</span><br>' + cmp(act.n, ant && ant.n) + '</div>'
+    + '<div class="kpi card"><b>' + fmt(act.ticket) + '</b><span>Gasto promedio por compra</span><br>' + cmp(act.ticket, ant && ant.ticket) + '</div>'
+    + '<div class="kpi card"><b>' + act.bump + ' de ' + act.n + '</b><span>Sumaron el agregado</span></div>'
+    + '</div>';
+
+  // Ventas en el tiempo (solo si es más de un día)
   let serie = [];
   if (r.dias && r.dias > 1) {
     for (let i = r.dias - 1; i >= 0; i--) { const d = dia(new Date(Date.now() - i * 86400e3).toISOString()); serie.push({k: d, lab: diaCorto(d), n: 0, m: 0}); }
@@ -181,48 +198,30 @@ function ventasHtml() {
   const idx = Object.fromEntries(serie.map((x, i) => [x.k, i]));
   lista.forEach(v => { const k = r.dias ? dia(v.fecha) : dia(v.fecha).slice(0, 7); if (k in idx) { serie[idx[k]].n++; serie[idx[k]].m += v.monto; } });
   const maxS = Math.max(1, ...serie.map(x => x.m));
-  const mejorDia = serie.length ? serie.reduce((a, b) => b.m > a.m ? b : a) : null;
-  const cols = serie.length > 1 ? '<div class="panel card"><h2>Ventas en el tiempo</h2><p class="sub">' + (r.dias ? "Plata que entró cada día" : "Plata que entró cada mes")
-    + (mejorDia && mejorDia.n ? " · mejor " + (r.dias ? "día" : "mes") + ": " + mejorDia.lab + " con " + fmt(mejorDia.m) + " (" + mejorDia.n + " ventas)" : "") + '</p>'
+  const mejor = serie.length ? serie.reduce((a, b) => b.m > a.m ? b : a) : null;
+  const cols = serie.length > 1 ? '<div class="panel card"><h2>Plata de cada ' + (r.dias ? "día" : "mes") + '</h2><p class="sub">'
+    + (mejor && mejor.n ? "El mejor " + (r.dias ? "día" : "mes") + " fue el " + mejor.lab + ": " + fmt(mejor.m) + " (" + mejor.n + " ventas)." : "Sin ventas en este período.") + '</p>'
     + '<div class="cols">' + serie.map(x => '<div class="' + (x.m ? "" : "cero") + '" style="height:' + (x.m / maxS * 100) + '%" title="' + x.lab + ": " + x.n + " ventas · " + fmt(x.m) + '"></div>').join("") + '</div>'
     + '<div class="xlab"><span>' + serie[0].lab + '</span><span>' + serie[Math.floor(serie.length / 2)].lab + '</span><span>' + serie[serie.length - 1].lab + '</span></div></div>' : "";
 
-  // Cuándo compran
-  const hs = Array(24).fill(0), ss = Array(7).fill(0);
-  lista.forEach(v => { hs[horaDe(v.fecha)]++; ss[semDe(v.fecha)]++; });
-  const franjas = [["Madrugada (0 a 6)", 0, 6], ["Mañana (6 a 12)", 6, 12], ["Tarde (12 a 18)", 12, 18], ["Noche (18 a 24)", 18, 24]]
-    .map(([l, a, b]) => [l, hs.slice(a, b).reduce((x, y) => x + y, 0)]);
-  const maxF = Math.max(1, ...franjas.map(f => f[1])), maxSem = Math.max(1, ...ss);
-  const semOrden = [1, 2, 3, 4, 5, 6, 0];
+  // A qué hora compran (solo con más de un día, si no no dice nada)
+  let cuando = "";
+  if (r.dias !== 1 && lista.length) {
+    const hs = Array(24).fill(0), ss = Array(7).fill(0);
+    lista.forEach(v => { hs[horaDe(v.fecha)]++; ss[semDe(v.fecha)]++; });
+    const franjas = [["Madrugada (0 a 6 h)", 0, 6], ["Mañana (6 a 12 h)", 6, 12], ["Tarde (12 a 18 h)", 12, 18], ["Noche (18 a 24 h)", 18, 24]]
+      .map(([l, a, b]) => [l, hs.slice(a, b).reduce((x, y) => x + y, 0)]);
+    const maxF = Math.max(1, ...franjas.map(f => f[1])), maxSem = Math.max(1, ...ss);
+    cuando = '<div class="panel card"><h2>¿Cuándo compran?</h2><p class="sub">Las ' + num(act.n) + ' ventas de este período, según la hora y el día. Sirve para saber cuándo conviene que los anuncios estén más fuertes.</p><div class="mini-cols"><div><h3 class="h3">Por momento del día</h3>'
+      + franjas.map(([l, n]) => hbar(l, n, maxF, String(n))).join("") + '</div><div><h3 class="h3">Por día de la semana</h3>'
+      + [1, 2, 3, 4, 5, 6, 0].map(i => hbar(DIAS_SEM[i], ss[i], maxSem, String(ss[i]))).join("") + '</div></div></div>';
+  }
 
-  const kpis = '<div class="kpis">'
-    + '<div class="kpi card"><b>' + fmt(act.m) + '</b><span>Plata que entró</span><br>' + variacion(act.m, ant && ant.m) + '</div>'
-    + '<div class="kpi card"><b>' + num(act.n) + '</b><span>Ventas</span><br>' + variacion(act.n, ant && ant.n) + '</div>'
-    + '<div class="kpi card"><b>' + fmt(act.ticket) + '</b><span>Gasto promedio por compra</span><br>' + variacion(act.ticket, ant && ant.ticket) + '</div>'
-    + '<div class="kpi card"><b>' + pct(act.bump, act.n) + '</b><span>Sumaron el agregado (' + act.bump + ' de ' + act.n + ')</span></div>'
-    + '<div class="kpi card"><b>' + num(repiten.length) + '</b><span>Clientes que compraron más de una vez</span></div>'
-    + '<div class="kpi card"><b>' + num(hoy.n) + '</b><span>Ventas de hoy · ' + fmt(hoy.m) + '</span></div>'
-    + '</div>';
+  const clientesHtml = repiten.length ? '<div class="panel card"><h2>Clientes que volvieron a comprar</h2><p class="sub">' + num(repiten.length) + (repiten.length === 1 ? " persona que compró en este período ya había comprado antes." : " personas que compraron en este período ya habían comprado antes.") + '</p>'
+    + '<table class="tabla-cli"><tr><th>Mail</th><th class="num">Compras</th><th>Ebooks que tiene</th><th class="num">Gastó en total</th></tr>'
+    + repiten.slice(0, 50).map(c => '<tr><td>' + esc(c.email) + '</td><td class="num">' + c.compras.length + '</td><td class="wrap-ok">' + [...c.ebooks].map(nombre).map(esc).join(", ") + '</td><td class="num">' + fmt(c.m) + '</td></tr>').join("") + '</table></div>' : "";
 
-  const top = ranking.length ? ranking[0].slug : null, low = ranking.length > 1 ? ranking[ranking.length - 1].slug : null;
-  const rankHtml = '<div class="panel card"><h2>Ebooks más y menos vendidos</h2><p class="sub">Cuenta las ventas solas y las veces que se lo llevaron como agregado de otro ebook.</p>'
-    + '<table><tr><th>Ebook</th><th class="num">Vendido solo</th><th class="num">Como agregado</th><th class="num">Plata</th><th class="num">% de la plata</th></tr>'
-    + ranking.map(x => '<tr><td>' + esc(nombre(x.slug)) + (x.slug === top && (x.n + x.ag) ? '<span class="tag top">Más vendido</span>' : "") + (x.slug === low ? '<span class="tag low">Menos vendido</span>' : "") + '</td>'
-      + '<td class="num">' + x.n + '</td><td class="num">' + x.ag + '</td><td class="num">' + fmt(x.m) + '</td><td class="num">' + pct(x.m, act.m) + '</td></tr>').join("")
-    + '</table><div style="margin-top:12px">' + ranking.map(x => hbar(esc(nombre(x.slug)), x.n + x.ag, maxRk, String(x.n + x.ag), x.slug === top ? "top" : x.slug === low ? "low" : "")).join("") + '</div>'
-    + '<p class="note">La plata de una compra con agregado se cuenta en el ebook principal.</p></div>';
-
-  const cuando = '<div class="panel card"><h2>¿Cuándo compran?</h2><p class="sub">Sirve para saber en qué horarios y días conviene que los anuncios estén más fuertes.</p><div class="mini-cols"><div><h3 style="font-size:1rem;margin-bottom:6px">Por momento del día</h3>'
-    + franjas.map(([l, n]) => hbar(l, n, maxF, n + " (" + pct(n, act.n) + ")")).join("") + '</div><div><h3 style="font-size:1rem;margin-bottom:6px">Por día de la semana</h3>'
-    + semOrden.map(i => hbar(DIAS_SEM[i], ss[i], maxSem, String(ss[i]))).join("") + '</div></div></div>';
-
-  const clientesHtml = '<div class="panel card"><h2>Clientes</h2><p class="sub">' + num(clientes.length) + ' personas distintas compraron en este período. '
-    + num(repiten.length) + ' compraron más de una vez (' + pct(repiten.length, clientes.length) + ') y ' + num(variosEbooks) + ' ya tienen más de un ebook (contando el agregado).</p>'
-    + (repiten.length ? '<table><tr><th>Mail</th><th class="num">Compras</th><th>Ebooks que tiene</th><th class="num">Gastó en total</th><th>Última compra</th></tr>'
-      + repiten.slice(0, 50).map(c => '<tr><td>' + esc(c.email) + '</td><td class="num">' + c.compras.length + '</td><td class="wrap-ok">' + [...c.ebooks].map(nombre).map(esc).join(", ") + '</td><td class="num">' + fmt(c.m) + '</td><td>' + hora(c.compras[0].fecha) + '</td></tr>').join("") + '</table>'
-      : '<p class="muted">Todavía nadie volvió a comprar en este período.</p>') + '</div>';
-
-  return periodoHtml() + kpis + cols + embudoHtml(r, lista) + rankHtml + clientesHtml + cuando;
+  return cabecera + kpis + embudoHtml(r, lista) + porEbookHtml(r, lista, act) + cols + cuando + clientesHtml;
 }
 
 function periodoHtml() {
@@ -231,30 +230,48 @@ function periodoHtml() {
 }
 
 /* ---------- Embudo ---------- */
-function embudoHtml(r, lista) {
+function contadores(r) {
   const dias = (emb.dias || []).filter(d => d.dia >= r.desde && d.dia <= r.hasta);
   const sum = (pref, slug) => dias.reduce((a, d) => a + Object.entries(d).filter(([k]) => slug ? k === pref + ":" + slug : k.startsWith(pref + ":")).reduce((x, [, v]) => x + v, 0), 0);
   const desde = emb.desde ? dia(emb.desde) : null;
-  const visitasOk = desde && desde <= r.hasta;
-  const sumVis = (slug) => slug ? sum("persona", slug) : dias.reduce((a, d) => a + Object.entries(d).filter(([k]) => k.startsWith("persona:") && k !== "persona:portal").reduce((x, [, v]) => x + v, 0), 0);
-  const vis = sumVis(), chk = sum("checkout"), ag = sum("agregado"), comp = lista.length;
-  const pasos = [["Personas que vieron una página de venta", visitasOk ? vis : null], ["Pusieron su mail y fueron a pagar", chk], ["Compraron", comp]];
-  const max = Math.max(1, ...pasos.map(p => p[1] || 0));
-  let html = '<div class="panel card"><h2>Embudo: de la visita a la compra</h2><p class="sub">Cuántas personas llegan a cada paso. Lo que se pierde entre un paso y otro es lo que hay que mejorar.</p><div class="funnel">';
-  pasos.forEach(([l, n], i) => {
-    html += '<div class="fstep"><div class="lbl"><span>' + l + '</span><b>' + (n === null ? "—" : num(n)) + '</b></div><div class="t"><i style="width:' + (n ? Math.max(1.5, n / max * 100) : 0) + '%"></i></div></div>';
-    if (i < pasos.length - 1 && n && pasos[i + 1][1] !== null) html += '<div class="fdrop">↓ sigue el ' + pct(pasos[i + 1][1], n) + '</div>';
+  const visitasOk = !!desde && desde <= r.hasta;
+  const vis = (slug) => !visitasOk ? null : slug ? sum("persona", slug) : dias.reduce((a, d) => a + Object.entries(d).filter(([k]) => k.startsWith("persona:") && k !== "persona:portal").reduce((x, [, v]) => x + v, 0), 0);
+  return {sum, vis, desde, incompleto: visitasOk && desde > r.desde};
+}
+
+function embudoHtml(r, lista) {
+  const c = contadores(r), vis = c.vis(), chk = c.sum("checkout"), comp = lista.length;
+  const caja = (n, l) => '<div class="fbox"><b>' + (n === null ? "—" : num(n)) + '</b><span>' + l + '</span></div>';
+  const flecha = (a, b) => '<div class="farrow">' + (a ? "<b>" + pct(b, a) + "</b> sigue" : "&nbsp;") + '</div>';
+  let frase = "";
+  if (vis && comp) frase = "De cada 100 personas que entraron, compraron <b>" + (Math.round(comp / vis * 1000) / 10).toLocaleString("es-AR") + "</b>.";
+  else if (vis) frase = "Entraron " + num(vis) + " personas y todavía nadie compró.";
+  else if (vis === 0) frase = "Todavía no entró nadie en este período.";
+  let pista = "";
+  if (vis >= 20 && chk / vis < 0.05) pista = "Casi todos se van sin ir a pagar: lo que hay que mejorar es la página (o el precio).";
+  else if (chk >= 4 && comp / chk < 0.5) pista = "Muchos van a pagar y no terminan: puede ser el medio de pago o el precio final.";
+  return '<div class="panel card"><h2>Embudo: cuántos entran y cuántos compran</h2>'
+    + '<div class="fflow">' + caja(vis, "entraron a ver un ebook") + flecha(vis, chk) + caja(chk, "pusieron su mail y fueron a pagar") + flecha(chk, comp) + caja(comp, "compraron") + '</div>'
+    + (frase ? '<p class="frase">' + frase + '</p>' : "") + (pista ? '<p class="pista">' + pista + '</p>' : "")
+    + (c.incompleto ? '<p class="muted small">Las visitas se cuentan recién desde el ' + diaCorto(c.desde) + '.</p>' : "")
+    + '</div>';
+}
+
+/* ---------- Por ebook: embudo + ventas en una sola tabla ---------- */
+function porEbookHtml(r, lista, act) {
+  const c = contadores(r);
+  const filas = ebooksVenta().map(p => {
+    const vs = lista.filter(x => x.slug === p.slug);
+    return {p, v: c.vis(p.slug), chk: c.sum("checkout", p.slug), n: vs.length, ag: lista.filter(x => x.complemento === p.slug).length, m: vs.reduce((a, x) => a + x.monto, 0)};
   });
-  html += '</div>';
-  html += '<p class="note">' + (chk ? "De los que fueron a pagar, el " + pct(ag, chk) + " marcó la casilla del agregado. " : "")
-    + (desde ? "Las visitas se cuentan desde el " + diaCorto(desde) + (desde > r.desde ? ", así que en este período el primer paso queda corto." : ".")
-      : "Las visitas se empiezan a contar desde que publiquemos este panel.")
-    + ' Los que "fueron a pagar" se guardan hasta 120 días para atrás. Una venta puede caer otro día que su visita.</p>';
-  // Por ebook
-  const filas = ebooksVenta().map(p => ({p, v: visitasOk ? sumVis(p.slug) : null, c: sum("checkout", p.slug), n: lista.filter(x => x.slug === p.slug).length}))
-    .filter(x => x.v || x.c || x.n);
-  if (filas.length) html += '<table style="margin-top:12px"><tr><th>Página</th><th class="num">Personas</th><th class="num">Fueron a pagar</th><th class="num">Compraron</th><th class="num">De visita a compra</th><th class="num">De pago a compra</th></tr>'
-    + filas.map(x => '<tr><td>' + esc(x.p.nombre) + '</td><td class="num">' + (x.v === null ? "—" : num(x.v)) + '</td><td class="num">' + num(x.c) + '</td><td class="num">' + num(x.n) + '</td><td class="num">' + (x.v ? pct(x.n, x.v) : "—") + '</td><td class="num">' + pct(x.n, x.c) + '</td></tr>').join("") + '</table>';
+  const activas = filas.filter(x => x.v || x.chk || x.n || x.ag).sort((a, b) => b.m - a.m || b.n - a.n || (b.v || 0) - (a.v || 0));
+  const quietas = filas.filter(x => !(x.v || x.chk || x.n || x.ag));
+  let html = '<div class="panel card"><h2>Cada ebook</h2><p class="sub">Ordenados del que más plata hizo al que menos.</p>';
+  if (activas.length) html += '<table class="tabla-ebook"><tr><th>Ebook</th><th class="num">Entraron</th><th class="num">Fueron a pagar</th><th class="num">Compraron</th><th class="num">Plata</th></tr>'
+    + activas.map(x => '<tr><td class="wrap-ok">' + esc(x.p.nombre) + '</td><td class="num">' + (x.v === null ? "—" : num(x.v)) + '</td><td class="num">' + num(x.chk) + '</td><td class="num"><b>' + num(x.n) + '</b>'
+      + (x.ag ? '<br><span class="muted small">+' + x.ag + ' como agregado</span>' : "") + '</td><td class="num">' + fmt(x.m) + '</td></tr>').join("") + '</table>';
+  else html += '<p class="muted">Ningún ebook tuvo movimiento en este período.</p>';
+  if (quietas.length) html += '<p class="muted small" style="margin-top:10px">Sin visitas ni ventas: ' + quietas.map(x => esc(x.p.nombre)).join(", ") + '.</p>';
   return html + '</div>';
 }
 
